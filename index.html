@@ -1,221 +1,403 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VirtuFilm AI Studio — Interactive Web Demo (Windows & macOS)</title>
-  <meta name="description" content="Try VirtuFilm AI Studio live in your browser: Cast Sheet & Location Lock, @Mention Cinema Prompt Builder, and BYOK AI Video Cost Calculator.">
+  <title>VirtuFilm AI Studio — Local AI Film Production &amp; Post-Production Suite</title>
+  <meta name="description" content="Direct cinema-grade AI films locally on Windows &amp; macOS. Cast &amp; Location Lock, Cindy AI Director, 3D Blocking Pro, Actor LoRA Studio, and 4K / 9:16 Generative Outpainting. $29 one-time license.">
+  <meta property="og:title" content="VirtuFilm AI Studio — Local AI Film &amp; Post-Production Suite">
+  <meta property="og:description" content="Zero monthly subscriptions. Cast Lock, 3D Blocking Pro, Local ComfyUI, 4K Upscaling, and Zero-Crop 9:16 Outpainting in one desktop app.">
+  <meta property="og:url" content="https://virtufilm.app">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://virtufilm.app/slides/Slide_3_Cast_Lock_Continuity.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
-    body { background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #090d16 65%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
-    .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.16); }
+    body { background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #090d16 55%, #05070d 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
     .gold-grad { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .gold-text { background: linear-gradient(135deg, #fde68a, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30">
 
-  <!-- Top Bar -->
-  <header class="sticky top-0 z-40 glass border-b border-slate-800">
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl gold-grad flex items-center justify-center text-slate-950 font-black shadow-lg">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl gold-grad flex items-center justify-center text-slate-950 font-black shadow-lg group-hover:scale-105 transition">
           <i class="fa-solid fa-clapperboard"></i>
         </div>
         <div>
           <div class="font-black text-white text-sm tracking-wide flex items-center gap-2">
             VIRTUFILM AI STUDIO
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">INTERACTIVE DEMO</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">v1.3</span>
           </div>
-          <div class="text-[11px] text-slate-400">Windows &amp; macOS (Apple Silicon) • One-Time License • Zero Monthly Fees</div>
+          <div class="text-[11px] text-slate-400">Windows &amp; macOS • One-Time License</div>
         </div>
-      </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
+        <a href="#features" class="hover:text-amber-300 transition">Features</a>
+        <a href="#proof" class="hover:text-amber-300 transition">Visual Proof</a>
+        <a href="#live-demo" class="hover:text-amber-300 transition">Live Demo</a>
+        <a href="#pricing" class="hover:text-amber-300 transition">Pricing</a>
+        <a href="#faq" class="hover:text-amber-300 transition">FAQ</a>
+      </nav>
 
       <div class="flex items-center gap-2">
         <a href="https://ehabfiki.gumroad.com/l/ruozct/EARLY100" target="_blank" class="px-4 py-2 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-xs shadow-lg flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-bolt"></i> Get Full App ($29 — EARLY100)
-        </a>
-        <a href="https://payhip.com/b/2wWFs" target="_blank" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition hidden sm:inline-flex items-center gap-1.5">
-          Payhip
+          <i class="fa-solid fa-bolt"></i> Get App — $29
         </a>
       </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="max-w-6xl mx-auto px-4 pb-2.5 flex flex-wrap items-center gap-2 text-xs">
-      <button onclick="switchDemoTab('studio')" id="tab-btn-studio" class="px-3.5 py-1.5 rounded-xl gold-grad text-slate-950 font-black flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-masks-theater"></i> 1. Cast Sheet &amp; Prompt Studio
-      </button>
-      <button onclick="switchDemoTab('calc')" id="tab-btn-calc" class="px-3.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-bold flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-calculator text-emerald-400"></i> 2. BYOK Cost Calculator
-      </button>
-      <button onclick="openUpgradeModal('3D Blocking Pro (Physics-Validated Zero Foot-Slide Playblast)')" class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-400 border border-slate-800 font-semibold flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-lock text-amber-400 text-[10px]"></i> 3D Blocking Pro
-      </button>
-      <button onclick="openUpgradeModal('Actor LoRA Training & Local ComfyUI Bridge')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-400 border border-slate-800 font-semibold flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-lock text-amber-400 text-[10px]"></i> Actor LoRA &amp; ComfyUI
-      </button>
-      <button onclick="openUpgradeModal('4K SeedVR2 Upscale & 9:16 LTX-2.5 Reframe')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-400 border border-slate-800 font-semibold flex items-center gap-1.5 cursor-pointer">
-        <i class="fa-solid fa-lock text-amber-400 text-[10px]"></i> 4K &amp; 9:16 Post-Production
-      </button>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-6xl mx-auto px-4 py-10 space-y-16">
 
-    <!-- TAB 1: CAST SHEET & PROMPT STUDIO -->
-    <section id="tab-studio" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Left: Cast Sheet & Style Lock -->
-      <div class="lg:col-span-5 glass rounded-2xl p-4 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-          <h2 class="text-sm font-black text-emerald-300 flex items-center gap-2">
-            <i class="fa-solid fa-masks-theater"></i> Cast Sheet &amp; Location Lock (v1.2)
-          </h2>
-          <span class="text-[10px] text-slate-400">Type <code class="text-emerald-300">@Handle</code> on the right</span>
-        </div>
-
-        <div class="space-y-2">
-          <label class="text-[11px] font-bold text-amber-300 block">Master Style Look Line (Appended to Every Shot)</label>
-          <input id="demo-look-line" type="text" value="Kodak Vision3 500T 35mm anamorphic film grain, warm tungsten practicals, shallow depth of field f/2.0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-400 outline-none">
-        </div>
-
-        <div id="demo-members-list" class="space-y-2"></div>
-
-        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2">
-          <div class="text-[11px] font-bold text-slate-300">+ Add Your Own Character or Location</div>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="new-handle" type="text" placeholder="Handle (e.g. Alex)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
-            <select id="new-kind" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
-              <option value="character">Character</option>
-              <option value="location">Location / Room</option>
-            </select>
-          </div>
-          <input id="new-desc" type="text" placeholder="Fixed description (age, hair, outfit, or room decor)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
-          <button onclick="addDemoMember()" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">
-            <i class="fa-solid fa-plus"></i> Lock into Cast Sheet
-          </button>
-        </div>
+    <!-- HERO SECTION -->
+    <section class="text-center max-w-4xl mx-auto space-y-6 pt-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Desktop AI Film Production &amp; Post-Production Suite • Windows 10/11 &amp; macOS
       </div>
 
-      <!-- Right: Cindy Prompt & Storyboard Generator -->
-      <div class="lg:col-span-7 glass rounded-2xl p-4 space-y-4 relative">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-          <h2 class="text-sm font-black text-amber-300 flex items-center gap-2">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> Cindy AI Director — Scene &amp; Storyboard Builder
-          </h2>
-          <select id="demo-lens" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-amber-300 font-bold outline-none">
-            <option value="35mm anamorphic prime">35mm Anamorphic</option>
-            <option value="50mm prime lens">50mm Natural Eye</option>
-            <option value="85mm f/1.8 portrait lens">85mm f/1.8 Close-Up</option>
-            <option value="24mm wide establishing lens">24mm Wide Master</option>
-          </select>
-        </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]">
+        Direct Cinema-Grade AI Films Locally.
+        <span class="gold-text block mt-1">Zero Monthly Subscriptions.</span>
+      </h1>
 
-        <div class="space-y-2 relative">
-          <label class="text-[11px] font-bold text-slate-300 block">Describe your scene (type <code class="text-emerald-300">@</code> to insert locked characters or locations):</label>
-          <textarea id="demo-scene-input" rows="3" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl p-3 text-xs text-white outline-none">@Maya enters @LondonCafe, pauses near the doorway, spots her friend, and shares a warm nervous smile.</textarea>
-          <div id="demo-mention-popup" class="hidden absolute left-2 top-full mt-1 z-30 bg-slate-900 border border-emerald-500/50 rounded-xl shadow-2xl p-1.5 min-w-[230px]"></div>
-        </div>
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        One desktop studio combining <strong class="text-white">Cindy AI Director</strong>, <strong class="text-white">Cast &amp; Location Lock</strong>, <strong class="text-white">3D Blocking Pro</strong>, <strong class="text-white">Local ComfyUI</strong>, and <strong class="text-white">4K / 9:16 Generative Outpainting</strong>. Pay once, own it forever.
+      </p>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="generateDemoOutput()" class="px-5 py-2.5 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-xs shadow-lg flex items-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-clapperboard"></i> Generate Master Prompt &amp; 3-Shot Storyboard
-          </button>
-          <button onclick="openUpgradeModal('Direct Voice Direction + 1-Click Kling / LTX / ComfyUI Render')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-microphone text-amber-400"></i> Voice Direct (Full App 🔒)
-          </button>
-        </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="https://ehabfiki.gumroad.com/l/ruozct/EARLY100" target="_blank" class="px-7 py-3.5 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/20 flex items-center gap-2 transition">
+          <i class="fa-solid fa-bolt"></i> Get Launch Offer — $29 <span class="line-through opacity-60 font-bold">$49</span>
+        </a>
+        <a href="#live-demo" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700 font-bold text-sm flex items-center gap-2 transition">
+          <i class="fa-solid fa-play text-amber-400"></i> Try Interactive Demo
+        </a>
+      </div>
 
-        <!-- Output Area -->
-        <div id="demo-output" class="space-y-3"></div>
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-2">
+        <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i> One-Time Payment (Code: <code class="text-amber-300">EARLY100</code>)</span>
+        <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i> 7-Day Money-Back Guarantee</span>
+        <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i> BYOK Cloud or $0 Local ComfyUI</span>
+        <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i> Commercial License Ready</span>
       </div>
     </section>
 
-    <!-- TAB 2: BYOK COST CALCULATOR -->
-    <section id="tab-calc" class="hidden glass rounded-2xl p-6 space-y-5">
-      <div class="border-b border-slate-800 pb-3">
-        <h2 class="text-base font-black text-emerald-300 flex items-center gap-2">
-          <i class="fa-solid fa-calculator"></i> BYOK AI Video Cost Calculator vs. Monthly Subscriptions
-        </h2>
-        <p class="text-xs text-slate-400 mt-1">See how much you save by paying raw API rates (or $0 locally on ComfyUI) with VirtuFilm AI Studio.</p>
+    <!-- CORE FEATURES GRID -->
+    <section id="features" class="space-y-6 scroll-mt-24">
+      <div class="text-center space-y-2">
+        <div class="text-xs font-black uppercase tracking-widest text-amber-400">Complete Filmmaking Pipeline</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Everything from Script to 4K Delivery</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="space-y-4">
-          <div>
-            <label class="text-xs font-bold text-slate-300 block mb-1.5">AI Video Model (5-Second Shot)</label>
-            <select id="calc-model" onchange="updateCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white font-bold outline-none">
-              <option value="0.00">Local ComfyUI (Wan 2.2 / LTX) — $0.00 / shot</option>
-              <option value="0.04" selected>Alibaba Wan 2.2 (BYOK Cloud) — $0.04 / shot</option>
-              <option value="0.08">Lightricks LTX-2.5 (BYOK Cloud) — $0.08 / shot</option>
-              <option value="0.25">MiniMax Hailuo H3 (BYOK Cloud) — $0.25 / shot</option>
-              <option value="0.77">Kling 4.0 Pro Omni (BYOK Cloud) — $0.77 / shot</option>
-              <option value="1.20">ByteDance Seedance 2.5 (BYOK Cloud) — $1.20 / shot</option>
-            </select>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="glass rounded-2xl p-5 space-y-2.5 hover:border-amber-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
           </div>
-          <div>
-            <div class="flex justify-between text-xs font-bold mb-1">
-              <span class="text-slate-300">Number of 5-Second Shots</span>
-              <span id="calc-shots-val" class="text-amber-300">20 shots</span>
-            </div>
-            <input id="calc-shots" type="range" min="5" max="100" value="20" oninput="updateCalc()" class="w-full accent-amber-400">
-          </div>
+          <h3 class="text-sm font-black text-white">Cindy AI Director (Voice &amp; Text)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Bilingual AI cinematography assistant with multi-provider auto-fallback (Gemini, OpenRouter, Groq), strict lens obedience, and automatic multi-shot storyboards.</p>
         </div>
 
-        <div class="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-          <div class="flex justify-between items-center text-xs">
-            <span class="text-slate-400">Estimated Raw BYOK Cost:</span>
-            <span id="calc-total" class="text-2xl font-black text-emerald-400">$0.80</span>
+        <div class="glass rounded-2xl p-5 space-y-2.5 hover:border-emerald-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <i class="fa-solid fa-masks-theater"></i>
           </div>
-          <div class="flex justify-between items-center text-xs border-t border-slate-800 pt-2.5">
-            <span class="text-slate-400">Typical SaaS Subscriptions (Runway + Kling + Upscaler):</span>
-            <span class="text-sm font-bold text-rose-400 line-through">$75.00 / month</span>
+          <h3 class="text-sm font-black text-white">Cast Sheet &amp; Location Lock</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Define characters, wardrobes, and sets once. Type <code class="text-emerald-300">@Handle</code> in any scene to inject locked continuity and master film-stock styling automatically.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-5 space-y-2.5 hover:border-cyan-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <i class="fa-solid fa-cubes"></i>
           </div>
-          <div class="text-[11px] text-slate-300 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-2.5">
-            <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>
-            VirtuFilm AI Studio is a <b>$19 one-time license</b> (Windows &amp; macOS) — zero monthly fees, ever.
+          <h3 class="text-sm font-black text-white">3D Blocking Pro (Blender 5.3)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Physics-validated 3D stage blocking with <strong class="text-white">0.0 mm/frame</strong> foot sliding, camera pathing, and instant playblast renders before spending a cent on video generation.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-5 space-y-2.5 hover:border-purple-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+            <i class="fa-solid fa-crop-simple"></i>
           </div>
+          <h3 class="text-sm font-black text-white">Zero-Crop 9:16 Outpainting</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Convert 16:9 widescreen cinema shots into vertical 9:16 Reels &amp; Shorts using generative outpainting (LTX-2.5, FLUX.1 Pro Fill, or local SDXL Inpaint) — no cropped subjects.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-5 space-y-2.5 hover:border-rose-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+          </div>
+          <h3 class="text-sm font-black text-white">4K Post-Production Suite</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Dedicated Post-Production app included: upscale footage to crisp 4K with SeedVR2 or local Real-ESRGAN, plus background removal and clean commercial workflows.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-5 space-y-2.5 hover:border-amber-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3 class="text-sm font-black text-white">BYOK Cloud + Local ComfyUI</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Run 100% locally on ComfyUI (<strong class="text-white">$0/shot</strong>) or plug in your own API keys (Fal.ai, Kling, LTX, Wan, RunPod LoRA) at raw wholesale rates with zero platform markup.</p>
         </div>
       </div>
     </section>
 
-    <!-- Visual Proof Gallery (Slides 3, 4, 5) -->
-    <section class="glass rounded-2xl p-5 border border-slate-800 space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-black text-white flex items-center gap-2">
-          <i class="fa-solid fa-images text-amber-400"></i> Why Filmmakers Switch to VirtuFilm AI Studio
-        </h2>
-        <span class="text-[11px] text-slate-400">Click any card to view full size</span>
+    <!-- VISUAL PROOF GALLERY -->
+    <section id="proof" class="space-y-5 scroll-mt-24">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <div class="text-xs font-black uppercase tracking-widest text-amber-400">Real Output Comparison</div>
+          <h2 class="text-2xl font-black text-white">Why Filmmakers Switch to VirtuFilm</h2>
+        </div>
+        <span class="text-xs text-slate-400">Click any slide to inspect full resolution</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a href="slides/Slide_3_Cast_Lock_Continuity.png" target="_blank" class="group block rounded-xl overflow-hidden border border-slate-700/80 hover:border-amber-400 transition bg-slate-950">
+        <a href="slides/Slide_3_Cast_Lock_Continuity.png" target="_blank" class="group block rounded-2xl overflow-hidden border border-slate-700/80 hover:border-amber-400 transition bg-slate-950">
           <img src="slides/Slide_3_Cast_Lock_Continuity.png" alt="Cast Lock & True 4K Continuity" class="w-full h-auto object-cover group-hover:scale-[1.02] transition" />
         </a>
-        <a href="slides/Slide_4_Outpainting_vs_Crop_Blur.png" target="_blank" class="group block rounded-xl overflow-hidden border border-slate-700/80 hover:border-emerald-400 transition bg-slate-950">
+        <a href="slides/Slide_4_Outpainting_vs_Crop_Blur.png" target="_blank" class="group block rounded-2xl overflow-hidden border border-slate-700/80 hover:border-emerald-400 transition bg-slate-950">
           <img src="slides/Slide_4_Outpainting_vs_Crop_Blur.png" alt="Generative 9:16 Outpainting vs Crop & Blur" class="w-full h-auto object-cover group-hover:scale-[1.02] transition" />
         </a>
-        <a href="slides/Slide_5_Pricing_OneTime_vs_Subscriptions.png" target="_blank" class="group block rounded-xl overflow-hidden border border-slate-700/80 hover:border-cyan-400 transition bg-slate-950">
+        <a href="slides/Slide_5_Pricing_OneTime_vs_Subscriptions.png" target="_blank" class="group block rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400 transition bg-slate-950">
           <img src="slides/Slide_5_Pricing_OneTime_vs_Subscriptions.png" alt="$29 One-Time vs $95/mo Subscriptions" class="w-full h-auto object-cover group-hover:scale-[1.02] transition" />
         </a>
       </div>
     </section>
 
-    <!-- Bottom Promo Banner -->
-    <section class="glass rounded-2xl p-5 border border-amber-500/40 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <div class="text-sm font-black text-white">Ready for the Full Local Desktop Suite? (Windows 10/11 &amp; macOS Apple Silicon)</div>
-        <div class="text-xs text-slate-300 mt-0.5">Includes Cindy Voice &amp; Text AI Director, Cast &amp; Location Lock, Auto Storyboard, 3D Blocking Pro (Zero Foot-Slide), Actor LoRA Studio, Local ComfyUI, and 4K/9:16 Post-Production + 7-Day Money-Back Guarantee.</div>
+    <!-- INTERACTIVE WEB DEMO -->
+    <section id="live-demo" class="space-y-4 scroll-mt-24">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="text-xs font-black uppercase tracking-widest text-emerald-400">Try It Right Now — No Sign-Up</div>
+          <h2 class="text-2xl font-black text-white">Interactive Browser Demo</h2>
+        </div>
+        <!-- Demo Tabs -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button onclick="switchDemoTab('studio')" id="tab-btn-studio" class="px-3.5 py-1.5 rounded-xl gold-grad text-slate-950 font-black flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-masks-theater"></i> 1. Cast Sheet &amp; Prompt Studio
+          </button>
+          <button onclick="switchDemoTab('calc')" id="tab-btn-calc" class="px-3.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-bold flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-calculator text-emerald-400"></i> 2. BYOK Cost Calculator
+          </button>
+          <button onclick="openUpgradeModal('3D Blocking Pro (Physics-Validated Zero Foot-Slide Playblast)')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-400 border border-slate-800 font-semibold flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-lock text-amber-400 text-[10px]"></i> 3D Blocking Pro
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-2.5">
-        <a href="https://ehabfiki.gumroad.com/l/ruozct/EARLY100" target="_blank" class="px-5 py-2.5 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-xs shadow-lg">
-          Get $29 Offer on Gumroad (Code: EARLY100) →
-        </a>
-        <a href="https://payhip.com/b/2wWFs" target="_blank" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700">
-          Buy on Payhip
-        </a>
+
+      <!-- TAB 1: CAST SHEET & PROMPT STUDIO -->
+      <div id="tab-studio" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 glass rounded-2xl p-4 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <h3 class="text-sm font-black text-emerald-300 flex items-center gap-2">
+              <i class="fa-solid fa-masks-theater"></i> Cast Sheet &amp; Location Lock
+            </h3>
+            <span class="text-[10px] text-slate-400">Type <code class="text-emerald-300">@Handle</code> on the right</span>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-[11px] font-bold text-amber-300 block">Master Style Look Line (Appended to Every Shot)</label>
+            <input id="demo-look-line" type="text" value="Kodak Vision3 500T 35mm anamorphic film grain, warm tungsten practicals, shallow depth of field f/2.0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-400 outline-none">
+          </div>
+
+          <div id="demo-members-list" class="space-y-2"></div>
+
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="text-[11px] font-bold text-slate-300">+ Add Your Own Character or Location</div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="new-handle" type="text" placeholder="Handle (e.g. Alex)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+              <select id="new-kind" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                <option value="character">Character</option>
+                <option value="location">Location / Room</option>
+              </select>
+            </div>
+            <input id="new-desc" type="text" placeholder="Fixed description (age, hair, outfit, or room decor)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+            <button onclick="addDemoMember()" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">
+              <i class="fa-solid fa-plus"></i> Lock into Cast Sheet
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass rounded-2xl p-4 space-y-4 relative">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <h3 class="text-sm font-black text-amber-300 flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Cindy AI Director — Scene &amp; Storyboard Builder
+            </h3>
+            <select id="demo-lens" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-amber-300 font-bold outline-none">
+              <option value="35mm anamorphic prime">35mm Anamorphic</option>
+              <option value="50mm prime lens">50mm Natural Eye</option>
+              <option value="85mm f/1.8 portrait lens">85mm f/1.8 Close-Up</option>
+              <option value="24mm wide establishing lens">24mm Wide Master</option>
+            </select>
+          </div>
+
+          <div class="space-y-2 relative">
+            <label class="text-[11px] font-bold text-slate-300 block">Describe your scene (type <code class="text-emerald-300">@</code> to insert locked characters or locations):</label>
+            <textarea id="demo-scene-input" rows="3" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl p-3 text-xs text-white outline-none">@Maya enters @LondonCafe, pauses near the doorway, spots her friend, and shares a warm nervous smile.</textarea>
+            <div id="demo-mention-popup" class="hidden absolute left-2 top-full mt-1 z-30 bg-slate-900 border border-emerald-500/50 rounded-xl shadow-2xl p-1.5 min-w-[230px]"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="generateDemoOutput()" class="px-5 py-2.5 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-xs shadow-lg flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-clapperboard"></i> Generate Master Prompt &amp; 3-Shot Storyboard
+            </button>
+            <button onclick="openUpgradeModal('Direct Voice Direction + 1-Click Kling / LTX / ComfyUI Render')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-microphone text-amber-400"></i> Voice Direct (Full App 🔒)
+            </button>
+          </div>
+
+          <div id="demo-output" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BYOK COST CALCULATOR -->
+      <div id="tab-calc" class="hidden glass rounded-2xl p-6 space-y-5">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-emerald-300 flex items-center gap-2">
+            <i class="fa-solid fa-calculator"></i> BYOK AI Video Cost Calculator vs. Monthly Subscriptions
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">See how much you save by paying raw API rates (or $0 locally on ComfyUI) with VirtuFilm AI Studio.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs font-bold text-slate-300 block mb-1.5">AI Video Model (5-Second Shot)</label>
+              <select id="calc-model" onchange="updateCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white font-bold outline-none">
+                <option value="0.00">Local ComfyUI (Wan 2.2 / LTX) — $0.00 / shot</option>
+                <option value="0.04" selected>Alibaba Wan 2.2 (BYOK Cloud) — $0.04 / shot</option>
+                <option value="0.08">Lightricks LTX-2.5 (BYOK Cloud) — $0.08 / shot</option>
+                <option value="0.25">MiniMax Hailuo H3 (BYOK Cloud) — $0.25 / shot</option>
+                <option value="0.77">Kling 4.0 Pro Omni (BYOK Cloud) — $0.77 / shot</option>
+                <option value="1.20">ByteDance Seedance 2.5 (BYOK Cloud) — $1.20 / shot</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-300">Number of 5-Second Shots</span>
+                <span id="calc-shots-val" class="text-amber-300">20 shots</span>
+              </div>
+              <input id="calc-shots" type="range" min="5" max="100" value="20" oninput="updateCalc()" class="w-full accent-amber-400">
+            </div>
+          </div>
+
+          <div class="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400">Estimated Raw BYOK Cost:</span>
+              <span id="calc-total" class="text-2xl font-black text-emerald-400">$0.80</span>
+            </div>
+            <div class="flex justify-between items-center text-xs border-t border-slate-800 pt-2.5">
+              <span class="text-slate-400">Typical SaaS Subscriptions (Video + Upscaler + Reframe):</span>
+              <span class="text-sm font-bold text-rose-400 line-through">$95.00 / month</span>
+            </div>
+            <div class="text-[11px] text-slate-300 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-2.5">
+              <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>
+              VirtuFilm AI Studio is a <b>$29 one-time launch offer</b> (regular $49, code <code class="text-amber-300">EARLY100</code>) — zero monthly fees, ever.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="space-y-6 scroll-mt-24">
+      <div class="text-center space-y-2">
+        <div class="text-xs font-black uppercase tracking-widest text-amber-400">Simple One-Time Pricing</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Stop Renting Your Creative Tools</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <!-- Competitor Stack -->
+        <div class="glass rounded-2xl p-6 border border-slate-800 space-y-4 opacity-85">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-400">Typical Cloud AI Video Stack</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-4xl font-black text-slate-300 line-through">$95+</span>
+            <span class="text-xs text-slate-400">/ month ($1,140+ / year)</span>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-400 pt-2">
+            <li><i class="fa-solid fa-xmark text-rose-400 mr-2"></i> Separate subscriptions for video, upscaling &amp; reframing</li>
+            <li><i class="fa-solid fa-xmark text-rose-400 mr-2"></i> Expiring monthly credits &amp; hidden markup</li>
+            <li><i class="fa-solid fa-xmark text-rose-400 mr-2"></i> No local ComfyUI or 3D Blender blocking</li>
+            <li><i class="fa-solid fa-xmark text-rose-400 mr-2"></i> Cropped 9:16 exports that ruin composition</li>
+          </ul>
+        </div>
+
+        <!-- VirtuFilm Launch Offer -->
+        <div class="glass rounded-2xl p-6 border-2 border-amber-500/70 shadow-2xl shadow-amber-500/10 space-y-4 relative">
+          <span class="absolute -top-3 right-5 px-3 py-1 rounded-full gold-grad text-slate-950 text-[10px] font-black shadow">LAUNCH OFFER — CODE: EARLY100</span>
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300">VirtuFilm AI Studio (Full Suite)</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-4xl font-black text-white">$29</span>
+            <span class="text-sm text-slate-400 line-through">$49</span>
+            <span class="text-xs text-emerald-300 font-bold">One-Time Payment</span>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-200 pt-2">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> <strong>Both Apps Included:</strong> Production Studio + 4K Post-Production</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Windows 10/11 &amp; macOS (Apple Silicon) installers</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Cindy AI Director + Cast Lock + 3D Blocking Pro</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Local ComfyUI ($0/shot) + BYOK Cloud APIs</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> 7-Day No-Questions-Asked Money-Back Guarantee</li>
+          </ul>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <a href="https://ehabfiki.gumroad.com/l/ruozct/EARLY100" target="_blank" class="flex-1 py-3 rounded-xl gold-grad hover:brightness-110 text-center text-slate-950 font-black text-xs shadow-lg transition">
+              Buy on Gumroad ($29) →
+            </a>
+            <a href="https://payhip.com/b/2wWFs" target="_blank" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-white font-bold text-xs border border-slate-700 transition">
+              Payhip
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="max-w-4xl mx-auto space-y-4 scroll-mt-24">
+      <div class="text-center space-y-1">
+        <div class="text-xs font-black uppercase tracking-widest text-amber-400">Questions &amp; Answers</div>
+        <h2 class="text-2xl font-black text-white">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="glass rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-black text-white">Do I need an expensive GPU?</h3>
+          <p class="text-slate-300 leading-relaxed">No. You can run everything on any standard Windows or Mac laptop using your own BYOK cloud API keys (Fal.ai, Gemini, OpenRouter, RunPod) at raw wholesale rates. If you do have a local GPU, you can also connect Local ComfyUI for $0/shot renders.</p>
+        </div>
+        <div class="glass rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-black text-white">Are there any recurring fees?</h3>
+          <p class="text-slate-300 leading-relaxed">Never from VirtuFilm. You pay once ($29 launch offer with code <code class="text-amber-300">EARLY100</code>) and own the desktop apps forever, including all v1.x updates.</p>
+        </div>
+        <div class="glass rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-black text-white">Is commercial usage allowed?</h3>
+          <p class="text-slate-300 leading-relaxed">Yes. VirtuFilm ships with commercially licensed default workflows (SDXL Inpaint OpenRAIL++, Real-ESRGAN BSD, Fal.ai FLUX.1 Pro Fill) and keeps non-commercial models disabled by default.</p>
+        </div>
+        <div class="glass rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-black text-white">What if it's not right for my workflow?</h3>
+          <p class="text-slate-300 leading-relaxed">Every purchase is backed by a straightforward 7-day money-back guarantee. Try it on your own projects risk-free.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-black text-white">VIRTUFILM AI STUDIO</span>
+        <span>•</span>
+        <span>virtufilm.app</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://ehabfiki.gumroad.com/l/ruozct/EARLY100" target="_blank" class="hover:text-amber-300 transition">Gumroad ($29 Offer)</a>
+        <a href="https://payhip.com/b/2wWFs" target="_blank" class="hover:text-amber-300 transition">Payhip</a>
+        <a href="https://github.com/ehabfikry/VirtuFilm-Studio-AI" target="_blank" class="hover:text-amber-300 transition">GitHub</a>
+      </div>
+    </div>
+  </footer>
 
   <!-- Upgrade Modal -->
   <div id="upgrade-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
