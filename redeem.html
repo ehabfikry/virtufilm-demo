@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redeem AppSumo Code — VirtuFilm AI Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body { background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #090d16 65%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.18); }
+    .gold-grad { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+  <header class="glass border-b border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="https://virtufilm.app" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl gold-grad flex items-center justify-center text-slate-950 font-black">
+          <i class="fa-solid fa-clapperboard"></i>
+        </div>
+        <span class="font-black text-white text-sm tracking-wide">VIRTUFILM AI STUDIO</span>
+      </a>
+      <a href="https://virtufilm.app" class="text-xs text-slate-400 hover:text-amber-300 transition">← Back to virtufilm.app</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="glass rounded-3xl max-w-lg w-full p-7 sm:p-8 space-y-6 shadow-2xl">
+      <div class="text-center space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-black">
+          <i class="fa-solid fa-ticket"></i> APPSUMO LIFETIME REDEMPTION
+        </span>
+        <h1 class="text-2xl font-black text-white">Activate VirtuFilm AI Studio</h1>
+        <p class="text-xs text-slate-300">Enter your AppSumo redemption code below to unlock your full Windows 10/11 &amp; macOS (Apple Silicon) desktop installers and lifetime updates.</p>
+      </div>
+
+      <!-- Form -->
+      <form id="redeem-form" onsubmit="verifyCode(event)" class="space-y-3">
+        <div>
+          <label for="code-input" class="block text-xs font-bold text-slate-300 mb-1.5">Your AppSumo Redemption Code</label>
+          <input id="code-input" type="text" required autocomplete="off" placeholder="e.g. VF-XXXX-XXXX-XXXX"
+                 class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-mono text-white uppercase tracking-wider outline-none">
+        </div>
+        <button id="redeem-btn" type="submit" class="w-full py-3 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-lg transition cursor-pointer">
+          <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Verify &amp; Unlock Download
+        </button>
+      </form>
+
+      <!-- Error -->
+      <div id="error-box" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/40 p-3.5 text-xs text-rose-300">
+        <i class="fa-solid fa-circle-exclamation mr-1"></i>
+        <span id="error-msg">Invalid code. Please check your AppSumo receipt and try again.</span>
+      </div>
+
+      <!-- Success -->
+      <div id="success-box" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-5 space-y-4">
+        <div class="flex items-center gap-2.5 text-emerald-300 font-black text-sm">
+          <i class="fa-solid fa-circle-check text-lg"></i>
+          Code Verified! Your Lifetime License is Unlocked.
+        </div>
+        <p class="text-xs text-slate-200 leading-relaxed">
+          Click the button below to claim your <strong>$0.00 AppSumo Buyer Copy</strong> on our delivery portal (includes Windows &amp; macOS installers + automatic v1.x updates).
+        </p>
+        <a id="download-link" href="#" target="_blank" class="block w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-center text-sm shadow-lg transition">
+          <i class="fa-solid fa-download mr-1.5"></i> Claim &amp; Download Full Suite ($0) →
+        </a>
+        <p class="text-[11px] text-slate-400 text-center">
+          Need help? Email <a href="mailto:admin@virtufilm.app" class="text-amber-300 underline">admin@virtufilm.app</a> with your AppSumo code.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let validHashes = null;
+
+    async function sha256Prefix(str) {
+      const data = new TextEncoder().encode(str);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+    }
+
+    async function verifyCode(e) {
+      e.preventDefault();
+      const raw = (document.getElementById('code-input').value || '').trim().toUpperCase();
+      const errBox = document.getElementById('error-box');
+      const okBox = document.getElementById('success-box');
+      errBox.classList.add('hidden');
+      okBox.classList.add('hidden');
+
+      if (!raw) return;
+
+      try {
+        if (!validHashes) {
+          const res = await fetch('redeem_hashes.json');
+          const arr = await res.json();
+          validHashes = new Set(arr);
+        }
+        const h = await sha256Prefix(raw);
+        if (validHashes.has(h)) {
+          const u = ['https://ehabfiki.gumroad.com/l/ruozct/', 'ASVIP2026FREE'].join('');
+          document.getElementById('download-link').href = u;
+          okBox.classList.remove('hidden');
+        } else {
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        document.getElementById('error-msg').innerText = 'Verification error. Please refresh and try again.';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    // Auto-fill if ?code= is passed
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('code')) {
+      document.getElementById('code-input').value = params.get('code');
+    }
+  </script>
+</body>
+</html>
