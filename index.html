@@ -551,5 +551,206 @@
     generateDemoOutput();
     updateCalc();
   </script>
+
+  <!-- VirtuFilm Floating Support Assistant & Ticket Widget -->
+  <div id="vf-assist-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div id="vf-assist-panel" role="dialog" aria-label="VirtuFilm Support Assistant" class="hidden w-[340px] sm:w-[370px] max-h-[82vh] glass rounded-2xl border border-amber-500/40 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl gold-grad flex items-center justify-center text-slate-950 font-black text-xs">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div>
+            <div class="text-xs font-black text-white flex items-center gap-1.5">
+              VirtuFilm Assistant
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="text-[10px] text-slate-400">Instant Answers &amp; Direct Founder Support</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleVfAssist(false)" aria-label="Close assistant" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="px-3 pt-2.5 pb-2 bg-slate-950/50 border-b border-slate-800/80 flex gap-1.5 text-[11px]">
+        <button type="button" id="vf-tab-chat" onclick="switchVfTab('chat')" class="flex-1 py-1.5 rounded-lg gold-grad text-slate-950 font-black cursor-pointer">
+          <i class="fa-solid fa-comments mr-1"></i> Ask Assistant
+        </button>
+        <button type="button" id="vf-tab-ticket" onclick="switchVfTab('ticket')" class="flex-1 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold cursor-pointer">
+          <i class="fa-solid fa-life-ring mr-1"></i> Report Issue / Ticket
+        </button>
+      </div>
+
+      <!-- Chat View -->
+      <div id="vf-view-chat" class="flex flex-col flex-1 min-h-0">
+        <div id="vf-chat-log" class="p-3.5 space-y-2.5 overflow-y-auto max-h-[300px] text-xs">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-slate-200 leading-relaxed">
+            Hi! I'm the <strong>VirtuFilm AI Studio</strong> assistant. Ask me anything about pricing, Windows/macOS, GPU requirements, BYOK keys, or AppSumo redemption—or tap a quick topic below:
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="vfQuickAsk('Do I need a GPU?')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-semibold cursor-pointer">Need a GPU?</button>
+            <button type="button" onclick="vfQuickAsk('What about macOS?')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-semibold cursor-pointer">macOS status?</button>
+            <button type="button" onclick="vfQuickAsk('How does BYOK work?')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-semibold cursor-pointer">BYOK &amp; ComfyUI</button>
+            <button type="button" onclick="vfQuickAsk('How do I redeem my AppSumo code?')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-semibold cursor-pointer">AppSumo Redeem</button>
+            <button type="button" onclick="vfQuickAsk('Refund policy')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-semibold cursor-pointer">Refunds</button>
+          </div>
+        </div>
+        <form onsubmit="vfHandleAsk(event)" class="p-2.5 bg-slate-950/90 border-t border-slate-800 flex gap-2">
+          <input id="vf-chat-input" type="text" placeholder="Type your question (EN / عربي)..." class="flex-1 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+          <button type="submit" aria-label="Send" class="px-3.5 py-2 rounded-xl gold-grad text-slate-950 font-black text-xs cursor-pointer">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Ticket / Complaint View -->
+      <div id="vf-view-ticket" class="hidden p-3.5 space-y-2.5 overflow-y-auto text-xs">
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          Have a bug report, billing question, or feature request? Send it straight to the founder (<code class="text-amber-300">admin@virtufilm.app</code>) with a tracking ticket ID.
+        </p>
+        <form id="vf-ticket-form" onsubmit="vfSubmitTicket(event)" class="space-y-2">
+          <input id="vf-t-email" type="email" required placeholder="Your email address" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+          <select id="vf-t-cat" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+            <option value="Technical Support / Bug">Technical Support / Bug</option>
+            <option value="AppSumo / License Redemption">AppSumo / License Redemption</option>
+            <option value="Refund Request">Refund Request</option>
+            <option value="Feature Request / Feedback">Feature Request / Feedback</option>
+          </select>
+          <textarea id="vf-t-msg" rows="3" required placeholder="Describe your issue or question..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none"></textarea>
+          <button id="vf-t-btn" type="submit" class="w-full py-2.5 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-xs cursor-pointer">
+            <i class="fa-solid fa-ticket mr-1"></i> Submit Support Ticket
+          </button>
+        </form>
+        <div id="vf-t-status" class="hidden rounded-xl p-2.5 text-[11px] leading-relaxed"></div>
+      </div>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button type="button" onclick="toggleVfAssist()" aria-label="Open VirtuFilm Support Assistant"
+            class="h-12 px-4 rounded-full gold-grad hover:brightness-110 text-slate-950 font-black text-xs shadow-2xl shadow-amber-500/30 flex items-center gap-2 transition cursor-pointer">
+      <i class="fa-solid fa-comments text-sm"></i>
+      <span>Help &amp; Support</span>
+    </button>
+  </div>
+
+  <script>
+    const VF_KB = [
+      { keys: ['gpu','hardware','spec','laptop','pc','ram','كارت','جهاز','مواصفات'],
+        ans: 'No expensive GPU is required! VirtuFilm runs smoothly on any standard Windows 10/11 PC using BYOK cloud APIs (Gemini, OpenRouter, Groq, Fal.ai, RunPod) at raw wholesale rates. If you have an NVIDIA GPU, you can also connect Local ComfyUI for $0/shot renders.' },
+      { keys: ['mac','macos','apple','dmg','ماك'],
+        ans: 'VirtuFilm is launching Windows 10/11 first while we finalize Apple Developer ID notarization for macOS. Every license purchased today will receive the notarized macOS version automatically as a free update once released.' },
+      { keys: ['price','cost','subscription','monthly','early100','discount','سعر','اشتراك','خصم'],
+        ans: 'VirtuFilm AI Studio is a one-time payment of $29 (regular $49 with code EARLY100) — zero monthly subscriptions, ever. It includes both VirtuFilm AI Production Studio and the 4K/9:16 Post-Production suite + all v1.x updates.' },
+      { keys: ['appsumo','redeem','code','csv','كود','تفعيل'],
+        ans: 'Bought on AppSumo? Go to https://virtufilm.app/redeem, paste your AppSumo redemption code, and click Verify & Unlock Download to claim your full desktop installer immediately.' },
+      { keys: ['byok','api','key','fal','gemini','403','comfyui','مفتاح'],
+        ans: 'BYOK (Bring Your Own Key) lets you plug in your own Gemini, OpenRouter, Groq, or Fal.ai API keys so you pay raw wholesale rates with zero markup—or use Local ComfyUI for $0/shot. Tip for Fal.ai: always create an API-scope key (id:secret), not an ADMIN key, to avoid 403 errors.' },
+      { keys: ['refund','guarantee','money','استرجاع','ضمان'],
+        ans: 'Direct purchases on Gumroad/Payhip include a 7-day no-questions-asked money-back guarantee. AppSumo purchases follow AppSumo’s 60-day refund policy. You can also open a ticket in the "Report Issue / Ticket" tab.' },
+      { keys: ['commercial','license','rights','تجاري','ترخيص','حقوق'],
+        ans: 'Yes, commercial use is included! Default local workflows use commercially licensed models (SDXL Inpainting OpenRAIL++, Real-ESRGAN BSD, Apache-2.0 Motion Titles engine) and BYOK cloud APIs.' },
+      { keys: ['motion','title','3d','blocking','blender','تتر','موشن','بلندر'],
+        ans: 'Both suites are included: Production Studio features Cindy AI Director, Cast & Location Lock (@Mentions), and Blender 5.3 3D Blocking Pro; Post-Production includes 4K Upscaling, Zero-Crop 9:16 Outpainting, and the $0 Local Motion Titles generator.' }
+    ];
+
+    function toggleVfAssist(force) {
+      const p = document.getElementById('vf-assist-panel');
+      const show = typeof force === 'boolean' ? force : p.classList.contains('hidden');
+      p.classList.toggle('hidden', !show);
+      if (show) document.getElementById('vf-chat-input')?.focus();
+    }
+
+    function switchVfTab(tab) {
+      const isChat = tab === 'chat';
+      document.getElementById('vf-view-chat').classList.toggle('hidden', !isChat);
+      document.getElementById('vf-view-ticket').classList.toggle('hidden', isChat);
+      document.getElementById('vf-tab-chat').className = isChat ? 'flex-1 py-1.5 rounded-lg gold-grad text-slate-950 font-black cursor-pointer' : 'flex-1 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold cursor-pointer';
+      document.getElementById('vf-tab-ticket').className = !isChat ? 'flex-1 py-1.5 rounded-lg gold-grad text-slate-950 font-black cursor-pointer' : 'flex-1 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold cursor-pointer';
+    }
+
+    function vfAppendMsg(text, isUser) {
+      const log = document.getElementById('vf-chat-log');
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'ml-8 bg-amber-500/20 border border-amber-500/40 rounded-xl p-2.5 text-amber-100 leading-relaxed'
+        : 'mr-4 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-slate-200 leading-relaxed';
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function vfQuickAsk(q) {
+      document.getElementById('vf-chat-input').value = q;
+      vfHandleAsk({ preventDefault: () => {} });
+    }
+
+    function vfHandleAsk(e) {
+      e.preventDefault();
+      const inpEl = document.getElementById('vf-chat-input');
+      const q = (inpEl.value || '').trim();
+      if (!q) return;
+      inpEl.value = '';
+      vfAppendMsg(q, true);
+      const low = q.toLowerCase();
+      let best = null, bestScore = 0;
+      for (const item of VF_KB) {
+        let s = 0;
+        for (const k of item.keys) if (low.includes(k)) s++;
+        if (s > bestScore) { bestScore = s; best = item; }
+      }
+      if (best) {
+        vfAppendMsg(best.ans, false);
+      } else {
+        vfAppendMsg('Great question! For a direct answer from the founder, switch to the "Report Issue / Ticket" tab above or email admin@virtufilm.app — we reply quickly.', false);
+      }
+    }
+
+    async function vfSubmitTicket(e) {
+      e.preventDefault();
+      const email = document.getElementById('vf-t-email').value.trim();
+      const cat = document.getElementById('vf-t-cat').value;
+      const msg = document.getElementById('vf-t-msg').value.trim();
+      const btn = document.getElementById('vf-t-btn');
+      const st = document.getElementById('vf-t-status');
+      const ticketId = 'VF-' + Math.floor(1000 + Math.random() * 9000);
+      btn.disabled = true; btn.style.opacity = '0.6';
+      st.classList.remove('hidden');
+      st.className = 'rounded-xl p-2.5 text-[11px] bg-slate-900 border border-slate-700 text-slate-300';
+      st.textContent = 'Sending ticket ' + ticketId + '...';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/admin@virtufilm.app', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: `[${ticketId}] ${cat} — VirtuFilm Support`, ticket_id: ticketId, email, category: cat, message: msg })
+        });
+        if (res.ok) {
+          st.className = 'rounded-xl p-2.5 text-[11px] bg-emerald-500/15 border border-emerald-500/40 text-emerald-200';
+          st.textContent = `✅ Ticket ${ticketId} received! We'll reply to ${email} shortly from admin@virtufilm.app.`;
+          document.getElementById('vf-ticket-form').reset();
+        } else {
+          throw new Error('fallback');
+        }
+      } catch (_) {
+        const mailto = `mailto:admin@virtufilm.app?subject=${encodeURIComponent('[' + ticketId + '] ' + cat)}&body=${encodeURIComponent('From: ' + email + '\n\n' + msg)}`;
+        st.className = 'rounded-xl p-2.5 text-[11px] bg-amber-500/15 border border-amber-500/40 text-amber-200';
+        st.innerHTML = '';
+        const span = document.createElement('span');
+        span.textContent = `Ticket ${ticketId} ready — `;
+        const a = document.createElement('a');
+        a.href = mailto;
+        a.className = 'underline font-bold text-white';
+        a.textContent = 'click here to send via your email app';
+        st.appendChild(span); st.appendChild(a);
+      } finally {
+        btn.disabled = false; btn.style.opacity = '1';
+      }
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleVfAssist(false); });
+  </script>
 </body>
 </html>
