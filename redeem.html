@@ -14,13 +14,10 @@
   </style>
 </head>
 <body class="antialiased flex flex-col min-h-screen">
-
   <header class="glass border-b border-slate-800">
     <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
       <a href="https://virtufilm.app" class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl gold-grad flex items-center justify-center text-slate-950 font-black">
-          <i class="fa-solid fa-clapperboard"></i>
-        </div>
+        <div class="w-8 h-8 rounded-xl gold-grad flex items-center justify-center text-slate-950 font-black"><i class="fa-solid fa-clapperboard"></i></div>
         <span class="font-black text-white text-sm tracking-wide">VIRTUFILM AI STUDIO</span>
       </a>
       <a href="https://virtufilm.app" class="text-xs text-slate-400 hover:text-amber-300 transition">← Back to virtufilm.app</a>
@@ -30,94 +27,72 @@
   <main class="flex-1 flex items-center justify-center px-4 py-12">
     <div class="glass rounded-3xl max-w-lg w-full p-7 sm:p-8 space-y-6 shadow-2xl">
       <div class="text-center space-y-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-black">
-          <i class="fa-solid fa-ticket"></i> APPSUMO LIFETIME REDEMPTION
-        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-black"><i class="fa-solid fa-ticket"></i> APPSUMO LIFETIME REDEMPTION</span>
         <h1 class="text-2xl font-black text-white">Activate VirtuFilm AI Studio</h1>
-        <p class="text-xs text-slate-300">Enter your AppSumo redemption code below to unlock your full Windows 10/11 desktop installer (macOS coming soon) and lifetime updates.</p>
+        <p class="text-xs text-slate-300">Enter your AppSumo redemption code to download the full Windows 10/11 desktop suite (Production + Post-Production v1.3.3 — macOS coming soon). Each code can be redeemed up to 3 times.</p>
       </div>
 
-      <!-- Form -->
-      <form id="redeem-form" onsubmit="verifyCode(event)" class="space-y-3">
-        <div>
-          <label for="code-input" class="block text-xs font-bold text-slate-300 mb-1.5">Your AppSumo Redemption Code</label>
-          <input id="code-input" type="text" required autocomplete="off" placeholder="e.g. VF-XXXX-XXXX-XXXX"
-                 class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-mono text-white uppercase tracking-wider outline-none">
-        </div>
+      <form id="redeem-form" class="space-y-3">
+        <label for="code-input" class="block text-xs font-bold text-slate-300">Your AppSumo Redemption Code</label>
+        <input id="code-input" type="text" required autocomplete="off" spellcheck="false" placeholder="VF-XXXX-XXXX-XXXX"
+               class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-mono text-white uppercase tracking-wider outline-none">
         <button id="redeem-btn" type="submit" class="w-full py-3 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-lg transition cursor-pointer">
-          <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Verify &amp; Unlock Download
+          <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Verify &amp; Unlock Downloads
         </button>
       </form>
 
-      <!-- Error -->
       <div id="error-box" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/40 p-3.5 text-xs text-rose-300">
-        <i class="fa-solid fa-circle-exclamation mr-1"></i>
-        <span id="error-msg">Invalid code. Please check your AppSumo receipt and try again.</span>
+        <i class="fa-solid fa-circle-exclamation mr-1"></i><span id="error-msg"></span>
       </div>
 
-      <!-- Success -->
-      <div id="success-box" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-5 space-y-4">
-        <div class="flex items-center gap-2.5 text-emerald-300 font-black text-sm">
-          <i class="fa-solid fa-circle-check text-lg"></i>
-          Code Verified! Your Lifetime License is Unlocked.
-        </div>
-        <p class="text-xs text-slate-200 leading-relaxed">
-          Click the button below to claim your <strong>$0.00 AppSumo Buyer Copy</strong> on our delivery portal (Windows 10/11 installer + all v1.x updates; macOS coming soon).
-        </p>
-        <a id="download-link" href="#" target="_blank" class="block w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-center text-sm shadow-lg transition">
-          <i class="fa-solid fa-download mr-1.5"></i> Claim &amp; Download Full Suite ($0) →
-        </a>
-        <p class="text-[11px] text-slate-400 text-center">
-          Need help? Email <a href="mailto:admin@virtufilm.app" class="text-amber-300 underline">admin@virtufilm.app</a> with your AppSumo code.
-        </p>
+      <div id="success-box" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-5 space-y-3">
+        <div class="flex items-center gap-2.5 text-emerald-300 font-black text-sm"><i class="fa-solid fa-circle-check text-lg"></i> Code verified — your downloads are ready</div>
+        <div id="files" class="space-y-2"></div>
+        <p id="meta" class="text-[11px] text-slate-400"></p>
+        <p class="text-[11px] text-slate-400 text-center">Need help? <a href="mailto:admin@virtufilm.app" class="text-amber-300 underline">admin@virtufilm.app</a></p>
       </div>
     </div>
   </main>
 
   <script>
-    let validHashes = null;
+    const API = 'https://api.virtufilm.app/api/redeem';
+    const form = document.getElementById('redeem-form');
+    const btn = document.getElementById('redeem-btn');
+    const errBox = document.getElementById('error-box');
+    const okBox = document.getElementById('success-box');
 
-    async function sha256Prefix(str) {
-      const data = new TextEncoder().encode(str);
-      const buf = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
-    }
+    function showError(msg) { document.getElementById('error-msg').textContent = msg; errBox.classList.remove('hidden'); }
 
-    async function verifyCode(e) {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const raw = (document.getElementById('code-input').value || '').trim().toUpperCase();
-      const errBox = document.getElementById('error-box');
-      const okBox = document.getElementById('success-box');
-      errBox.classList.add('hidden');
-      okBox.classList.add('hidden');
-
-      if (!raw) return;
-
+      errBox.classList.add('hidden'); okBox.classList.add('hidden');
+      const code = document.getElementById('code-input').value.trim();
+      if (!code) return;
+      btn.disabled = true; btn.style.opacity = '.6';
       try {
-        if (!validHashes) {
-          const res = await fetch('redeem_hashes.json');
-          const arr = await res.json();
-          validHashes = new Set(arr);
+        const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+        const data = await res.json();
+        if (!res.ok || !data.ok) { showError(data.error || 'Something went wrong. Please try again.'); return; }
+        const box = document.getElementById('files');
+        box.textContent = '';
+        for (const f of data.files) {
+          const a = document.createElement('a');
+          a.href = f.url;
+          a.className = 'block w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs text-center shadow transition';
+          a.textContent = '⬇ ' + f.label;
+          box.appendChild(a);
         }
-        const h = await sha256Prefix(raw);
-        if (validHashes.has(h)) {
-          const u = ['https://ehabfiki.gumroad.com/l/ruozct/', 'ASVIP2026FREE'].join('');
-          document.getElementById('download-link').href = u;
-          okBox.classList.remove('hidden');
-        } else {
-          errBox.classList.remove('hidden');
-        }
-      } catch (err) {
-        document.getElementById('error-msg').innerText = 'Verification error. Please refresh and try again.';
-        errBox.classList.remove('hidden');
+        document.getElementById('meta').textContent = `Links valid for ${data.expires_in_hours} hours. Redemptions left on this code: ${data.uses_left}.`;
+        okBox.classList.remove('hidden');
+      } catch (_) {
+        showError('Network error. Please check your connection and try again.');
+      } finally {
+        btn.disabled = false; btn.style.opacity = '1';
       }
-    }
+    });
 
-    // Auto-fill if ?code= is passed
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('code')) {
-      document.getElementById('code-input').value = params.get('code');
-    }
+    const preset = new URLSearchParams(location.search).get('code');
+    if (preset) document.getElementById('code-input').value = preset;
   </script>
 </body>
 </html>
