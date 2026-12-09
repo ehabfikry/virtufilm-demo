@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Redeem AppSumo Code — VirtuFilm AI Studio</title>
+  <title>Download &amp; Update — VirtuFilm AI Studio</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="/assets/virtufilm-brand.png">
   <link rel="shortcut icon" href="/assets/favicon.ico">
@@ -25,20 +25,35 @@
     </div>
   </header>
 
-  <main class="flex-1 flex items-center justify-center px-4 py-12">
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
     <div class="glass rounded-3xl max-w-lg w-full p-7 sm:p-8 space-y-6 shadow-2xl">
-      <div class="text-center space-y-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-black"><i class="fa-solid fa-ticket"></i> APPSUMO LIFETIME REDEMPTION</span>
-        <h1 class="text-2xl font-black text-white">Activate VirtuFilm AI Studio</h1>
-        <p class="text-xs text-slate-300">Enter your AppSumo redemption code to download the full Windows 10/11 desktop suite (Production + Post-Production v1.4.0 — macOS coming soon). Each code can be redeemed up to 3 times.</p>
+      <div class="text-center space-y-2.5">
+        <div class="inline-flex flex-wrap items-center justify-center gap-1.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-black"><i class="fa-solid fa-ticket"></i> REDEMPTION &amp; FREE UPDATES</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-black">NEW v1.4.1 LIVE</span>
+        </div>
+        <h1 class="text-2xl font-black text-white">Download or Update VirtuFilm AI Studio</h1>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Enter your <strong>AppSumo code</strong>, <strong>Gumroad key</strong>, or <strong>Payhip key</strong> to download the latest Windows 10/11 (64-bit) desktop suite (<strong>v1.4.1 Plug &amp; Play Simple/Pro Edition</strong> — macOS coming soon).
+        </p>
+      </div>
+
+      <!-- Same-Code Instant Update Callout -->
+      <div class="rounded-2xl bg-cyan-500/10 border border-cyan-500/30 p-3.5 text-xs text-slate-200 space-y-1">
+        <div class="font-black text-cyan-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-arrows-rotate"></i> Already Redeemed Earlier? Use Your Same Code!
+        </div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          Existing buyers can re-enter their <strong>exact same code or license key</strong> anytime to download new updates for free — without consuming an extra device activation slot.
+        </p>
       </div>
 
       <form id="redeem-form" class="space-y-3">
-        <label for="code-input" class="block text-xs font-bold text-slate-300">Your AppSumo Redemption Code</label>
-        <input id="code-input" type="text" required autocomplete="off" spellcheck="false" placeholder="VF-XXXX-XXXX-XXXX"
-               class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-mono text-white uppercase tracking-wider outline-none">
+        <label for="code-input" class="block text-xs font-bold text-slate-300">Your AppSumo Code or License Key</label>
+        <input id="code-input" type="text" required autocomplete="off" spellcheck="false" placeholder="VF-XXXX-XXXX-XXXX or License Key"
+               class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-mono text-white tracking-wider outline-none">
         <button id="redeem-btn" type="submit" class="w-full py-3 rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-lg transition cursor-pointer">
-          <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Verify &amp; Unlock Downloads
+          <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Verify &amp; Download Latest Build (v1.4.1)
         </button>
       </form>
 
@@ -46,9 +61,15 @@
         <i class="fa-solid fa-circle-exclamation mr-1"></i><span id="error-msg"></span>
       </div>
 
-      <div id="success-box" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-5 space-y-3">
-        <div class="flex items-center gap-2.5 text-emerald-300 font-black text-sm"><i class="fa-solid fa-circle-check text-lg"></i> Code verified — your downloads are ready</div>
+      <div id="success-box" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-5 space-y-3.5">
+        <div id="success-heading" class="flex items-center gap-2.5 text-emerald-300 font-black text-sm">
+          <i class="fa-solid fa-circle-check text-lg"></i> Verified — your v1.4.1 download is ready
+        </div>
         <div id="files" class="space-y-2"></div>
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-[11px] text-slate-300 leading-relaxed space-y-1">
+          <div class="font-bold text-amber-300"><i class="fa-solid fa-circle-up mr-1"></i> Updating from an earlier version?</div>
+          <div>Extract the new <code class="text-cyan-300">.exe</code> files into your existing VirtuFilm folder (overwrite old <code class="text-cyan-300">.exe</code> files). Your activated license and saved API keys stay intact automatically.</div>
+        </div>
         <p id="meta" class="text-[11px] text-slate-400"></p>
         <p class="text-[11px] text-slate-400 text-center">Need help? <a href="mailto:admin@virtufilm.app" class="text-amber-300 underline">admin@virtufilm.app</a></p>
       </div>
@@ -83,7 +104,8 @@
           a.textContent = '⬇ ' + f.label;
           box.appendChild(a);
         }
-        document.getElementById('meta').textContent = `Links valid for ${data.expires_in_hours} hours. Redemptions left on this code: ${data.uses_left}.`;
+        const ver = data.version ? `v${data.version}` : 'latest';
+        document.getElementById('meta').textContent = `Secure download link valid for ${data.expires_in_hours} hours (${ver}). You can re-use this same code anytime future updates ship.`;
         okBox.classList.remove('hidden');
       } catch (_) {
         showError('Network error. Please check your connection and try again.');
