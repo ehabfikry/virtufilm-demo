@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Behavioral Video Prompt Director (Seedance, Kling, Veo) — VirtuFilm AI Studio</title>
+  <meta name="description" content="Free client-side Behavioral Video Prompt Director for Seedance, Kling, and Veo. Convert abstract emotions into filmable 3-channel physical actions with a live Hard-Rule Linter &amp; Auto-Repair engine.">
+  <meta property="og:title" content="Behavioral Video Prompt Director — VirtuFilm AI Studio">
+  <meta property="og:description" content="Stop writing 'shy' or 'nervous' in AI video prompts. Convert emotions into 2-3s camera-ready physical beats with zero API keys required.">
+  <meta property="og:url" content="https://virtufilm.app/prompt-director.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/assets/virtufilm-brand.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      accent-color: #f59e0b;
+    }
+    body {
+      background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #090d16 55%, #05070d 100%);
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .gold-grad { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .gold-text { background: linear-gradient(135deg, #fde68a, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .visually-hidden {
+      position: absolute; clip-path: inset(50%); overflow: hidden;
+      width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap;
+    }
+    .skip-link:focus {
+      position: fixed; top: 0.75rem; inset-inline-start: 0.75rem; z-index: 100;
+      width: auto; height: auto; clip-path: none; padding: 0.6rem 1rem;
+      background: #f59e0b; color: #090d16; font-weight: 800; border-radius: 0.5rem;
+    }
+    :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+    .emotion-chip[aria-pressed="true"] {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #090d16;
+      border-color: transparent;
+    }
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 flex flex-col min-h-screen">
+  <a href="#main-title" class="skip-link visually-hidden">Skip to Prompt Director</a>
+
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <img src="/assets/virtufilm-brand.png" alt="VirtuFilm" class="w-10 h-10 object-contain drop-shadow-[0_0_12px_rgba(245,158,11,0.45)] group-hover:scale-105 transition">
+        <div>
+          <div class="font-black text-white text-sm tracking-wide flex items-center gap-2">
+            VIRTUFILM AI STUDIO
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">FREE WEB TOOL</span>
+          </div>
+          <div class="text-[11px] text-slate-400" id="header-sub">Behavioral Video Prompt Director • Seedance • Kling • Veo</div>
+        </div>
+      </a>
+
+      <nav aria-label="Tool navigation" class="flex flex-wrap items-center gap-2">
+        <button type="button" id="lang-btn" aria-pressed="false" class="px-3 py-2 min-h-[40px] rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs cursor-pointer">
+          العربية / EN
+        </button>
+        <button type="button" id="byok-open-btn" class="px-3 py-2 min-h-[40px] rounded-xl bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold text-xs cursor-pointer">
+          <i class="fa-solid fa-key mr-1" aria-hidden="true"></i> <span id="byok-btn-lbl">Optional BYOK</span>
+        </button>
+        <a href="/" class="px-3.5 py-2 min-h-[40px] rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 transition">
+          <span id="back-home-lbl">Full Suite</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-8 flex-1 space-y-6">
+    <section class="text-center max-w-3xl mx-auto space-y-2.5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-black uppercase tracking-wider">
+        <i class="fa-solid fa-film" aria-hidden="true"></i>
+        <span id="hero-badge">Zero Sign-Up • 100% Browser-Side • Hard-Rule Validated</span>
+      </div>
+      <h1 id="main-title" tabindex="-1" class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        <span id="hero-title-1">Behavioral Video Prompt Director</span>
+        <span class="gold-text block text-xl sm:text-2xl mt-1" id="hero-title-2">Show Physical Action, Never Abstract Feelings</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" id="hero-desc">
+        AI video models (Seedance, Kling, Veo) cannot render adjectives like "shy" or "nervous". Translate emotions into 3 physical channels (hands, eyes, posture), repeatable character tells, and 2-3s timestamped beats.
+      </p>
+    </section>
+
+    <!-- Mode Tabs -->
+    <div class="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Prompt Director Modes">
+      <button type="button" role="tab" id="tab-director" aria-selected="true" aria-controls="panel-director" class="tab-btn px-4 py-2.5 min-h-[44px] rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-black text-xs cursor-pointer">
+        <i class="fa-solid fa-clapperboard mr-1.5" aria-hidden="true"></i> <span id="tab-director-lbl">1. Prompt Director Studio</span>
+      </button>
+      <button type="button" role="tab" id="tab-linter" aria-selected="false" aria-controls="panel-linter" class="tab-btn px-4 py-2.5 min-h-[44px] rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-black text-xs cursor-pointer">
+        <i class="fa-solid fa-shield-check mr-1.5" aria-hidden="true"></i> <span id="tab-linter-lbl">2. Hard-Rule Linter &amp; Auto-Repair</span>
+      </button>
+    </div>
+
+    <div id="live-status" class="hidden max-w-4xl mx-auto rounded-xl px-4 py-2.5 text-xs bg-cyan-500/10 border border-cyan-500/30 text-cyan-200" role="status" aria-live="polite"></div>
+
+    <!-- PANEL 1: DIRECTOR -->
+    <section id="panel-director" role="tabpanel" aria-labelledby="tab-director" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-5 glass rounded-2xl p-5 space-y-4">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-black uppercase tracking-wider text-amber-300" id="lbl-presets">Quick Scene Presets</div>
+          <div id="preset-buttons" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <form id="director-form" class="space-y-3.5" novalidate>
+          <div class="space-y-1">
+            <label for="in-setting" class="block text-xs font-bold text-slate-200" id="lbl-setting">Scene Setting <span aria-hidden="true">*</span></label>
+            <textarea id="in-setting" name="setting" rows="2" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white"></textarea>
+          </div>
+
+          <fieldset class="border border-slate-800 rounded-xl p-3 space-y-2.5">
+            <legend class="text-xs font-bold text-emerald-300 px-1" id="leg-chars">Characters (Max 2 — @Image1 &amp; @Image2)</legend>
+            <div class="space-y-1">
+              <label for="in-char-a" class="block text-[11px] font-semibold text-slate-300" id="lbl-char-a">@Image1 Personality (plain words)</label>
+              <input id="in-char-a" name="char_a" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" value="quiet observer who fiddles with objects when unsettled">
+            </div>
+            <div class="space-y-1">
+              <label for="in-char-b" class="block text-[11px] font-semibold text-slate-300" id="lbl-char-b">@Image2 Personality (optional — leave empty for solo)</label>
+              <input id="in-char-b" name="char_b" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" value="composed listener who stays still and watches">
+            </div>
+          </fieldset>
+
+          <div class="space-y-1.5">
+            <label for="in-emotions" class="block text-xs font-bold text-slate-200" id="lbl-emotions">Desired Emotions</label>
+            <div id="emotion-chips" class="flex flex-wrap gap-1.5" role="group" aria-label="Emotion choices"></div>
+            <input id="in-emotions" name="emotions" type="text" value="shy, attracted" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="in-duration" class="block text-xs font-bold text-slate-200" id="lbl-duration">Duration (4–15s)</label>
+              <input id="in-duration" name="duration" type="number" min="4" max="15" value="9" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            </div>
+            <div class="space-y-1">
+              <label for="in-model" class="block text-xs font-bold text-slate-200" id="lbl-model">Target Model</label>
+              <select id="in-model" name="model" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                <option value="Seedance">Seedance</option>
+                <option value="Kling">Kling</option>
+                <option value="Veo">Veo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="in-engine" class="block text-xs font-bold text-slate-200" id="lbl-engine">Generation Mode</label>
+            <select id="in-engine" name="engine" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+              <option value="offline">$0 Curated Action Library (Instant, Zero API Key)</option>
+              <option value="gemini">Google Gemini (Uses Your Browser BYOK Key)</option>
+              <option value="openrouter">OpenRouter (Uses Your Browser BYOK Key)</option>
+              <option value="groq">Groq Llama-3.3 (Uses Your Browser BYOK Key)</option>
+            </select>
+          </div>
+
+          <button type="submit" id="generate-btn" class="w-full py-3 min-h-[48px] rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-lg cursor-pointer transition">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1.5" aria-hidden="true"></i> <span id="generate-btn-lbl">Direct &amp; Validate Prompt</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Output Column -->
+      <div class="lg:col-span-7 glass rounded-2xl p-5 space-y-4" aria-live="polite">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <h2 class="text-sm font-black text-white" id="out-heading">Directed Output &amp; Live Hard-Rule Audit</h2>
+          <span id="out-badge" class="px-3 py-1 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">Ready</span>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-amber-300 uppercase" id="out-tells-lbl">Character Tells</span>
+            <button type="button" id="copy-json-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Copy JSON</button>
+          </div>
+          <pre id="out-tells" class="font-mono text-xs text-slate-200 whitespace-pre-wrap break-words" dir="ltr">-</pre>
+        </div>
+
+        <div class="bg-slate-950/90 border border-amber-500/35 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-amber-300 uppercase" id="out-prompt-lbl">Master Video Prompt (English)</span>
+            <button type="button" id="copy-prompt-btn" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold cursor-pointer">Copy Prompt</button>
+          </div>
+          <pre id="out-prompt" class="font-mono text-xs text-amber-50 whitespace-pre-wrap break-words leading-relaxed" dir="ltr">-</pre>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-rose-300 uppercase" id="out-neg-lbl">Mandatory Negative Prompt</span>
+            <button type="button" id="copy-neg-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">Copy Negative</button>
+          </div>
+          <pre id="out-neg" class="font-mono text-xs text-slate-300 whitespace-pre-wrap break-words" dir="ltr">-</pre>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <span class="text-xs font-black text-cyan-300 uppercase block" id="out-notes-lbl">Emotion-to-Action Translation Notes</span>
+          <pre id="out-notes" class="font-mono text-xs text-slate-300 whitespace-pre-wrap break-words" dir="ltr">-</pre>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
+          <span class="text-xs font-black text-emerald-300 uppercase block" id="out-audit-lbl">Hard-Rule Validator Report</span>
+          <ul id="out-audit-list" class="space-y-1.5 text-xs text-slate-300"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: LINTER & AUTO-REPAIR -->
+    <section id="panel-linter" role="tabpanel" aria-labelledby="tab-linter" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-5 glass rounded-2xl p-5 space-y-4">
+        <form id="linter-form" class="space-y-3" novalidate>
+          <div class="space-y-1">
+            <label for="lint-in-prompt" class="block text-xs font-bold text-slate-200" id="lint-prompt-lbl">Paste Any Video Prompt to Audit &amp; Auto-Repair</label>
+            <textarea id="lint-in-prompt" rows="7" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">A shy Japanese traveler @Image1 and @Image2 sit on a bench. Perhaps @Image1 tries to look at @Image2, feeling attracted and nervous. @Image1 says "hello" softly.</textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="lint-in-neg" class="block text-xs font-bold text-slate-200" id="lint-neg-lbl">Existing Negative (optional)</label>
+              <input id="lint-in-neg" type="text" placeholder="blurry, low quality" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            </div>
+            <div class="space-y-1">
+              <label for="lint-in-dur" class="block text-xs font-bold text-slate-200" id="lint-dur-lbl">Target Duration (s)</label>
+              <input id="lint-in-dur" type="number" min="4" max="15" value="8" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 min-h-[48px] rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-lg cursor-pointer">
+            <i class="fa-solid fa-wrench mr-1.5" aria-hidden="true"></i> <span id="lint-submit-lbl">Audit &amp; Auto-Repair Violations</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7 glass rounded-2xl p-5 space-y-4" aria-live="polite">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <h2 class="text-sm font-black text-white" id="lint-res-heading">Before / After Audit Result</h2>
+          <span id="lint-badge" class="px-3 py-1 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">Ready</span>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <span class="text-xs font-black text-rose-300 uppercase block">Violations Found (Before Repair)</span>
+          <ul id="lint-before-list" class="space-y-1 text-xs text-slate-300"></ul>
+        </div>
+
+        <div class="bg-slate-950/90 border border-emerald-500/35 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-emerald-300 uppercase">Auto-Repaired Prompt</span>
+            <button type="button" id="copy-repaired-btn" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold cursor-pointer">Copy Repaired</button>
+          </div>
+          <pre id="lint-out-prompt" class="font-mono text-xs text-slate-100 whitespace-pre-wrap break-words" dir="ltr">-</pre>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <span class="text-xs font-black text-amber-300 uppercase block">Repaired Negative Prompt</span>
+          <pre id="lint-out-neg" class="font-mono text-xs text-slate-300 whitespace-pre-wrap break-words" dir="ltr">-</pre>
+        </div>
+
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <span class="text-xs font-black text-cyan-300 uppercase block">Repairs Applied</span>
+          <ul id="lint-repairs-list" class="space-y-1 text-xs text-slate-300"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle VirtuFilm Tie-in -->
+    <section class="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-amber-500/25">
+      <div class="space-y-1 max-w-2xl">
+        <div class="text-xs font-black text-amber-300 uppercase tracking-wider" id="cta-kicker">Included Inside Cindy AI Director</div>
+        <p class="text-xs sm:text-sm text-slate-200" id="cta-text">
+          Want Cast Sheet Lock (@Handles), Blender 3D Blocking Pro, and 1-click Kling / Seedance / Local ComfyUI rendering in one Windows desktop suite?
+        </p>
+      </div>
+      <a href="/#pricing" class="px-5 py-2.5 min-h-[44px] rounded-xl gold-grad hover:brightness-110 text-slate-950 font-black text-xs inline-flex items-center gap-2 transition">
+        <span id="cta-btn">Explore VirtuFilm AI Studio</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </section>
+  </main>
+
+  <dialog id="byok-dialog" aria-labelledby="byok-title" class="rounded-2xl bg-slate-900 border border-amber-500/40 text-slate-100 max-w-md w-[calc(100%-2rem)] p-5 space-y-4">
+    <form id="byok-form" method="dialog" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 id="byok-title" class="text-sm font-black text-amber-300">Optional Browser BYOK Keys</h2>
+        <button type="button" id="byok-close-btn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Close</button>
+      </div>
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        Stored strictly in your own browser <code>localStorage</code>. Requests go straight from your browser to the chosen provider, then pass through the Hard-Rule Validator locally. Leave empty to use the $0 Curated Action Library.
+      </p>
+      <div class="space-y-1">
+        <label for="byok-gemini" class="block text-xs font-bold text-slate-300">Google Gemini API Key</label>
+        <input id="byok-gemini" type="password" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" placeholder="AIza...">
+      </div>
+      <div class="space-y-1">
+        <label for="byok-openrouter" class="block text-xs font-bold text-slate-300">OpenRouter API Key</label>
+        <input id="byok-openrouter" type="password" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" placeholder="sk-or-...">
+      </div>
+      <div class="space-y-1">
+        <label for="byok-groq" class="block text-xs font-bold text-slate-300">Groq API Key</label>
+        <input id="byok-groq" type="password" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" placeholder="gsk_...">
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="submit" class="flex-1 py-2.5 rounded-xl gold-grad text-slate-950 font-black text-xs cursor-pointer">Save in Browser</button>
+        <button type="button" id="byok-clear-btn" class="px-3 py-2.5 rounded-xl bg-slate-800 text-rose-300 font-bold text-xs cursor-pointer">Clear</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
+      <span>VIRTUFILM AI STUDIO • Behavioral Video Prompt Director</span>
+      <div class="flex items-center gap-4">
+        <a href="/" class="hover:text-amber-300 transition">Home</a>
+        <a href="/terms" class="hover:text-amber-300 transition">Terms</a>
+        <a href="/privacy" class="hover:text-amber-300 transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const SYSTEM_PROMPT = `You are a video prompt director for AI video models (Seedance, Kling, Veo).
+You convert emotional intent into visible, filmable action.
+
+CORE RULE
+Video models cannot render abstract emotions. They render what a camera sees.
+Never output a word that names a feeling (shy, nervous, attracted, sad, awkward)
+as the instruction. Replace every feeling with a concrete physical behavior.
+
+HOW TO TRANSLATE
+1. Break each emotion into three channels:
+   - Hands/objects: what they fiddle with, grip, avoid, or drop
+   - Face/eyes: where they look, how long, what they hide
+   - Body/posture: lean, distance, breath, shoulders, stillness or movement
+2. Give each character a "tell": one signature behavior that repeats across beats.
+3. Build emotion in stages across beats: notice -> hesitate -> hold -> break away.
+   Never let a character announce a feeling in one beat.
+4. Contrast characters through behavior, not adjectives
+   (one fidgets and acts early, the other stays still and observes).
+5. Attraction = a glance that lasts half a second too long, then both look away.
+   Embarrassment = suppressing a reaction (pressing lips, looking down, a breath out).
+6. End on a small shared or unresolved beat, not a resolution.
+
+HARD RULES
+- Use direct verbs. Ban hedging words: perhaps, might, seems, tries to look.
+- Do not describe nationality or ethnicity. Faces come from reference images (@Image1, @Image2).
+- One action per character per beat. Max 2 characters per shot.
+- Set lighting and camera style once at the top, not per beat.
+- No dialogue unless requested. Specify ambient sound instead.
+- Keep beats to 2-3 seconds each. Include an explicit timestamp for every beat.
+- Always add a negative prompt: dialogue, lip sync, glamorous lighting,
+  exaggerated acting, over-the-top blushing, direct camera gaze.
+
+OUTPUT FORMAT (JSON)
+{
+  "tells": {"character_a": "...", "character_b": "..."},
+  "prompt": "full video prompt with references, setting, camera, tells, timed beats",
+  "negative": "...",
+  "notes": "which emotion was converted into which action, in one line each"
+}`;
+
+      const REQUIRED_NEGATIVE_ITEMS = [
+        'dialogue',
+        'lip sync',
+        'glamorous lighting',
+        'exaggerated acting',
+        'over-the-top blushing',
+        'direct camera gaze',
+      ];
+
+      const MODELS = {
+        Seedance: { camera: '35mm natural prime lens, subtle tripod drift, shallow depth of field' },
+        Kling: { camera: '50mm cinema lens, locked-off observational framing with gentle push-in' },
+        Veo: { camera: '40mm anamorphic prime, motivated natural light, observational medium-close framing' },
+      };
+
+      const BANNED_FEELINGS = {
+        shy: 'glances down and adjusts a sleeve cuff',
+        shyly: 'with lowered eyes and a slow turn of the shoulder',
+        nervous: 'taps fingertips quietly against a cup rim',
+        nervously: 'with quick fingertip taps against the table edge',
+        attracted: 'holds eye contact half a second longer than usual before looking down',
+        attraction: 'a lingering half-second gaze followed by a quick look away',
+        sad: 'lowers shoulders and stares past the edge of the table without blinking',
+        sadly: 'with slumped shoulders and slow downward gaze',
+        awkward: 'shifts weight between feet and pauses mid-reach',
+        awkwardly: 'stiffly pausing mid-reach before pulling the hand back',
+        angry: 'tightens jaw and sets the glass down with a sharp click',
+        happy: 'softens around the eyes and lets a brief corner-mouth lift show',
+        anxious: 'rolls a ring around one finger and checks the doorway twice',
+        embarrassed: 'presses lips together, drops eyes to the table, and exhales through the nose',
+        embarrassment: 'pressed lips, averted gaze, and a quiet exhale',
+        lonely: 'leaves the opposite chair untouched and wraps both hands around a cooling mug',
+        scared: 'freezes mid-step, pulls elbows tight to the ribs, and widens eyes',
+        jealous: 'narrows eyes at the doorway and grips the napkin until knuckles whiten',
+        guilty: 'drops gaze to the floor and slides the object slightly out of reach',
+        relieved: 'drops both shoulders an inch and lets out a long quiet breath',
+        suspicious: 'narrows eyes and keeps shoulders angled sideways toward the exit',
+        protective: 'angles shoulders between the doorway and the other seat',
+        hopeful: 'leans forward two inches and parts lips slightly without speaking',
+        hesitant: 'lifts one hand an inch above the table, then sets it back down',
+        overwhelmed: 'sets both palms flat on the table and exhales slowly',
+        confused: 'tilts head slightly, blinks twice, and pauses mid-gesture',
+        tense: 'holds shoulders high and keeps both forearms rigid on the table',
+        flustered: 'touches the back of the neck and drops gaze to the tabletop',
+      };
+
+      const HEDGING_RULES = [
+        [/\btries to look\b/gi, 'looks'],
+        [/\btrying to look\b/gi, 'looking'],
+        [/\btried to look\b/gi, 'looked'],
+        [/\btry to look\b/gi, 'look'],
+        [/\bappears to be\b/gi, 'stays'],
+        [/\bappears to\b/gi, ''],
+        [/\bseems to be\b/gi, 'is'],
+        [/\bseems to\b/gi, ''],
+        [/\bseemingly\b/gi, ''],
+        [/\bperhaps\b/gi, ''],
+        [/\bmight\b/gi, ''],
+        [/\bpossibly\b/gi, ''],
+        [/\bmaybe\b/gi, ''],
+        [/\bapparently\b/gi, ''],
+        [/\balmost as if\b/gi, 'as'],
+        [/\bkind of\b/gi, ''],
+        [/\bsort of\b/gi, ''],
+        [/\bsomewhat\b/gi, ''],
+        [/\bseems\b/gi, 'stays'],
+      ];
+
+      const NATIONALITIES = [
+        'egyptian', 'american', 'british', 'english', 'french', 'german', 'italian',
+        'spanish', 'russian', 'turkish', 'persian', 'iranian', 'japanese', 'korean',
+        'chinese', 'indian', 'pakistani', 'arab', 'arabic', 'middle eastern',
+        'mediterranean', 'scandinavian', 'nordic', 'slavic', 'caucasian', 'asian',
+        'african', 'nigerian', 'moroccan', 'lebanese', 'syrian', 'saudi',
+        'latino', 'latina', 'hispanic', 'mexican', 'brazilian', 'european',
+      ];
+
+      const RACIAL_PHRASES = [
+        /\b(?:black|white|brown)\s+(?:man|woman|person|girl|boy|guy|lady|actor|actress|skin|complexion|couple|stranger)\b/gi,
+        /\b(?:dark|fair|olive|pale|light)[-\s]skinned\b/gi,
+      ];
+
+      const LIBRARY = {
+        shy: {
+          aliases: ['shy', 'timid', 'خجل', 'خجول', 'خجولة', 'مكسوف'],
+          tell_a: 'adjusts sleeve cuff with thumb and forefinger',
+          tell_b: 'keeps both palms flat on the table and watches quietly',
+          stages: {
+            notice: ['looks up toward @B for one beat, then drops eyes to the cup handle', 'keeps posture still, tracking @A\'s movement with calm eyes'],
+            hesitate: ['slides one hand halfway toward the napkin, stops, and pulls back to the sleeve cuff', 'tilts head two degrees and waits without speaking'],
+            hold: ['lifts gaze just to @B\'s chin while turning the cup a quarter-turn', 'holds steady eye line without breaking stillness'],
+            break_away: ['tucks chin slightly and looks out toward the rain-streaked glass', 'exhales quietly and looks down at the table edge'],
+            unresolved: ['rests fingers lightly on the cup rim as @B nudges the sugar bowl half an inch closer', 'nudges the sugar bowl half an inch closer, leaving both hands still'],
+          },
+          note: 'shy -> sleeve-cuff fidget, downward tabletop gaze, inward shoulder angle',
+        },
+        nervous: {
+          aliases: ['nervous', 'anxious', 'توتر', 'متوتر', 'متوترة', 'قلق'],
+          tell_a: 'twists the ring on the left finger between thumb and forefinger',
+          tell_b: 'folds hands cleanly over one knee, unmoving',
+          stages: {
+            notice: ['glances sharply toward the entrance, then drops eyes to the wristwatch', 'observes @A from across the table with steady shoulders'],
+            hesitate: ['reaches for the paper receipt, folds one corner, then twists the ring again', 'shifts gaze once to @A\'s moving fingers, then back to @A\'s face'],
+            hold: ['inhales through the nose and grips the cup base for two beats', 'leans forward an inch, resting one forearm on the wood'],
+            break_away: ['lets out a short breath and turns shoulders toward the window', 'lowers chin slightly and blinks once'],
+            unresolved: ['stops twisting the ring, leaving both thumbs pressed against the table edge', 'leaves one hand open on the table between them'],
+          },
+          note: 'nervous -> ring twisting, doorway-to-watch eye flicks, forward seat-edge posture',
+        },
+        attracted: {
+          aliases: ['attracted', 'attraction', 'romantic', 'smitten', 'إعجاب', 'معجب', 'انجذاب'],
+          tell_a: 'traces a slow line down the side of the glass with one fingertip',
+          tell_b: 'touches the collar once whenever @A looks up',
+          stages: {
+            notice: ['catches @B\'s eyes from across the table and stops moving the glass', 'notices @A looking and pauses mid-reach toward the saucer'],
+            hesitate: ['starts to lift the glass, sets it back down, and looks at @B\'s mouth briefly', 'touches the shirt collar once and leans forward an inch'],
+            hold: ['holds @B\'s gaze half a second too long without blinking', 'holds the glance half a second too long before the corner of the mouth lifts slightly'],
+            break_away: ['looks down sharply toward the napkin while pressing lips flat', 'turns gaze toward the window glass and exhales quietly'],
+            unresolved: ['glances back up just as @B looks away, leaving the glass untouched between them', 'looks back toward the table edge with fingers resting near the saucer'],
+          },
+          note: 'attracted -> half-second-too-long held glance, simultaneous look-away, glass-rim tracing',
+        },
+        embarrassed: {
+          aliases: ['embarrassed', 'embarrassment', 'flustered', 'إحراج', 'محرج'],
+          tell_a: 'presses lips flat and smooths the napkin corner twice',
+          tell_b: 'looks sideways toward the wall to give space',
+          stages: {
+            notice: ['freezes mid-motion as the spoon clinks against the saucer', 'glances briefly toward the clinking cup, then stops'],
+            hesitate: ['presses lips together tightly and drops eyes straight down to the napkin', 'keeps hands still on the chair arm and looks toward the window'],
+            hold: ['exhales slowly through the nose while flattening the napkin corner twice', 'waits quietly without turning back toward @A'],
+            break_away: ['tucks chin toward the collar and slides the saucer an inch aside', 'tilts head back slightly and blinks slowly'],
+            unresolved: ['lifts eyes half-way to check @B, fingers still on the napkin', 'turns back just enough to meet @A\'s lower glance before both look down'],
+          },
+          note: 'embarrassed -> suppressed reaction (pressed lips, eye drop, quiet nasal exhale)',
+        },
+        sad: {
+          aliases: ['sad', 'grief', 'heartbroken', 'حزن', 'حزين', 'حزينة'],
+          tell_a: 'runs one thumb slowly along the worn handle of the mug',
+          tell_b: 'keeps hands clasped tightly flat on the knee',
+          stages: {
+            notice: ['hears the door latch click and stays facing the window without turning', 'steps inside quietly and stops two paces from the table'],
+            hesitate: ['lets the thumb stop on the mug handle, shoulders dropping half an inch', 'reaches toward the empty chair back, then leaves the hand resting there'],
+            hold: ['stares down at the untouched tabletop while blinking slowly', 'watches @A\'s lowered shoulders without stepping closer'],
+            break_away: ['pulls both hands off the mug and tucks them into coat pockets', 'looks down at the floor beside the chair'],
+            unresolved: ['turns head slightly toward the doorway light while @B stays standing by the chair', 'leaves a folded paper on the table corner without sitting'],
+          },
+          note: 'sad -> slack hands on cooling mug, unfocused window stare, dropped shoulders',
+        },
+        awkward: {
+          aliases: ['awkward', 'uncomfortable', 'ارتباك', 'متخشب'],
+          tell_a: 'checks the dark phone screen without unlocking it',
+          tell_b: 'clears throat silently and adjusts the watch strap',
+          stages: {
+            notice: ['reaches toward the receipt on the counter at the same moment as @B', 'extends one hand toward the receipt, stops two inches short'],
+            hesitate: ['snatches hand back to the coat pocket and looks at the ceiling corner', 'pulls hand back to adjust the watch strap with rigid elbows'],
+            hold: ['shifts weight from left foot to right while gripping the dark phone', 'stands stiffly at a 45-degree angle toward the door'],
+            break_away: ['turns sideways to pick up the bag strap', 'steps half a pace back toward the counter edge'],
+            unresolved: ['glances at the receipt still sitting between them, hand frozen on the phone', 'nods once toward the door without moving feet'],
+          },
+          note: 'awkward -> mistimed reach & pull-back, dark-phone grip, stiff stance',
+        },
+        angry: {
+          aliases: ['angry', 'mad', 'غضب', 'غاضب', 'زعلان'],
+          tell_a: 'sets the object down sharply and aligns its edge parallel to the table',
+          tell_b: 'keeps hands visible and completely motionless on the wood',
+          stages: {
+            notice: ['stops mid-step as @B enters, jaw tightening visibly', 'crosses the threshold and stops before reaching the table'],
+            hesitate: ['picks up the folder, pauses a beat, then drops it flat onto the wood', 'keeps both palms flat and motionless at the table edge'],
+            hold: ['locks an unblinking stare on @B while breathing slowly through flared nostrils', 'holds posture steady without breaking eye line'],
+            break_away: ['turns torso sharply toward the window and grips the sill with one hand', 'looks down at the dropped folder without reaching for it'],
+            unresolved: ['keeps back half-turned, fingers white against the window sill', 'leaves the folder untouched and steps back toward the doorway'],
+          },
+          note: 'angry -> clenched jaw, sharp object placement, white-knuckle sill grip',
+        },
+        protective: {
+          aliases: ['protective', 'caring', 'حماية', 'حرص'],
+          tell_a: 'places one hand lightly on the back of @B\'s chair while checking the hall',
+          tell_b: 'pulls the coat tighter around the shoulders without looking up',
+          stages: {
+            notice: ['glances toward the corridor footsteps, then steps closer to @B\'s table', 'pulls the coat collar higher and lowers eyes to the cup'],
+            hesitate: ['reaches toward @B\'s shoulder, stops an inch short, and rests the hand on the chair back', 'keeps both hands wrapped around the ceramic mug'],
+            hold: ['angles shoulders between the corridor doorway and @B\'s seat', 'exhales slowly and leans an inch back toward the chair'],
+            break_away: ['slides the untouched water glass closer to @B\'s elbow', 'looks down at the glass without lifting eyes'],
+            unresolved: ['keeps one hand resting on the chair back while watching the hall glass', 'touches the edge of the slid glass with two fingertips'],
+          },
+          note: 'protective -> corridor scan, angling body between door and seat, chair-back hand',
+        },
+        guilty: {
+          aliases: ['guilty', 'ashamed', 'ذنب', 'ندم'],
+          tell_a: 'rubs the back of the left wrist slowly with the right thumb',
+          tell_b: 'watches quietly without stepping forward',
+          stages: {
+            notice: ['hears footsteps stop behind the shoulder and freezes with the key in hand', 'pauses in the doorway, watching @A\'s back'],
+            hesitate: ['starts to turn around, stops halfway, and lowers eyes to the floor tiles', 'takes one quiet step inside and stops by the doorframe'],
+            hold: ['sets the key silently on the counter edge and rubs the left wrist', 'keeps gaze steady on the key without lifting eyes to @A'],
+            break_away: ['steps aside toward the wall to clear the path', 'exhales slowly and looks down at the doorframe'],
+            unresolved: ['keeps eyes fixed on the floor while @B looks at the key on the counter', 'reaches toward the key, pauses an inch above it, and stops'],
+          },
+          note: 'guilty -> floor-fixed eyes, wrist rubbing, silent object return',
+        },
+        lonely: {
+          aliases: ['lonely', 'alone', 'وحدة', 'وحيد'],
+          tell_a: 'turns the cooling mug slowly clockwise between both palms',
+          tell_b: '',
+          stages: {
+            notice: ['glances at the empty chair opposite, then shifts eyes to the window street', ''],
+            hesitate: ['lifts one hand toward the opposite spoon, stops, and brings it back to the mug', ''],
+            hold: ['wraps both palms tighter around the ceramic mug and leans toward the glass', ''],
+            break_away: ['drops gaze to the empty table surface between the mug and second chair', ''],
+            unresolved: ['continues turning the mug slowly as headlights sweep across the empty chair', ''],
+          },
+          note: 'lonely -> off-center seating beside empty chair, slow mug rotation',
+        },
+      };
+
+      const PRESETS = [
+        {
+          id: 'cafe',
+          en: 'Rainy Cafe (Shy + Attracted)',
+          ar: 'مقهى ممطر (خجل + إعجاب)',
+          setting: 'quiet corner cafe at dusk, rain-streaked glass window, warm brass pendant lamp, two ceramic cups on dark wood',
+          charA: 'quiet observer who fiddles with objects when unsettled',
+          charB: 'composed listener who stays physically still and watches',
+          emotions: 'shy, attracted',
+          duration: 9,
+          model: 'Seedance',
+        },
+        {
+          id: 'hospital',
+          en: 'Hospital Hall (Nervous + Protective)',
+          ar: 'ممر مستشفى (توتر + حماية)',
+          setting: 'dim hospital waiting corridor at night, cool fluorescent strip, plastic chairs along a pale wall',
+          charA: 'restless sleeper-deprived relative pacing in place',
+          charB: 'steady friend keeping calm physical anchor',
+          emotions: 'nervous, protective',
+          duration: 10,
+          model: 'Kling',
+        },
+        {
+          id: 'platform',
+          en: 'Train Platform (Sad + Guilty)',
+          ar: 'رصيف قطار (حزن + ذنب)',
+          setting: 'overcast empty train platform in morning mist, wet concrete, yellow safety line',
+          charA: 'withdrawn traveler holding a worn suitcase handle',
+          charB: 'quiet latecomer carrying a folded envelope',
+          emotions: 'sad, guilty',
+          duration: 9,
+          model: 'Veo',
+        },
+        {
+          id: 'diner',
+          en: 'Midnight Diner Solo (Lonely)',
+          ar: 'مطعم ليلي فردي (وحدة)',
+          setting: 'empty late-night roadside diner booth, neon reflection on wet glass, cooling mug of coffee',
+          charA: 'quiet night-shift worker sitting off-center in a two-person booth',
+          charB: '',
+          emotions: 'lonely',
+          duration: 8,
+          model: 'Veo',
+        },
+      ];
+
+      const BEAT_RE = /(?:^|\n|\s)(?:\[)?(\d{1,2})\s*s?\s*(?:[-–—]|to)\s*(\d{1,2})\s*s?(?:\])?\s*[:\-–]?\s*/gi;
+      const CAM_LEAK_RE = /\b(?:\d{2,3}\s*mm|anamorphic|prime\s+lens|push[-\s]?in|pull[-\s]?out|dolly\s+(?:in|out|left|right)|tracking\s+shot|crane\s+shot|whip\s+pan|key\s+light|rim\s+light|fill\s+light|backlit|color\s+grad(?:e|ing)|shallow\s+depth\s+of\s+field|f\/\d+(?:\.\d+)?)\b/gi;
+      const DLG_LEAK_RE = /(?:\b(?:says|speaks|whispers|asks|replies|mumbles|shouts)\b\s*[:,"]|"[^"\n]{2,}"|(?<![A-Za-z0-9])'[^'\n]{3,}'(?![A-Za-z0-9]))/gi;
+      const AMBIENT_RE = /\b(?:ambient\s+sound|soundscape|audio\s*:|room\s+tone|rain|footsteps|hum\s+of|clock\s+tick|clink|rustle|breathing|no\s+dialogue)\b/i;
+
+      let lang = 'en';
+      let lastOut = null;
+      const $ = (id) => document.getElementById(id);
+
+      function partitionBeats(totalSec) {
+        const d = Math.max(2, Math.min(20, parseInt(totalSec || 8, 10)));
+        const durs = [];
+        let rem = d;
+        while (rem > 0) {
+          if (rem === 2 || rem === 4) { durs.push(2); rem -= 2; }
+          else if (rem === 3) { durs.push(3); rem -= 3; }
+          else {
+            let step = durs.length % 2 === 0 ? 2 : 3;
+            if (rem - step === 1) step = 2;
+            durs.push(step);
+            rem -= step;
+          }
+        }
+        const out = [];
+        let cur = 0;
+        for (const s of durs) { out.push([cur, cur + s]); cur += s; }
+        return out;
+      }
+
+      function extractBeats(text) {
+        if (!text) return [];
+        const re = new RegExp(BEAT_RE.source, 'gi');
+        const matches = [...text.matchAll(re)];
+        return matches.map((m, idx) => {
+          const start = parseInt(m[1], 10);
+          const end = parseInt(m[2], 10);
+          const bodyStart = m.index + m[0].length;
+          const bodyEnd = idx + 1 < matches.length ? matches[idx + 1].index : text.length;
+          const seg = text.slice(bodyStart, bodyEnd).trim().split(/\n+\s*(?:Ambient\s+Sound|Audio|Sound)\s*:/i)[0].trim();
+          return { index: idx + 1, start, end, duration: end - start, offset: m.index, text: seg };
+        });
+      }
+
+      function validatePrompt(payload, totalDuration = 8, charCount = 2) {
+        const violations = [];
+        const tells = payload.tells || {};
+        const promptText = String(payload.prompt || '');
+        const negText = String(payload.negative || '');
+        const surface = `${promptText}\n${tells.character_a || ''}\n${tells.character_b || ''}`;
+
+        const foundFeelings = Object.keys(BANNED_FEELINGS).filter((f) => new RegExp(`\\b${f}\\b`, 'i').test(surface));
+        if (foundFeelings.length) violations.push({ rule: 'no_abstract_feelings', message: `Abstract feeling(s): ${foundFeelings.join(', ')}` });
+
+        const foundHedge = [];
+        HEDGING_RULES.forEach(([rx]) => {
+          const m = surface.match(new RegExp(rx.source, 'gi'));
+          if (m) foundHedge.push(...m);
+        });
+        if (foundHedge.length) violations.push({ rule: 'no_hedging', message: `Hedging word(s): ${[...new Set(foundHedge)].join(', ')}` });
+
+        const foundNat = NATIONALITIES.filter((n) => new RegExp(`\\b${n}\\b`, 'i').test(surface));
+        RACIAL_PHRASES.forEach((rx) => {
+          const m = surface.match(new RegExp(rx.source, 'gi'));
+          if (m) foundNat.push(...m);
+        });
+        if (foundNat.length) violations.push({ rule: 'no_nationality_ethnicity', message: `Nationality/ethnicity tag(s): ${[...new Set(foundNat)].join(', ')}` });
+
+        if (/@Image([3-9]|\d{2,})\b/i.test(promptText)) violations.push({ rule: 'max_two_characters', message: 'More than 2 character references (@Image3+).' });
+        if (!promptText.includes('@Image1')) violations.push({ rule: 'reference_tags', message: 'Missing @Image1 reference.' });
+        if (charCount >= 2 && !promptText.includes('@Image2')) violations.push({ rule: 'reference_tags', message: 'Missing @Image2 reference.' });
+
+        const beats = extractBeats(promptText);
+        if (!beats.length) {
+          violations.push({ rule: 'explicit_beat_timestamps', message: 'No explicit 2-3s beat timestamps (e.g. 0s-2s:).' });
+        } else {
+          const badDurs = beats.filter((b) => b.duration < 2 || b.duration > 3);
+          if (badDurs.length) violations.push({ rule: 'beat_duration_2_to_3s', message: `Beat(s) outside 2-3s: ${badDurs.map((b) => `${b.start}s-${b.end}s`).join(', ')}` });
+          if (beats[0].start !== 0 || beats[beats.length - 1].end !== totalDuration) {
+            violations.push({ rule: 'beat_coverage', message: `Beats cover ${beats[0].start}s..${beats[beats.length - 1].end}s instead of 0s..${totalDuration}s.` });
+          }
+          for (let i = 1; i < beats.length; i++) {
+            if (beats[i - 1].end !== beats[i].start) {
+              violations.push({ rule: 'beat_contiguity', message: `Gap between ${beats[i - 1].end}s and ${beats[i].start}s.` });
+              break;
+            }
+          }
+          const camLeaks = beats.flatMap((b) => b.text.match(new RegExp(CAM_LEAK_RE.source, 'gi')) || []);
+          if (camLeaks.length) violations.push({ rule: 'no_per_beat_camera_lighting', message: `Camera/lighting repeated in beats: ${[...new Set(camLeaks)].join(', ')}` });
+        }
+
+        const cleanedDlg = promptText.replace(/\bno\s+dialogue\b/gi, '');
+        if (new RegExp(DLG_LEAK_RE.source, 'gi').test(cleanedDlg)) violations.push({ rule: 'no_dialogue', message: 'Dialogue/quoted speech found.' });
+        if (!AMBIENT_RE.test(promptText)) violations.push({ rule: 'ambient_sound_required', message: 'Missing ambient sound cue.' });
+
+        const negLow = negText.toLowerCase();
+        const missingNeg = REQUIRED_NEGATIVE_ITEMS.filter((x) => !negLow.includes(x));
+        if (missingNeg.length) violations.push({ rule: 'mandatory_negative_prompt', message: `Negative prompt missing: ${missingNeg.join(', ')}` });
+
+        if (!String(tells.character_a || '').trim()) violations.push({ rule: 'character_tell', message: 'Missing character_a tell.' });
+        if (charCount >= 2 && !String(tells.character_b || '').trim()) violations.push({ rule: 'character_tell', message: 'Missing character_b tell.' });
+
+        const score = Math.max(0, Math.round(100 * (10 - violations.length) / 10));
+        return { passed: violations.length === 0, errorCount: violations.length, score, beats, violations };
+      }
+
+      function repairPrompt(payload, totalDuration = 8, charCount = 2) {
+        const repairs = [];
+        const out = JSON.parse(JSON.stringify(payload || {}));
+        out.tells = out.tells && typeof out.tells === 'object' ? out.tells : {};
+        if (!String(out.tells.character_a || '').trim()) out.tells.character_a = 'adjusts sleeve cuff once between beats';
+        if (charCount >= 2 && !String(out.tells.character_b || '').trim()) out.tells.character_b = 'keeps both hands flat and unmoving';
+        if (charCount === 1) out.tells.character_b = '';
+
+        const cleanStr = (s, label) => {
+          let txt = String(s || '');
+          for (const [f, repl] of Object.entries(BANNED_FEELINGS)) {
+            const rx = new RegExp(`\\b${f}\\b`, 'gi');
+            if (rx.test(txt)) {
+              txt = txt.replace(rx, repl);
+              if (label) repairs.push(`Replaced '${f}' -> '${repl}'`);
+            }
+          }
+          HEDGING_RULES.forEach(([rx, repl]) => {
+            const r = new RegExp(rx.source, 'gi');
+            if (r.test(txt)) {
+              txt = txt.replace(r, repl);
+              if (label) repairs.push(`Removed/rewrote hedging (${rx.source})`);
+            }
+          });
+          NATIONALITIES.forEach((n) => {
+            const r = new RegExp(`\\b${n}\\b\\s*`, 'gi');
+            if (r.test(txt)) {
+              txt = txt.replace(r, '');
+              if (label) repairs.push(`Removed nationality/ethnicity '${n}'`);
+            }
+          });
+          RACIAL_PHRASES.forEach((rx) => {
+            const r = new RegExp(rx.source, 'gi');
+            if (r.test(txt)) {
+              txt = txt.replace(r, 'person');
+              if (label) repairs.push('Replaced racial descriptor with neutral "person"');
+            }
+          });
+          return txt.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.!?;:])/g, '$1').trim();
+        };
+
+        out.tells.character_a = cleanStr(out.tells.character_a, false);
+        if (out.tells.character_b) out.tells.character_b = cleanStr(out.tells.character_b, false);
+
+        let p = cleanStr(out.prompt || '', true);
+        if (/@Image([3-9]|\d{2,})\b/i.test(p)) {
+          p = p.replace(/@Image([3-9]|\d{2,})\b/gi, charCount >= 2 ? '@Image2' : '@Image1');
+          repairs.push('Capped character references to max 2');
+        }
+        if (new RegExp(DLG_LEAK_RE.source, 'gi').test(p.replace(/\bno\s+dialogue\b/gi, ''))) {
+          p = p.replace(/\b(?:says|speaks|whispers|asks|replies)\b\s*[:,]?\s*"[^"]*"/gi, 'presses lips closed without speaking');
+          p = p.replace(/"[^"\n]{2,}"/g, 'silent gesture');
+          repairs.push('Replaced dialogue with silent physical action');
+        }
+
+        const beats = extractBeats(p);
+        const firstOffset = beats.length ? beats[0].offset : p.length;
+        let header = p.slice(0, firstOffset).trim();
+        if (!p.includes('@Image1')) {
+          header = `References: ${charCount === 1 ? '@Image1' : '@Image1 and @Image2'}. ${header}`.trim();
+          repairs.push('Added missing @Image1/@Image2 references');
+        } else if (charCount >= 2 && !p.includes('@Image2')) {
+          header = header.replace('@Image1', '@Image1, @Image2');
+          repairs.push('Added missing @Image2 reference');
+        }
+        if (!/\b(?:light|lighting|lamp|daylight|tungsten|fluorescent|dusk|lens|mm|camera|framing)\b/i.test(header)) {
+          header = `${header}\nLighting & Camera: 35mm natural prime lens, motivated practical lighting, shallow depth of field.`.trim();
+          repairs.push('Added Lighting & Camera once at top');
+        }
+
+        const slots = partitionBeats(totalDuration);
+        let beatLines = [];
+        if (!beats.length) {
+          const fallback = [
+            '@Image1 stills both hands and glances toward the doorway',
+            '@Image1 pauses mid-reach and drops gaze to the table',
+            '@Image1 holds stillness for a beat and exhales quietly',
+            '@Image1 looks toward the window, leaving the moment unresolved',
+          ];
+          beatLines = slots.map(([s, e], i) => `${s}s-${e}s: ${fallback[i % fallback.length]}`);
+          repairs.push(`Created ${slots.length} contiguous 2-3s beats (0s-${totalDuration}s)`);
+        } else {
+          const bodies = beats.map((b) => {
+            let bt = b.text;
+            if (new RegExp(CAM_LEAK_RE.source, 'gi').test(bt)) {
+              bt = bt.replace(new RegExp(CAM_LEAK_RE.source, 'gi'), '').replace(/[ \t]{2,}/g, ' ').trim();
+              repairs.push(`Removed camera/lighting repeat from beat ${b.index}`);
+            }
+            return bt || '@Image1 holds stillness and drops gaze';
+          });
+          const needRetime = beats[0].start !== 0 || beats[beats.length - 1].end !== totalDuration || beats.some((b) => b.duration < 2 || b.duration > 3);
+          if (needRetime) {
+            beatLines = slots.map(([s, e], i) => `${s}s-${e}s: ${bodies[Math.min(i, bodies.length - 1)]}`);
+            repairs.push(`Retimed beats into 2-3s intervals (0s-${totalDuration}s)`);
+          } else {
+            beatLines = beats.map((b, i) => `${b.start}s-${b.end}s: ${bodies[i]}`);
+          }
+        }
+
+        const ambMatch = p.match(/(?:Ambient\s+Sound|Audio|Sound)\s*:\s*([^\n]+)/i);
+        const ambLine = ambMatch
+          ? `Ambient Sound: ${ambMatch[1].trim()}`
+          : (AMBIENT_RE.test(p) ? '' : 'Ambient Sound: quiet room tone, soft cloth rustle, faint distant rain, no dialogue.');
+        if (!ambMatch && !AMBIENT_RE.test(p)) repairs.push('Added explicit Ambient Sound line');
+
+        out.prompt = [header, ...beatLines, ambLine].filter(Boolean).join('\n');
+
+        const existingNeg = String(out.negative || '').split(',').map((s) => s.trim()).filter(Boolean);
+        const lowSet = existingNeg.map((x) => x.toLowerCase());
+        const addedNeg = [];
+        REQUIRED_NEGATIVE_ITEMS.forEach((req) => {
+          if (!lowSet.some((x) => x.includes(req))) {
+            existingNeg.push(req);
+            addedNeg.push(req);
+          }
+        });
+        if (addedNeg.length) repairs.push(`Added mandatory negative term(s): ${addedNeg.join(', ')}`);
+        out.negative = existingNeg.join(', ');
+        if (!String(out.notes || '').trim()) out.notes = 'Converted emotional intent into visible physical actions and tells.';
+
+        return { payload: out, repairs, validation: validatePrompt(out, totalDuration, charCount) };
+      }
+
+      function resolveEmotions(raw) {
+        const toks = String(raw || '').split(/[,+/&،\n]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+        const found = [];
+        for (const t of toks) {
+          if (LIBRARY[t] && !found.includes(t)) { found.push(t); continue; }
+          for (const [k, entry] of Object.entries(LIBRARY)) {
+            if (entry.aliases.some((a) => t === a || t.includes(a)) && !found.includes(k)) {
+              found.push(k);
+              break;
+            }
+          }
+        }
+        return found.length ? found : ['shy', 'attracted'];
+      }
+
+      function synthesizeOffline({ setting, charA, charB, emotionsRaw, duration, model }) {
+        const hasB = Boolean(charB.trim());
+        const emos = resolveEmotions(emotionsRaw);
+        const primary = LIBRARY[emos[0]];
+        const secondary = emos[1] ? LIBRARY[emos[1]] : primary;
+        const bind = (s) => s.replace(/@A/g, '@Image1').replace(/@B/g, hasB ? '@Image2' : 'the empty seat');
+
+        const tellA = bind(primary.tell_a);
+        const tellB = hasB ? bind(secondary.tell_b || primary.tell_b || 'keeps both hands still') : '';
+        const slots = partitionBeats(duration);
+        const stages = slots.length === 2
+          ? ['notice', 'unresolved']
+          : slots.length === 3
+            ? ['notice', 'hesitate', 'unresolved']
+            : slots.length === 4
+              ? ['notice', 'hesitate', 'hold', 'unresolved']
+              : ['notice', 'hesitate', 'hold', 'break_away', ...Array(Math.max(0, slots.length - 5)).fill('hold'), 'unresolved'];
+
+        const beats = slots.map(([s, e], i) => {
+          const st = stages[i];
+          const srcA = i % 2 === 0 ? primary : secondary;
+          const srcB = i % 2 === 0 ? secondary : primary;
+          const actA = bind(srcA.stages[st][0]);
+          const actB = hasB ? bind(srcB.stages[st][1]) : '';
+          return hasB && actB ? `${s}s-${e}s: @Image1 ${actA}; @Image2 ${actB}.` : `${s}s-${e}s: @Image1 ${actA}.`;
+        });
+
+        const cam = (MODELS[model] || MODELS.Seedance).camera;
+        const refs = hasB ? `@Image1 (${charA || 'observer'}), @Image2 (${charB})` : `@Image1 (${charA || 'observer'})`;
+        const cleanSetting = (setting || 'quiet corner cafe at dusk').trim().replace(/\.$/, '');
+        const fullPrompt = [
+          `Target Model: ${model} | References: ${refs}.`,
+          `Setting: ${cleanSetting}.`,
+          `Lighting & Camera (locked for entire shot): ${cam}; motivated warm practical light balanced with cool window ambient.`,
+          `Character Tells: @Image1 ${tellA}${hasB ? `; @Image2 ${tellB}.` : '.'}`,
+          ...beats,
+          'Ambient Sound: quiet room tone, subtle cloth rustle, soft contact sounds on wood, no dialogue.',
+        ].join('\n');
+
+        const notes = emos.map((k) => LIBRARY[k].note).join('\n');
+        const repaired = repairPrompt({
+          tells: { character_a: tellA, character_b: tellB },
+          prompt: fullPrompt,
+          negative: REQUIRED_NEGATIVE_ITEMS.join(', '),
+          notes,
+        }, duration, hasB ? 2 : 1);
+
+        return { ...repaired.payload, engineUsed: '$0 Action Library', repairs: repaired.repairs, validation: repaired.validation };
+      }
+
+      async function callBrowserByok(provider, key, params) {
+        const userMsg = [
+          `setting: ${params.setting}`,
+          `characters:\n- @Image1: ${params.charA || 'ordinary demeanor'}${params.charB ? `\n- @Image2: ${params.charB}` : ''}`,
+          `desired emotions: ${params.emotionsRaw}`,
+          `total duration: ${params.duration} seconds`,
+          `target model: ${params.model}`,
+          'dialogue requested: no (specify ambient sound instead)',
+          'Return ONLY valid JSON matching the exact OUTPUT FORMAT schema.',
+        ].join('\n');
+
+        let text = '';
+        if (provider === 'gemini') {
+          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+              contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+              generationConfig: { temperature: 0.4, maxOutputTokens: 4096, responseMimeType: 'application/json' },
+            }),
+          });
+          if (!r.ok) throw new Error(`Gemini HTTP ${r.status}`);
+          const d = await r.json();
+          text = d.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        } else {
+          const url = provider === 'openrouter' ? 'https://openrouter.ai/api/v1/chat/completions' : 'https://api.groq.com/openai/v1/chat/completions';
+          const modelId = provider === 'openrouter' ? 'google/gemini-2.5-flash-lite' : 'llama-3.3-70b-versatile';
+          const r = await fetch(url, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: modelId,
+              messages: [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'user', content: userMsg }],
+              temperature: 0.4,
+              max_tokens: 4096,
+              response_format: { type: 'json_object' },
+            }),
+          });
+          if (!r.ok) throw new Error(`${provider} HTTP ${r.status}`);
+          const d = await r.json();
+          text = d.choices?.[0]?.message?.content || '';
+        }
+        const cleaned = text.trim().replace(/^```(?:json)?\s*|\s*```$/gm, '');
+        const parsed = JSON.parse(cleaned);
+        const repaired = repairPrompt(parsed, params.duration, params.charB ? 2 : 1);
+        return { ...repaired.payload, engineUsed: `BYOK ${provider}`, repairs: repaired.repairs, validation: repaired.validation };
+      }
+
+      function getKeys() {
+        try { return JSON.parse(localStorage.getItem('vf_bpd_keys') || '{}'); } catch { return {}; }
+      }
+
+      function showStatus(msg) {
+        const box = $('live-status');
+        if (!msg) { box.classList.add('hidden'); box.textContent = ''; return; }
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      }
+
+      function renderAuditItems(ul, validation, repairs) {
+        ul.textContent = '';
+        const beatsStr = (validation.beats || []).map((b) => `${b.start}s-${b.end}s`).join(' | ');
+        const sLi = document.createElement('li');
+        sLi.className = 'text-slate-200 font-semibold';
+        sLi.textContent = `Score: ${validation.score}/100 • Beats (${validation.beats?.length || 0}): ${beatsStr}`;
+        ul.appendChild(sLi);
+
+        if (validation.violations?.length) {
+          validation.violations.forEach((v) => {
+            const li = document.createElement('li');
+            li.className = 'text-rose-300';
+            li.textContent = `• ${v.message}`;
+            ul.appendChild(li);
+          });
+        } else {
+          const ok = document.createElement('li');
+          ok.className = 'text-emerald-300';
+          ok.textContent = '✓ All Hard Rules PASSED (0 banned feelings, 0 hedging, 0 nationality tags, 2-3s beats, mandatory negative complete).';
+          ul.appendChild(ok);
+        }
+        (repairs || []).forEach((r) => {
+          const li = document.createElement('li');
+          li.className = 'text-amber-300';
+          li.textContent = `Auto-Repair: ${r}`;
+          ul.appendChild(li);
+        });
+      }
+
+      function renderDirectorOutput(res) {
+        lastOut = res;
+        const t = res.tells || {};
+        $('out-tells').textContent = `Character A (@Image1): ${t.character_a || '-'}\nCharacter B (@Image2): ${t.character_b || '(solo shot)'}`;
+        $('out-prompt').textContent = res.prompt || '-';
+        $('out-neg').textContent = res.negative || '-';
+        $('out-notes').textContent = res.notes || '-';
+        const badge = $('out-badge');
+        badge.textContent = res.validation.passed ? `PASS ${res.validation.score}/100 (${res.engineUsed})` : `Issues (${res.validation.errorCount})`;
+        badge.className = res.validation.passed
+          ? 'px-3 py-1 rounded-full text-xs font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+          : 'px-3 py-1 rounded-full text-xs font-black bg-rose-500/15 text-rose-300 border border-rose-500/40';
+        renderAuditItems($('out-audit-list'), res.validation, res.repairs);
+      }
+
+      async function handleGenerate() {
+        const setting = $('in-setting').value.trim();
+        if (!setting) { $('in-setting').focus(); return; }
+        const params = {
+          setting,
+          charA: $('in-char-a').value.trim(),
+          charB: $('in-char-b').value.trim(),
+          emotionsRaw: $('in-emotions').value.trim(),
+          duration: Math.max(4, Math.min(15, parseInt($('in-duration').value || '9', 10))),
+          model: $('in-model').value,
+        };
+        const engine = $('in-engine').value;
+        showStatus('');
+        if (engine !== 'offline') {
+          const keys = getKeys();
+          const k = keys[engine];
+          if (k) {
+            try {
+              const btn = $('generate-btn');
+              btn.disabled = true;
+              const res = await callBrowserByok(engine, k, params);
+              renderDirectorOutput(res);
+              btn.disabled = false;
+              return;
+            } catch (err) {
+              $('generate-btn').disabled = false;
+              showStatus(`BYOK ${engine} fell back to $0 Curated Library (${err.message})`);
+            }
+          } else {
+            showStatus(`No ${engine} key saved in browser BYOK — used $0 Curated Action Library instead.`);
+          }
+        }
+        renderDirectorOutput(synthesizeOffline(params));
+      }
+
+      function handleLint() {
+        const p = $('lint-in-prompt').value.trim();
+        if (!p) return;
+        const dur = Math.max(4, Math.min(15, parseInt($('lint-in-dur').value || '8', 10)));
+        const raw = { tells: { character_a: '', character_b: '' }, prompt: p, negative: $('lint-in-neg').value.trim(), notes: '' };
+        const before = validatePrompt(raw, dur, 2);
+        const after = repairPrompt(raw, dur, 2);
+        $('lint-badge').textContent = `Before: ${before.errorCount} err -> After: PASS ${after.validation.score}/100`;
+        renderAuditItems($('lint-before-list'), before, []);
+        $('lint-out-prompt').textContent = after.payload.prompt;
+        $('lint-out-neg').textContent = after.payload.negative;
+        const repUl = $('lint-repairs-list');
+        repUl.textContent = '';
+        (after.repairs.length ? after.repairs : ['No repairs needed — prompt already satisfies all Hard Rules.']).forEach((r) => {
+          const li = document.createElement('li');
+          li.textContent = `• ${r}`;
+          repUl.appendChild(li);
+        });
+      }
+
+      function renderPresets() {
+        const box = $('preset-buttons');
+        box.textContent = '';
+        PRESETS.forEach((p) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer';
+          b.textContent = lang === 'ar' ? p.ar : p.en;
+          b.addEventListener('click', () => {
+            $('in-setting').value = p.setting;
+            $('in-char-a').value = p.charA;
+            $('in-char-b').value = p.charB;
+            $('in-emotions').value = p.emotions;
+            $('in-duration').value = String(p.duration);
+            $('in-model').value = p.model;
+            syncChips();
+            handleGenerate();
+          });
+          box.appendChild(b);
+        });
+      }
+
+      function syncChips() {
+        const active = $('in-emotions').value.split(/[,+/&،]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+        document.querySelectorAll('.emotion-chip').forEach((c) => c.setAttribute('aria-pressed', String(active.includes(c.dataset.em))));
+      }
+
+      function renderChips() {
+        const box = $('emotion-chips');
+        box.textContent = '';
+        Object.keys(LIBRARY).forEach((k) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.em = k;
+          b.setAttribute('aria-pressed', 'false');
+          b.className = 'emotion-chip px-2.5 py-1 min-h-[34px] rounded-full bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 cursor-pointer';
+          b.textContent = k;
+          b.addEventListener('click', () => {
+            const cur = $('in-emotions').value.split(/[,+/&،]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+            const idx = cur.indexOf(k);
+            if (idx >= 0) cur.splice(idx, 1); else cur.push(k);
+            $('in-emotions').value = cur.join(', ');
+            syncChips();
+          });
+          box.appendChild(b);
+        });
+        syncChips();
+      }
+
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+        $('lang-btn').setAttribute('aria-pressed', String(next === 'ar'));
+        const ar = next === 'ar';
+        $('lang-btn').textContent = ar ? 'English / عربي' : 'العربية / EN';
+        $('hero-title-1').textContent = ar ? 'مخرج البرومبت السلوكي للفيديو' : 'Behavioral Video Prompt Director';
+        $('hero-title-2').textContent = ar ? 'ترجمة المشاعر لأفعال بصرية قابلة للتصوير' : 'Show Physical Action, Never Abstract Feelings';
+        $('hero-desc').textContent = ar
+          ? 'موديلات الفيديو (Seedance و Kling و Veo) لا تستطيع تمثيل الصفات المجردة مثل "خجل" أو "توتر". هذه الأداة تحول الشعور إلى 3 قنوات جسدية ولازمة حركية ونبضات زمنية 2-3 ثوانٍ.'
+          : 'AI video models (Seedance, Kling, Veo) cannot render adjectives like "shy" or "nervous". Translate emotions into 3 physical channels (hands, eyes, posture), repeatable character tells, and 2-3s timestamped beats.';
+        $('tab-director-lbl').textContent = ar ? '1. استوديو الإخراج السلوكي' : '1. Prompt Director Studio';
+        $('tab-linter-lbl').textContent = ar ? '2. مدقق القواعد والإصلاح التلقائي' : '2. Hard-Rule Linter & Auto-Repair';
+        $('generate-btn-lbl').textContent = ar ? 'إخراج وفحص البرومبت السلوكي' : 'Direct & Validate Prompt';
+        $('lint-submit-lbl').textContent = ar ? 'فحص وإصلاح المخالفات تلقائياً' : 'Audit & Auto-Repair Violations';
+        $('back-home-lbl').textContent = ar ? 'الموقع الرئيسي' : 'Full Suite';
+        renderPresets();
+      }
+
+      function wireCopy(btnId, getter) {
+        $(btnId).addEventListener('click', async () => {
+          const txt = getter();
+          if (!txt || txt === '-') return;
+          await navigator.clipboard.writeText(txt);
+          const orig = $(btnId).textContent;
+          $(btnId).textContent = 'Copied ✓';
+          setTimeout(() => { $(btnId).textContent = orig; }, 1300);
+        });
+      }
+
+      function switchTab(name) {
+        const isD = name === 'director';
+        $('tab-director').setAttribute('aria-selected', String(isD));
+        $('tab-linter').setAttribute('aria-selected', String(!isD));
+        $('panel-director').classList.toggle('hidden', !isD);
+        $('panel-linter').classList.toggle('hidden', isD);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderPresets();
+        renderChips();
+        $('in-setting').value = PRESETS[0].setting;
+        $('director-form').addEventListener('submit', (e) => { e.preventDefault(); handleGenerate(); });
+        $('linter-form').addEventListener('submit', (e) => { e.preventDefault(); handleLint(); });
+        $('in-emotions').addEventListener('input', syncChips);
+        $('lang-btn').addEventListener('click', () => applyLang(lang === 'en' ? 'ar' : 'en'));
+        $('tab-director').addEventListener('click', () => switchTab('director'));
+        $('tab-linter').addEventListener('click', () => switchTab('linter'));
+
+        wireCopy('copy-prompt-btn', () => lastOut?.prompt || '');
+        wireCopy('copy-neg-btn', () => lastOut?.negative || '');
+        wireCopy('copy-json-btn', () => lastOut ? JSON.stringify({ tells: lastOut.tells, prompt: lastOut.prompt, negative: lastOut.negative, notes: lastOut.notes }, null, 2) : '');
+        wireCopy('copy-repaired-btn', () => $('lint-out-prompt').textContent);
+
+        const dlg = $('byok-dialog');
+        $('byok-open-btn').addEventListener('click', () => {
+          const k = getKeys();
+          $('byok-gemini').value = k.gemini || '';
+          $('byok-openrouter').value = k.openrouter || '';
+          $('byok-groq').value = k.groq || '';
+          dlg.showModal();
+        });
+        $('byok-close-btn').addEventListener('click', () => dlg.close());
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+        $('byok-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          localStorage.setItem('vf_bpd_keys', JSON.stringify({
+            gemini: $('byok-gemini').value.trim(),
+            openrouter: $('byok-openrouter').value.trim(),
+            groq: $('byok-groq').value.trim(),
+          }));
+          dlg.close();
+          showStatus('BYOK keys saved locally in your browser.');
+        });
+        $('byok-clear-btn').addEventListener('click', () => {
+          localStorage.removeItem('vf_bpd_keys');
+          $('byok-gemini').value = '';
+          $('byok-openrouter').value = '';
+          $('byok-groq').value = '';
+          dlg.close();
+          showStatus('Cleared saved browser BYOK keys.');
+        });
+
+        handleGenerate();
+        handleLint();
+      });
+    })();
+  </script>
+</body>
+</html>

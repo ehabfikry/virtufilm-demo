@@ -10,7 +10,8 @@
   <meta property="og:url" content="https://virtufilm.app">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://virtufilm.app/slides/Slide_3_Cast_Lock_Continuity.png">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/virtufilm-brand.png">
+  <link rel="shortcut icon" href="/assets/favicon.ico">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
@@ -35,13 +36,13 @@
   <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="#" class="flex items-center gap-2.5 group">
-        <img src="/assets/favicon.svg" alt="VirtuFilm AI Studio" class="w-9 h-9 rounded-xl shadow-lg group-hover:scale-105 transition">
+        <img src="/assets/virtufilm-brand.png" alt="VirtuFilm Brand Logo" class="w-10 h-10 object-contain drop-shadow-[0_0_12px_rgba(245,158,11,0.45)] group-hover:scale-105 transition">
         <div>
           <div class="font-black text-white text-sm tracking-wide flex items-center gap-2">
             VIRTUFILM AI STUDIO
             <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">v1.4.0</span>
           </div>
-          <div class="text-[11px] text-slate-400">Windows 10/11 • One-Time License</div>
+          <div class="text-[11px] text-slate-400">by VirtuFilm • Windows 10/11 • One-Time License</div>
         </div>
       </a>
 
@@ -49,6 +50,7 @@
         <a href="#features" class="hover:text-amber-300 transition">Features</a>
         <a href="#proof" class="hover:text-amber-300 transition">Visual Proof</a>
         <a href="#live-demo" class="hover:text-amber-300 transition">Live Demo</a>
+        <a href="/prompt-director.html" class="hover:text-amber-300 transition text-emerald-300">Prompt Director</a>
         <a href="#pricing" class="hover:text-amber-300 transition">Pricing</a>
         <a href="#faq" class="hover:text-amber-300 transition">FAQ</a>
       </nav>
@@ -85,14 +87,14 @@
       <!-- 2-IN-1 BUNDLE HIGHLIGHT -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-left pt-1">
         <div class="glass rounded-xl p-3.5 border border-amber-500/30 flex items-start gap-3">
-          <div class="w-8 h-8 shrink-0 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xs font-black">1</div>
+          <img src="/assets/virtufilm-ai-studio.png" alt="VirtuFilm AI Studio" class="w-10 h-10 shrink-0 object-contain drop-shadow-[0_0_10px_rgba(245,158,11,0.35)]">
           <div>
             <div class="text-xs font-black text-white">VirtuFilm AI Production</div>
             <div class="text-[11px] text-slate-400 leading-snug mt-0.5">Cindy AI Director, Cast &amp; Location Lock, 3D Blocking Pro, Local ComfyUI &amp; BYOK Video/Audio.</div>
           </div>
         </div>
         <div class="glass rounded-xl p-3.5 border border-emerald-500/30 flex items-start gap-3">
-          <div class="w-8 h-8 shrink-0 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs font-black">2</div>
+          <img src="/assets/virtufilm-post-production.png" alt="VirtuFilm AI Post-Production" class="w-10 h-10 shrink-0 object-contain drop-shadow-[0_0_10px_rgba(16,185,129,0.35)]">
           <div>
             <div class="text-xs font-black text-white">VirtuFilm AI Post-Production</div>
             <div class="text-[11px] text-slate-400 leading-snug mt-0.5">4K AI Upscaling, 9:16 Generative Outpainting, VFX Inpainting, BG Removal &amp; Local Motion Titles.</div>
@@ -215,6 +217,9 @@
           <button onclick="switchDemoTab('calc')" id="tab-btn-calc" class="px-3.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-bold flex items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-calculator text-emerald-400"></i> 2. BYOK Cost Calculator
           </button>
+          <a href="/prompt-director.html" class="px-3.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-film"></i> Behavioral Prompt Director →
+          </a>
           <button onclick="openUpgradeModal('3D Blocking Pro (Physics-Validated Zero Foot-Slide Playblast)')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-400 border border-slate-800 font-semibold flex items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-lock text-amber-400 text-[10px]"></i> 3D Blocking Pro
           </button>
@@ -425,8 +430,9 @@
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 mt-16 py-8">
     <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center gap-2">
-        <span class="font-black text-white">VIRTUFILM AI STUDIO</span>
+      <div class="flex items-center gap-2.5">
+        <img src="/assets/virtufilm-brand.png" alt="VirtuFilm" class="w-6 h-6 object-contain">
+        <span class="font-black text-white tracking-wide">VIRTUFILM</span>
         <span>•</span>
         <span>virtufilm.app</span>
       </div>
@@ -434,6 +440,7 @@
         <a href="https://www.youtube.com/@VirtuFilmAIStudio" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center gap-1.5"><i class="fa-brands fa-youtube text-red-500"></i> YouTube</a>
         <a href="https://ehabfiki.gumroad.com/l/virtufilm-ai-studio" target="_blank" class="hover:text-amber-300 transition">Gumroad ($49)</a>
         <a href="https://payhip.com/b/2wWFs" target="_blank" class="hover:text-amber-300 transition">Payhip ($49)</a>
+        <a href="/prompt-director.html" class="hover:text-amber-300 transition">Prompt Director</a>
         <a href="https://virtufilm.app/terms" class="hover:text-amber-300 transition">Terms &amp; EULA</a>
         <a href="https://virtufilm.app/privacy" class="hover:text-amber-300 transition">Privacy Policy</a>
         <a href="mailto:admin@virtufilm.app" class="hover:text-amber-300 transition">Support</a>
