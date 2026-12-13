@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmazVault — Offline File Compression &amp; AES-256-GCM Encryption Vault (Windows)</title>
+  <meta name="description" content="Compress massive project folders &amp; 4K/8K videos and lock them inside a zero-knowledge AES-256-GCM .almz vault — 100% offline on Windows. $39 one-time ($29 on AppSumo).">
+  <meta property="og:title" content="AlmazVault — Offline Dual-Engine Compression &amp; AES-256-GCM Vault">
+  <meta property="og:description" content="100% Bit-Exact Zstandard deduplication + GPU-accelerated AV1/HEVC video slimming + scrypt &amp; AES-256-GCM encryption for 100+ GB files.">
+  <meta property="og:url" content="https://virtufilm.app/almazvault">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://virtufilm.app/assets/almazvault/01-hero-en.png">
+  <link rel="icon" type="image/png" href="/assets/almazvault/almazvault-logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body { background: radial-gradient(circle at 20% 0%, #0f172a 0%, #070b14 55%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
+    .sky-grad { background: linear-gradient(135deg, #38bdf8, #6366f1); }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30">
+
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/assets/almazvault/almazvault-logo.png" alt="AlmazVault" class="h-10 w-10 rounded-xl object-contain">
+        <div>
+          <div class="font-black text-white text-sm tracking-tight">AlmazVault <span class="text-sky-400">.almz</span></div>
+          <div class="text-[11px] text-slate-400">A VirtuFilm Desktop Product · v1.0.0</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+        <a href="#features" class="hover:text-sky-300 transition">Features</a>
+        <a href="#gallery" class="hover:text-sky-300 transition">Screenshots</a>
+        <a href="#security" class="hover:text-sky-300 transition">Cryptography</a>
+        <a href="#pricing" class="hover:text-sky-300 transition">Pricing</a>
+        <a href="/" class="hover:text-amber-300 transition text-amber-300">VirtuFilm Suite</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://ehabfiki.gumroad.com/l/wvdfvp" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl sky-grad hover:brightness-110 text-white font-black text-xs shadow-lg transition">
+          Get AlmazVault — $39
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+    <!-- Hero -->
+    <section class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold">
+          <i class="fa-solid fa-shield-halved"></i> Zero-Knowledge Offline Compression &amp; Encryption Vault
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          Shrink Massive Folders &amp; 4K Videos. Lock Them <span class="text-sky-400">100% Offline</span>.
+        </h1>
+        <p class="text-slate-300 text-base leading-relaxed">
+          AlmazVault combines <strong class="text-white">100% Bit-Exact Zstandard deduplication</strong> with optional <strong class="text-white">GPU-accelerated AV1/HEVC video slimming</strong> and chunk-authenticated <strong class="text-sky-300">AES-256-GCM</strong> encryption — streaming 100+ GB archives smoothly with bounded RAM.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://ehabfiki.gumroad.com/l/wvdfvp" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl sky-grad hover:brightness-110 text-white font-black text-sm shadow-xl transition">
+            Buy Lifetime v1.x — $39
+          </a>
+          <a href="#pricing" class="px-6 py-3 rounded-xl glass hover:border-sky-400/50 text-white font-bold text-sm transition">
+            Compare Specs
+          </a>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>100% Offline Core</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Zero GPL Binaries Bundled</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>English &amp; Arabic UI</span>
+        </div>
+      </div>
+      <div class="glass rounded-2xl p-2 shadow-2xl">
+        <img src="/assets/almazvault/01-hero-en.png" alt="AlmazVault Hero" class="w-full rounded-xl">
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="space-y-6">
+      <h2 class="text-2xl sm:text-3xl font-black text-white">Dual Compression Engine + Zero-Knowledge Vault</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-sky-400 text-xl"><i class="fa-solid fa-cubes"></i></div>
+          <h3 class="font-bold text-white text-lg">100% Bit-Exact Lossless</h3>
+          <p class="text-sm text-slate-300">Multi-core native C Zstandard + 4 MiB SHA-256 content-block deduplication. Works 100% offline out of the box and restores every byte with identical SHA-256.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-indigo-400 text-xl"><i class="fa-solid fa-film"></i></div>
+          <h3 class="font-bold text-white text-lg">Smart 4K/8K Video Slimming</h3>
+          <p class="text-sm text-slate-300">GPU NVENC/QSV/AMF + SVT-AV1 preserving 10-bit HDR &amp; all audio/subtitle tracks, using system FFmpeg or optional 1-click LGPL Download-on-Demand FFmpeg.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-emerald-400 text-xl"><i class="fa-solid fa-lock"></i></div>
+          <h3 class="font-bold text-white text-lg">&lt;120 ms Instant Preview</h3>
+          <p class="text-sm text-slate-300">Inspect encrypted <code>.almz</code> contents and file hashes in milliseconds without extracting a single byte, backed by scrypt (N=32768) + HKDF-SHA256 + AES-256-GCM.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security" class="glass rounded-2xl p-6 sm:p-8 space-y-3">
+      <h2 class="text-2xl font-black text-white">Built for 100+ GB Archives Without RAM Bloat</h2>
+      <p class="text-sm text-slate-300">True 64-bit chunked streaming keeps memory bounded regardless of archive size, while deterministic chunk AAD binding immediately detects and rejects even a single flipped bit before restore.</p>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="space-y-6">
+      <h2 class="text-2xl font-black text-white">Product Gallery</h2>
+      <div class="grid md:grid-cols-2 gap-5">
+        <img src="/assets/almazvault/02-compression-en.png" alt="Dual Compression Engine" class="rounded-xl glass p-1.5 w-full">
+        <img src="/assets/almazvault/03-security-en.png" alt="AES-256-GCM Security" class="rounded-xl glass p-1.5 w-full">
+        <img src="/assets/almazvault/04-performance-en.png" alt="100+ GB Streaming Performance" class="rounded-xl glass p-1.5 w-full">
+        <img src="/assets/almazvault/06-instant-preview-en.png" alt="Zero-Extraction Preview" class="rounded-xl glass p-1.5 w-full">
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="glass rounded-2xl p-8 text-center space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-black text-white">One-Time Purchase. Zero Cloud Fees.</h2>
+      <p class="text-slate-300 max-w-2xl mx-auto text-sm">Own AlmazVault v1.x on Windows 10/11 (64-bit) with native .almz file association and Dark/Light Arabic &amp; English UI.</p>
+      <div class="text-4xl font-black text-sky-400">$39 <span class="text-sm text-slate-400 font-normal">one-time</span></div>
+      <div class="pt-2">
+        <a href="https://ehabfiki.gumroad.com/l/wvdfvp" target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3.5 rounded-xl sky-grad hover:brightness-110 text-white font-black text-sm shadow-xl transition">
+          Get AlmazVault Now
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-400 space-y-2">
+    <p>AlmazVault v1.0.0 · A VirtuFilm Desktop Product</p>
+    <p>Support: <a href="mailto:ehabfikry@gmail.com" class="text-sky-400 hover:underline">ehabfikry@gmail.com</a> · <a href="/privacy.html" class="hover:underline">Privacy Policy</a> · <a href="/terms.html" class="hover:underline">Terms</a></p>
+  </footer>
+</body>
+</html>

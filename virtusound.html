@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VirtuSound AI Music Studio — 100% Offline Commercial AI Music DAW (Windows)</title>
+  <meta name="description" content="Compose structured songs, separate 4/6 stems, master to -14/-24 LUFS, and issue SHA-256 commercial license receipts — 100% offline on Windows powered by native C/C++ audio.cpp. $49 one-time ($39 on AppSumo).">
+  <meta property="og:title" content="VirtuSound AI Music Studio — 100% Offline Commercial AI Music DAW">
+  <meta property="og:description" content="Zero monthly subscriptions. Native C/C++ audio.cpp runtime, commercial-first open models on demand, WebAudio multi-stem mixer, EBU R128 mastering, and SHA-256 provenance receipts.">
+  <meta property="og:url" content="https://virtufilm.app/virtusound">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://virtufilm.app/assets/virtusound/01-hero-en.png">
+  <link rel="icon" type="image/png" href="/assets/virtusound/virtusound-logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body { background: radial-gradient(circle at 20% 0%, #0f172a 0%, #070b14 55%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
+    .cyan-grad { background: linear-gradient(135deg, #06b6d4, #10b981); }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30">
+
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/assets/virtusound/virtusound-logo.png" alt="VirtuSound AI Music Studio" class="h-10 w-10 rounded-xl object-contain">
+        <div>
+          <div class="font-black text-white text-sm tracking-tight">VirtuSound <span class="text-cyan-400">AI Music Studio</span></div>
+          <div class="text-[11px] text-slate-400">A VirtuFilm Desktop Product · v1.0.0</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+        <a href="#features" class="hover:text-cyan-300 transition">Features</a>
+        <a href="#gallery" class="hover:text-cyan-300 transition">Screenshots</a>
+        <a href="#models" class="hover:text-cyan-300 transition">Commercial Models</a>
+        <a href="#pricing" class="hover:text-cyan-300 transition">Pricing</a>
+        <a href="/" class="hover:text-amber-300 transition text-amber-300">VirtuFilm Suite</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://ehabfiki.gumroad.com/l/ydddgx" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl cyan-grad hover:brightness-110 text-slate-950 font-black text-xs shadow-lg transition">
+          Get VirtuSound — $49
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+    <!-- Hero -->
+    <section class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold">
+          <i class="fa-solid fa-wave-square"></i> 100% Local-First Offline AI Music DAW (Windows 10/11)
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          Compose, Separate Stems &amp; Master Music <span class="text-cyan-400">100% Offline</span>
+        </h1>
+        <p class="text-slate-300 text-base leading-relaxed">
+          Built clean-room over the native C/C++ <code class="text-cyan-300">audio.cpp</code> runtime (zero Python/PyTorch inference bloat). Generate structured songs, split 4/6 stems in seconds, master to <strong class="text-white">-14 / -24 LUFS</strong>, and export verifiable <strong class="text-emerald-300">SHA-256 commercial license receipts</strong> — for a one-time payment with zero monthly credits.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://ehabfiki.gumroad.com/l/ydddgx" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl cyan-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl transition">
+            Buy Lifetime v1.x — $49
+          </a>
+          <a href="#pricing" class="px-6 py-3 rounded-xl glass hover:border-cyan-400/50 text-white font-bold text-sm transition">
+            Compare Plans &amp; Specs
+          </a>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>10.39 MB Clean Installer</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Zero Bundled AI Weights</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>English &amp; Arabic UI</span>
+        </div>
+      </div>
+      <div class="glass rounded-2xl p-2 shadow-2xl">
+        <img src="/assets/virtusound/01-hero-en.png" alt="VirtuSound AI Music Studio Hero" class="w-full rounded-xl">
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="space-y-6">
+      <h2 class="text-2xl sm:text-3xl font-black text-white">Built for Creators, Filmmakers &amp; Indie Studios</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-cyan-400 text-xl"><i class="fa-solid fa-sliders"></i></div>
+          <h3 class="font-bold text-white text-lg">Structured Song Composer</h3>
+          <p class="text-sm text-slate-300">Visual arrangement builder ([Intro], [Verse], [Chorus], [Bridge], [Drop], [Outro]) with BPM, key/scale, seed lock, Repaint, Cover, and Complete routes.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-emerald-400 text-xl"><i class="fa-solid fa-layer-group"></i></div>
+          <h3 class="font-bold text-white text-lg">WebAudio Stem Studio &amp; MIDI</h3>
+          <p class="text-sm text-slate-300">Split tracks into 4 or 6 stems (MIT HTDemucs), mix live with Gain/Pan/Mute/Solo &amp; VU meters, render custom mixes, or transcribe to MIDI via Dettato.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-amber-400 text-xl"><i class="fa-solid fa-certificate"></i></div>
+          <h3 class="font-bold text-white text-lg">EBU R128 Mastering &amp; Receipt</h3>
+          <p class="text-sm text-slate-300">Export 24-bit WAV, FLAC, or 320 kbps MP3 mastered to -14, -16, or -24 LUFS alongside a signed JSON provenance receipt with SHA-256 audio fingerprint.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Models -->
+    <section id="models" class="glass rounded-2xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-2xl font-black text-white">Commercial-First Download-on-Demand Catalog</h2>
+      <p class="text-sm text-slate-300">VirtuSound ships with zero bundled weights. Inside the app, review each model's license card and download only what you need: <strong class="text-white">ACE-Step 1.5 Turbo (MIT)</strong>, <strong class="text-white">Magenta RealTime 2 (CC-BY-4.0, 4 GB VRAM)</strong>, <strong class="text-white">HeartMuLa 3B (Apache-2.0)</strong>, <strong class="text-white">HTDemucs 4/6-Stem (MIT)</strong>, <strong class="text-white">Mel-Band RoFormer (MIT)</strong>, <strong class="text-white">MOSS-SoundEffect v2 (Apache-2.0)</strong>, and <strong class="text-white">Dettato (Apache-2.0)</strong>.</p>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="space-y-6">
+      <h2 class="text-2xl font-black text-white">Product Gallery</h2>
+      <div class="grid md:grid-cols-2 gap-5">
+        <img src="/assets/virtusound/02-structured-composer-en.png" alt="Structured Song Composer" class="rounded-xl glass p-1.5 w-full">
+        <img src="/assets/virtusound/03-stem-mixer-en.png" alt="Multi-Stem Studio Mixer" class="rounded-xl glass p-1.5 w-full">
+        <img src="/assets/virtusound/04-master-license-receipt-en.png" alt="Mastering and License Receipt" class="rounded-xl glass p-1.5 w-full">
+        <img src="/assets/virtusound/05-commercial-models-en.png" alt="Commercial Open-Weight Models" class="rounded-xl glass p-1.5 w-full">
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="glass rounded-2xl p-8 text-center space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-black text-white">One-Time Purchase. Zero Subscriptions.</h2>
+      <p class="text-slate-300 max-w-2xl mx-auto text-sm">Own VirtuSound AI Music Studio v1.x on Windows 10/11 (64-bit) with unlimited offline generation, stem separation, and mastering.</p>
+      <div class="text-4xl font-black text-cyan-400">$49 <span class="text-sm text-slate-400 font-normal">one-time</span></div>
+      <div class="pt-2">
+        <a href="https://ehabfiki.gumroad.com/l/ydddgx" target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3.5 rounded-xl cyan-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl transition">
+          Get VirtuSound Now
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-400 space-y-2">
+    <p>Local-first audio workstation architecture inspired by Mirli (HamSanders/soundbox). Powered by the open-source audio.cpp runtime.</p>
+    <p>Support: <a href="mailto:ehabfikry@gmail.com" class="text-cyan-400 hover:underline">ehabfikry@gmail.com</a> · <a href="/privacy.html" class="hover:underline">Privacy Policy</a> · <a href="/terms.html" class="hover:underline">Terms</a></p>
+  </footer>
+</body>
+</html>
