@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms &amp; EULA — AlmazVault</title>
+  <link rel="icon" type="image/png" href="/assets/almazvault/almazvault-logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: radial-gradient(circle at 20% 0%, #0f172a 0%, #070b14 60%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="glass border-b border-slate-800/90">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/assets/almazvault/almazvault-logo.png" alt="AlmazVault" class="h-9 w-9 rounded-xl object-contain">
+        <span class="font-black text-white text-sm">AlmazVault <span class="text-sky-400">.almz</span></span>
+      </a>
+      <a href="/" class="text-xs text-sky-300 hover:underline">← Back to AlmazVault</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <article class="glass rounded-3xl p-7 sm:p-10 space-y-6 text-sm text-slate-300 leading-relaxed">
+      <div class="space-y-1 border-b border-slate-800 pb-5">
+        <div class="text-xs font-black uppercase tracking-widest text-sky-400">Legal · AlmazVault</div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">Terms of Service &amp; End-User License Agreement (EULA)</h1>
+        <p class="text-xs text-slate-400">Effective Date: December 13, 2026 · Applies exclusively to AlmazVault v1.x (Windows)</p>
+      </div>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white">1. Software License Grant</h2>
+        <p>Purchasing a valid license grants you a non-exclusive, perpetual, one-time license to install and use <strong>AlmazVault v1.x</strong> on Windows 10/11 (64-bit) for personal and commercial file archiving, compression, and encryption, including all v1.x updates. Redistribution or resale of the installer or redemption codes is prohibited.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white">2. Zero-Knowledge Password Responsibility</h2>
+        <p>Because AlmazVault uses strong client-side authenticated encryption (AES-256-GCM + scrypt), lost or forgotten vault passwords cannot be reset or recovered by the developer. You are solely responsible for safeguarding your vault passphrases and maintaining backups of critical data.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white">3. Open-Source Compliance (Zero Bundled GPL)</h2>
+        <p>AlmazVault ships with zero GPL binaries bundled. Optional Smart Video Slimming uses either your existing system PATH FFmpeg or an optional user-consented Download-on-Demand LGPL-2.1 FFmpeg build. Full third-party license notices are included in the <code>LICENSES/</code> folder inside every release.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white">4. Refunds &amp; Support</h2>
+        <p>AppSumo purchases are backed by AppSumo's 60-day money-back guarantee. Direct retail purchases (Gumroad) include a 7-day refund window. For support, contact <a href="mailto:admin@virtufilm.app" class="text-sky-300 underline">admin@virtufilm.app</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+    <p>AlmazVault · <a href="/" class="hover:underline">Home</a> · <a href="/privacy" class="hover:underline">Privacy Policy</a></p>
+  </footer>
+</body>
+</html>
