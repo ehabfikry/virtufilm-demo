@@ -27,17 +27,17 @@
       <div class="space-y-1 border-b border-slate-800 pb-5">
         <div class="text-xs font-black uppercase tracking-widest text-sky-400">Legal · AlmazVault</div>
         <h1 class="text-2xl sm:text-3xl font-black text-white">Privacy Policy</h1>
-        <p class="text-xs text-slate-400">Effective Date: December 13, 2026 · Applies exclusively to AlmazVault (Windows Desktop Application &amp; almazvault.virtufilm.app)</p>
+        <p class="text-xs text-slate-400">Effective Date: December 19, 2026 · Applies exclusively to AlmazVault (Windows Desktop Application &amp; almazvault.virtufilm.app)</p>
       </div>
 
       <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">1. True Zero-Knowledge &amp; Fully Offline Execution</h2>
-        <p>AlmazVault performs all Zstandard compression, SHA-256 deduplication, video transcoding, and AES-256-GCM authenticated encryption strictly offline on your local Windows machine. <strong>Your files, vault contents, metadata, and passwords never leave your PC and are never transmitted to any server.</strong></p>
+        <h2 class="text-lg font-bold text-white">1. Local Encryption &amp; Offline Operation</h2>
+        <p>AlmazVault performs Zstandard compression, SHA-256 deduplication, and AES-256-GCM authenticated encryption locally on your Windows machine, and these core features require no internet connection. Smart Video Slimming transcoding also runs locally on your machine, using FFmpeg from your system PATH or an engine you explicitly consent to download (Section 3). <strong>Your files, vault contents, metadata, and passwords never leave your PC and are never transmitted to any server.</strong></p>
       </section>
 
       <section class="space-y-2">
         <h2 class="text-lg font-bold text-white">2. Zero Telemetry &amp; No Password Storage</h2>
-        <p>AlmazVault collects zero usage analytics, zero crash telemetry, and zero file telemetry. Vault keys are derived locally in memory using <code>scrypt (N=32768)</code> and <code>HKDF-SHA256</code>; we have no access to your passwords and cannot recover forgotten vault passwords.</p>
+        <p>AlmazVault collects zero usage analytics, zero crash telemetry, and zero file telemetry. Vault keys are derived locally in memory using <code>scrypt (N=32768)</code> and <code>HKDF-SHA256</code>. The developer has no access to your passwords, no recovery key, and no server-side reset: a lost or forgotten vault password cannot be recovered, and the encrypted data cannot be restored.</p>
       </section>
 
       <section class="space-y-2">
@@ -47,7 +47,12 @@
 
       <section class="space-y-2">
         <h2 class="text-lg font-bold text-white">4. Purchase, Redemption &amp; Support Data</h2>
-        <p>Orders are handled by our storefront partners (Gumroad / AppSumo) under their privacy policies. Redemption codes are verified via one-way SHA-256 hashes solely to deliver your download package. Support emails sent to <a href="mailto:admin@virtufilm.app" class="text-sky-300 underline">admin@virtufilm.app</a> are used exclusively to assist you.</p>
+        <p>Orders are handled by our sales channels (Gumroad, Payhip, Microsoft Store, or any other sales channel authorized in writing by the Licensor) under their respective privacy policies. AlmazVault requires no account and performs no in-app activation: a one-time online code redemption at our portal is used solely to deliver your download, and is verified via a one-way SHA-256 hash. The installed application then runs entirely on your own computer. If you email support, we use your email address solely to resolve your support request.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white">5. Contact</h2>
+        <p>For any privacy questions or data deletion requests regarding support correspondence, contact: <a href="mailto:admin@virtufilm.app" class="text-sky-300 underline">admin@virtufilm.app</a>.</p>
       </section>
     </article>
   </main>
