@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VirtuPixel AI — Local-First 4K Image &amp; Video Upscaler (Windows)</title>
+  <meta name="description" content="Enhance and upscale photos and videos locally on Windows 10/11 with interactive before/after loupe, batch queue, optional RePixel Rust CLI models, and Cinema Optical fast video scaling.">
+  <meta property="og:title" content="VirtuPixel AI — 4K Image &amp; Video Upscaler">
+  <meta property="og:description" content="Zero cloud uploads, zero subscriptions, originals never overwritten. Download-on-demand RePixel Rust engine &amp; LGPL FFmpeg.">
+  <meta property="og:url" content="https://virtupixel.virtufilm.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://virtufilm.app/assets/virtupixel/hero-bg.jpg">
+  <link rel="icon" type="image/png" href="https://virtufilm.app/assets/virtupixel/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body { background: radial-gradient(circle at 18% 0%, #052e2b 0%, #070c14 55%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(14px); border: 1px solid rgba(52, 211, 153, 0.18); }
+    .em-grad { background: linear-gradient(135deg, #10b981, #06b6d4); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://virtufilm.app/assets/virtupixel/logo.png" alt="VirtuPixel AI" class="h-10 w-10 rounded-xl object-contain">
+        <div>
+          <div class="font-black text-white text-sm tracking-tight">VirtuPixel <span class="text-emerald-400">AI</span></div>
+          <div class="text-[11px] text-slate-400">4K Image &amp; Video Upscaler · v1.0.0</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+        <a href="#features" class="hover:text-emerald-300 transition" data-i18n="navFeatures">Features</a>
+        <a href="#requirements" class="hover:text-emerald-300 transition" data-i18n="navReq">GPU &amp; Specs</a>
+        <a href="#legal-links" class="hover:text-emerald-300 transition" data-i18n="navLegal">Legal</a>
+        <a href="https://apps.virtufilm.app/" class="hover:text-emerald-300 transition">All Apps</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" id="lang-toggle" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer">العربية</button>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-xs">
+          <i class="fa-brands fa-microsoft"></i> <span data-i18n="badgeStore">Reserved on MS Store</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto px-4 py-12 space-y-14 w-full">
+    <section class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold">
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i> <span data-i18n="badge">Local-First Windows 10/11 Upscaler · v1.0.0</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight" data-i18n="heroTitle">
+          Upscale Photos &amp; Videos <span class="text-emerald-400">Locally on Windows</span>.
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="heroDesc">
+          Enhance images and clips directly on your PC with zero cloud subscriptions and originals never overwritten. Powered by optional download-on-demand native Rust <code>re-pixel</code> CLI models and LGPL FFmpeg — zero Python/PyTorch bloat.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#features" class="px-6 py-3 rounded-xl em-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl transition" data-i18n="btnExplore">Explore Capabilities</a>
+          <a href="https://apps.virtufilm.app/" class="px-6 py-3 rounded-xl glass hover:border-emerald-400/60 text-white font-bold text-sm transition" data-i18n="btnHub">Browse All VirtuFilm Apps</a>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Originals Never Overwritten</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Zero Bundled AI Weights</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>English &amp; Arabic UI</span>
+        </div>
+      </div>
+      <div class="glass rounded-3xl p-2 shadow-2xl">
+        <img src="https://virtufilm.app/assets/virtupixel/hero-bg.jpg" alt="VirtuPixel AI" class="w-full aspect-video object-cover rounded-2xl">
+      </div>
+    </section>
+
+    <section id="features" class="grid md:grid-cols-3 gap-5 scroll-mt-24">
+      <div class="glass rounded-2xl p-6 space-y-2">
+        <div class="text-emerald-400 text-xl"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        <h3 class="font-bold text-white text-lg" data-i18n="f1t">Native Rust AI Image Studio</h3>
+        <p class="text-xs sm:text-sm text-slate-300" data-i18n="f1d">Supports General, Photo Fast (Real-ESRGAN), Photo Ultra Detail (DAT), Web Photo, Art/Anime, Text &amp; Scans, JPEG repair, and optional Face Restoration (GFPGAN).</p>
+      </div>
+      <div class="glass rounded-2xl p-6 space-y-2">
+        <div class="text-cyan-400 text-xl"><i class="fa-solid fa-table-columns"></i></div>
+        <h3 class="font-bold text-white text-lg" data-i18n="f2t">Before / After Loupe &amp; Batch</h3>
+        <p class="text-xs sm:text-sm text-slate-300" data-i18n="f2d">Drag the split-screen divider, inspect 100%/200% zoom, and batch-enhance entire folders without touching your original files.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 space-y-2">
+        <div class="text-amber-400 text-xl"><i class="fa-solid fa-video"></i></div>
+        <h3 class="font-bold text-white text-lg" data-i18n="f3t">Dual-Mode Video Upscaling</h3>
+        <p class="text-xs sm:text-sm text-slate-300" data-i18n="f3d">Default <strong>Cinema Optical</strong> finishes short clips in seconds via FFmpeg. Optional <strong>AI Super-Res</strong> processes frame-by-frame with 3s/5s preview tests.</p>
+      </div>
+    </section>
+
+    <section id="requirements" class="grid md:grid-cols-2 gap-6 scroll-mt-24">
+      <div class="glass rounded-2xl p-6 space-y-3">
+        <h2 class="text-lg font-black text-white"><i class="fa-solid fa-microchip text-emerald-400 mr-2"></i><span data-i18n="reqTitle">GPU Compatibility &amp; Honest Notes</span></h2>
+        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li><strong>OS:</strong> Windows 10 / 11 (64-bit).</li>
+          <li><strong>Best Experience:</strong> Modern dedicated GPU (NVIDIA RTX / AMD Radeon RX) with current drivers.</li>
+          <li><strong>Entry-Level / 4 GB GPUs:</strong> Image Studio automatically falls back to CPU (<code>General</code> model) if a GPU timeout/TDR reset occurs.</li>
+          <li><strong>Video:</strong> Use <code>Cinema Optical</code> for speed; test <code>AI Super-Res</code> with a <code>3s Test</code> clip first.</li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-6 space-y-3">
+        <h2 class="text-lg font-black text-white"><i class="fa-solid fa-shield-halved text-cyan-400 mr-2"></i><span data-i18n="honestTitle">Download-on-Demand &amp; Privacy</span></h2>
+        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li>Installer bundles zero FFmpeg binaries, zero RePixel binaries, and zero AI model weights.</li>
+          <li>Optional engines/models download only after explicit user consent and SHA-256 verification.</li>
+          <li>Zero telemetry, zero analytics, and zero remote web CDNs.</li>
+          <li>All local caches live in <code>%APPDATA%\VirtuPixel AI</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="legal-links" class="grid sm:grid-cols-3 gap-4 scroll-mt-24">
+      <a href="/privacy" class="glass rounded-2xl p-5 hover:border-emerald-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-user-shield text-emerald-400 mr-2"></i>Privacy Policy</div>
+        <div class="text-xs text-slate-400">Local processing &amp; zero data collection</div>
+      </a>
+      <a href="/terms" class="glass rounded-2xl p-5 hover:border-emerald-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-file-contract text-emerald-400 mr-2"></i>Terms &amp; EULA</div>
+        <div class="text-xs text-slate-400">License terms &amp; GPU compatibility disclosure</div>
+      </a>
+      <a href="/notices" class="glass rounded-2xl p-5 hover:border-emerald-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-code text-emerald-400 mr-2"></i>Open-Source Notices</div>
+        <div class="text-xs text-slate-400">RePixel (MIT/Apache-2.0), Electron (MIT), FFmpeg (LGPL)</div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/90 bg-slate-950/60 py-8 px-4 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="font-bold text-slate-200">VirtuPixel AI v1.0.0 · Windows 10/11 (64-bit)</span>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://apps.virtufilm.app/" class="hover:text-emerald-300">Apps Hub</a>
+          <a href="/privacy" class="hover:text-emerald-300">Privacy Policy</a>
+          <a href="/terms" class="hover:text-emerald-300">Terms &amp; EULA</a>
+          <a href="/notices" class="hover:text-emerald-300">Open-Source Notices</a>
+          <a href="mailto:admin@virtufilm.app" class="text-emerald-300 hover:underline">admin@virtufilm.app</a>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-400"><strong>Publisher:</strong> © 2026 Ehab Fikry (إيهاب فكري) — Individual software developer, doing business as VirtuFilm. Governing law: Arab Republic of Egypt. Mandatory consumer rights in your country of residence remain unaffected.</p>
+      <p class="text-[11px] text-slate-500">Zero AI model weights, zero RePixel binaries, and zero FFmpeg binaries are bundled. All third-party trademarks belong to their respective owners and imply no endorsement or affiliation.</p>
+    </div>
+  </footer>
+
+  <script>
+    const ar = {
+      navFeatures: 'المميزات', navReq: 'كرت الشاشة والمتطلبات', navLegal: 'القانونية',
+      badgeStore: 'محجوز على متجر مايكروسوفت', badge: 'تطبيق رفع جودة محلي · v1.0.0',
+      heroTitle: 'ارفع جودة الصور والفيديو <span class="text-emerald-400">محلياً على ويندوز</span>.',
+      heroDesc: 'حسّن صورك ومقاطعك مباشرة على جهازك بدون اشتراكات سحابية ومع الحفاظ الكامل على الملفات الأصلية. يعتمد على تنزيل محرك Rust RePixel وFFmpeg LGPL عند الطلب بموافقتك.',
+      btnExplore: 'استكشف المميزات', btnHub: 'كل تطبيقات VirtuFilm',
+      f1t: 'استوديو صور Rust AI', f1d: 'يدعم General وPhoto Fast وPhoto DAT وWeb Photo وAnime وText وإصلاح JPEG وترميم الوجوه الاختياري.',
+      f2t: 'مقارنة قبل/بعد ومعالجة دفعية', f2d: 'اسحب الفاصل للمعاينة الحية عند 100%/200% وعالج مجلدات كاملة بدون المساس بالأصل.',
+      f3t: 'وضعان للفيديو', f3d: 'وضع Cinema Optical السريع افتراضياً، ووضع AI Super-Res إطاراً بإطار مع معاينة 3s/5s.',
+      reqTitle: 'توافق كروت الشاشة', honestTitle: 'التنزيل عند الطلب والخصوصية'
+    };
+    const orig = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => orig[el.dataset.i18n] = el.innerHTML);
+    let lang = 'en';
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle').textContent = lang === 'en' ? 'العربية' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = (lang === 'ar' && ar[el.dataset.i18n]) ? ar[el.dataset.i18n] : orig[el.dataset.i18n]);
+    });
+  </script>
+</body>
+</html>

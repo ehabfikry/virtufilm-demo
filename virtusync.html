@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VirtuSync AI — Local-First Lip-Sync &amp; Dubbing Alignment Studio (Windows)</title>
+  <meta name="description" content="Local-first AI lip synchronization and dubbing alignment for Windows 10/11. Bring your own audio; optional on-demand MuseTalk v1.5 and LatentSync engines (strong NVIDIA GPU required for neural lip-sync).">
+  <meta property="og:title" content="VirtuSync AI — Lip-Sync &amp; Dubbing Alignment">
+  <meta property="og:description" content="Millisecond audio-video alignment, batch queue, and optional download-on-demand MuseTalk / LatentSync engines with zero bundled weights.">
+  <meta property="og:url" content="https://virtusync.virtufilm.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://virtufilm.app/assets/virtusync/hero-bg.jpg">
+  <link rel="icon" type="image/png" href="https://virtufilm.app/assets/virtusync/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body { background: radial-gradient(circle at 18% 0%, #2d0d1d 0%, #090c14 55%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(14px); border: 1px solid rgba(251, 113, 133, 0.18); }
+    .rose-grad { background: linear-gradient(135deg, #f43f5e, #fb923c); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://virtufilm.app/assets/virtusync/logo.png" alt="VirtuSync AI" class="h-10 w-10 rounded-xl object-contain">
+        <div>
+          <div class="font-black text-white text-sm tracking-tight">VirtuSync <span class="text-rose-400">AI</span></div>
+          <div class="text-[11px] text-slate-400">Lip-Sync &amp; Dubbing Alignment · v1.0.0</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+        <a href="#features" class="hover:text-rose-300 transition" data-i18n="navFeatures">Features</a>
+        <a href="#requirements" class="hover:text-rose-300 transition" data-i18n="navReq">GPU Warning</a>
+        <a href="#legal-links" class="hover:text-rose-300 transition" data-i18n="navLegal">Legal</a>
+        <a href="https://apps.virtufilm.app/" class="hover:text-rose-300 transition">All Apps</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" id="lang-toggle" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer">العربية</button>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold text-xs">
+          <i class="fa-brands fa-microsoft"></i> <span data-i18n="badgeStore">Reserved on MS Store</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto px-4 py-12 space-y-14 w-full">
+    <section class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300 text-xs font-bold">
+          <i class="fa-solid fa-waveform-lines"></i> <span data-i18n="badge">Local-First Dubbing &amp; Lip-Sync · v1.0.0</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight" data-i18n="heroTitle">
+          Lip-Sync &amp; Dubbing Alignment <span class="text-rose-400">With Zero Per-Minute Fees</span>.
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="heroDesc">
+          Precision audio-video dubbing offset controls, side-by-side preview, batch queue, and optional download-on-demand <strong>MuseTalk v1.5 (MIT)</strong> and <strong>LatentSync (Apache-2.0)</strong> engines. <em>Does not generate voiceovers or translations — bring your own WAV/MP3/M4A audio.</em>
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#requirements" class="px-6 py-3 rounded-xl rose-grad hover:brightness-110 text-white font-black text-sm shadow-xl transition" data-i18n="btnCheckGpu">Read GPU Requirements</a>
+          <a href="https://apps.virtufilm.app/" class="px-6 py-3 rounded-xl glass hover:border-rose-400/60 text-white font-bold text-sm transition" data-i18n="btnHub">Browse All VirtuFilm Apps</a>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Zero Bundled AI Weights</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Zero Telemetry &amp; Zero Web CDNs</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>English &amp; Arabic UI</span>
+        </div>
+      </div>
+      <div class="glass rounded-3xl p-2 shadow-2xl">
+        <img src="https://virtufilm.app/assets/virtusync/hero-bg.jpg" alt="VirtuSync AI" class="w-full aspect-video object-cover rounded-2xl">
+      </div>
+    </section>
+
+    <section id="features" class="grid md:grid-cols-3 gap-5 scroll-mt-24">
+      <div class="glass rounded-2xl p-6 space-y-2">
+        <div class="text-rose-400 text-xl"><i class="fa-solid fa-clock"></i></div>
+        <h3 class="font-bold text-white text-lg" data-i18n="f1t">Precision Dubbing Alignment</h3>
+        <p class="text-xs sm:text-sm text-slate-300" data-i18n="f1d">Adjust millisecond offsets (-500ms to +500ms), trim speech, duck original audio, and export side-by-side before/after MP4 comparisons via FFmpeg LGPL.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 space-y-2">
+        <div class="text-amber-400 text-xl"><i class="fa-solid fa-masks-theater"></i></div>
+        <h3 class="font-bold text-white text-lg" data-i18n="f2t">Dual Neural Engines (On-Demand)</h3>
+        <p class="text-xs sm:text-sm text-slate-300" data-i18n="f2d">Optional MuseTalk v1.5 (MIT, 256×256) and LatentSync v1.5/v1.6 (Apache-2.0) fetched strictly after explicit license review and consent.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 space-y-2">
+        <div class="text-cyan-400 text-xl"><i class="fa-solid fa-layer-group"></i></div>
+        <h3 class="font-bold text-white text-lg" data-i18n="f3t">Batch Queue &amp; Local CLI / MCP</h3>
+        <p class="text-xs sm:text-sm text-slate-300" data-i18n="f3d">Process multiple clips sequentially and integrate cleanly with local studio workflows via built-in CLI and JSON-RPC MCP server.</p>
+      </div>
+    </section>
+
+    <section id="requirements" class="glass rounded-2xl p-6 sm:p-8 border-amber-500/40 space-y-3 scroll-mt-24">
+      <h2 class="text-xl font-black text-amber-300"><i class="fa-solid fa-triangle-exclamation mr-2"></i><span data-i18n="reqTitle">Important Hardware &amp; Responsible Use Disclosures</span></h2>
+      <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
+        <li><strong>Strong NVIDIA GPU Required for Neural Lip-Sync:</strong> LatentSync v1.6 requires approximately <strong>18 GB VRAM</strong>. FFmpeg audio alignment and preview work on standard PCs.</li>
+        <li><strong>Bring Your Own Audio:</strong> VirtuSync AI aligns and lip-syncs existing speech — it does not synthesize voiceovers or translate scripts.</li>
+        <li><strong>Zero Bundled Weights or Binaries:</strong> FFmpeg (LGPL), Python toolchains, and neural checkpoints download only after explicit consent inside the Engine Manager.</li>
+        <li><strong>Likeness &amp; Consent:</strong> You are solely responsible for obtaining likeness, voice, and copyright permissions before creating dubbed or lip-synced media. Never use for impersonation or deception.</li>
+      </ul>
+    </section>
+
+    <section id="legal-links" class="grid sm:grid-cols-3 gap-4 scroll-mt-24">
+      <a href="/privacy" class="glass rounded-2xl p-5 hover:border-rose-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-user-shield text-rose-400 mr-2"></i>Privacy Policy</div>
+        <div class="text-xs text-slate-400">Zero faceprint/voiceprint uploads &amp; local storage</div>
+      </a>
+      <a href="/terms" class="glass rounded-2xl p-5 hover:border-rose-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-file-contract text-rose-400 mr-2"></i>Terms &amp; EULA</div>
+        <div class="text-xs text-slate-400">Responsible synthetic media &amp; license grant</div>
+      </a>
+      <a href="/notices" class="glass rounded-2xl p-5 hover:border-rose-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-code text-rose-400 mr-2"></i>Open-Source Notices</div>
+        <div class="text-xs text-slate-400">MuseTalk (MIT), LatentSync (Apache-2.0), FFmpeg (LGPL)</div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/90 bg-slate-950/60 py-8 px-4 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="font-bold text-slate-200">VirtuSync AI v1.0.0 · Windows 10/11 (64-bit)</span>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://apps.virtufilm.app/" class="hover:text-rose-300">Apps Hub</a>
+          <a href="/privacy" class="hover:text-rose-300">Privacy Policy</a>
+          <a href="/terms" class="hover:text-rose-300">Terms &amp; EULA</a>
+          <a href="/notices" class="hover:text-rose-300">Open-Source Notices</a>
+          <a href="mailto:admin@virtufilm.app" class="text-rose-300 hover:underline">admin@virtufilm.app</a>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-400"><strong>Publisher:</strong> © 2026 Ehab Fikry (إيهاب فكري) — Individual software developer, doing business as VirtuFilm. Governing law: Arab Republic of Egypt. Mandatory consumer rights in your country of residence remain unaffected.</p>
+      <p class="text-[11px] text-slate-500">Zero AI weights, zero Python runtimes, and zero FFmpeg binaries are bundled. All third-party trademarks belong to their respective owners and imply no endorsement or affiliation.</p>
+    </div>
+  </footer>
+
+  <script>
+    const ar = {
+      navFeatures: 'المميزات', navReq: 'تحذير كرت الشاشة', navLegal: 'القانونية',
+      badgeStore: 'محجوز على متجر مايكروسوفت', badge: 'مزامنة شفاه وضبط دبلجة محلي · v1.0.0',
+      heroTitle: 'مزامنة الشفاه وضبط الدبلجة <span class="text-rose-400">بدون رسوم دقيقة</span>.',
+      heroDesc: 'تحكم دقيق في توقيت الصوت والفيديو بالملي ثانية، مقارنة جنباً إلى جنب، قائمة دفعية، ومحركي MuseTalk v1.5 وLatentSync اختياريين عند الطلب. التطبيق لا يولّد صوتاً أو ترجمة — أضف ملف صوتك (WAV/MP3/M4A).',
+      btnCheckGpu: 'اقرأ متطلبات كرت الشاشة', btnHub: 'كل تطبيقات VirtuFilm',
+      f1t: 'ضبط دقيق للدبلجة', f1d: 'إزاحة صوتية بالملي ثانية (-500ms إلى +500ms) وقص وخفض الصوت الأصلي ومقارنة قبل/بعد.',
+      f2t: 'محركان عصبيان عند الطلب', f2d: 'MuseTalk v1.5 (MIT) وLatentSync (Apache-2.0) يتم تنزيلهما بعد مراجعة الترخيص والموافقة الصريحة.',
+      f3t: 'قائمة دفعية و CLI / MCP', f3d: 'معالجة متعددة المقاطع بالتسلسل وتكامل سلس مع مسارات العمل المحلية.',
+      reqTitle: 'تنبيهات العتاد والاستخدام المسؤول'
+    };
+    const orig = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => orig[el.dataset.i18n] = el.innerHTML);
+    let lang = 'en';
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle').textContent = lang === 'en' ? 'العربية' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = (lang === 'ar' && ar[el.dataset.i18n]) ? ar[el.dataset.i18n] : orig[el.dataset.i18n]);
+    });
+  </script>
+</body>
+</html>

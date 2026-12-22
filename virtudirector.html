@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VirtuDirector AI — Local-First Storyboard, Motion Titles &amp; Film Timeline Studio</title>
+  <meta name="description" content="Simple local-first Windows desktop studio for storyboarding, declarative motion titles, 4-track film timeline assembly, and optional MCP integration. One-time purchase on Microsoft Store.">
+  <meta property="og:title" content="VirtuDirector AI — Storyboard, Motion Titles &amp; Timeline Studio">
+  <meta property="og:description" content="Local-first Windows studio with DPAPI-protected BYOK keys, zero bundled FFmpeg or AI weights, and optional MCP interoperability.">
+  <meta property="og:url" content="https://virtudirector.virtufilm.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://virtufilm.app/assets/virtudirector/hero-bg.jpg">
+  <link rel="icon" type="image/png" href="https://virtufilm.app/assets/virtudirector/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body { background: radial-gradient(circle at 18% 0%, #271a07 0%, #0b0e17 55%, #05070d 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(14px); border: 1px solid rgba(251, 191, 36, 0.18); }
+    .amber-grad { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://virtufilm.app/assets/virtudirector/logo.png" alt="VirtuDirector AI" class="h-10 w-10 rounded-xl object-contain">
+        <div>
+          <div class="font-black text-white text-sm tracking-tight">VirtuDirector <span class="text-amber-400">AI</span></div>
+          <div class="text-[11px] text-slate-400">Storyboard · Motion · Timeline · v1.0.0</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+        <a href="#features" class="hover:text-amber-300 transition" data-i18n="navFeatures">Features</a>
+        <a href="#requirements" class="hover:text-amber-300 transition" data-i18n="navReq">Requirements</a>
+        <a href="#legal-links" class="hover:text-amber-300 transition" data-i18n="navLegal">Legal</a>
+        <a href="https://apps.virtufilm.app/" class="hover:text-amber-300 transition">All Apps</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" id="lang-toggle" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer">العربية</button>
+        <a href="https://apps.microsoft.com/detail/9NG5F543XVXJ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl amber-grad hover:brightness-110 text-slate-950 font-black text-xs shadow-lg transition">
+          <i class="fa-brands fa-microsoft"></i> <span data-i18n="btnStore">Microsoft Store</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto px-4 py-12 space-y-14 w-full">
+    <!-- Hero -->
+    <section class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold">
+          <i class="fa-solid fa-clapperboard"></i> <span data-i18n="badge">Local-First Windows 10/11 Studio · v1.0.0</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight" data-i18n="heroTitle">
+          Plan Storyboards, Motion Titles &amp; Timelines <span class="text-amber-400">Simply on Windows</span>.
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="heroDesc">
+          VirtuDirector AI combines a focused Storyboard Canvas, declarative Motion Titles studio, and 4-track MP4 Timeline in one lightweight local-first desktop app — with Windows DPAPI-protected BYOK keys and zero monthly subscriptions.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="https://apps.microsoft.com/detail/9NG5F543XVXJ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl amber-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl transition">
+            <i class="fa-brands fa-microsoft"></i> <span data-i18n="btnStoreLong">View on Microsoft Store</span>
+          </a>
+          <a href="#features" class="px-6 py-3 rounded-xl glass hover:border-amber-400/60 text-white font-bold text-sm transition" data-i18n="btnExplore">Explore Features</a>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Zero Bundled AI Weights</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Zero Telemetry &amp; Zero Web CDNs</span>
+          <span><i class="fa-solid fa-check text-emerald-400 mr-1"></i>English &amp; Arabic UI</span>
+        </div>
+      </div>
+      <div class="glass rounded-3xl p-2 shadow-2xl">
+        <img src="https://virtufilm.app/assets/virtudirector/hero-bg.jpg" alt="VirtuDirector AI Studio" class="w-full aspect-video object-cover rounded-2xl">
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="space-y-6 scroll-mt-24">
+      <h2 class="text-2xl sm:text-3xl font-black text-white" data-i18n="featTitle">Streamlined 3-Mode Creative Workflow</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-amber-400 text-xl"><i class="fa-solid fa-diagram-project"></i></div>
+          <h3 class="font-bold text-white text-lg" data-i18n="f1t">Storyboard Canvas</h3>
+          <p class="text-xs sm:text-sm text-slate-300" data-i18n="f1d">Turn an idea or script into organized shot cards with reference links, version history, and built-in Prompt Builder &amp; Director Chat tools.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-cyan-400 text-xl"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3 class="font-bold text-white text-lg" data-i18n="f2t">Motion Titles Studio</h3>
+          <p class="text-xs sm:text-sm text-slate-300" data-i18n="f2d">Create and preview declarative animated titles and export frame-accurate MP4s locally using your system browser and optional LGPL FFmpeg.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 space-y-2">
+          <div class="text-emerald-400 text-xl"><i class="fa-solid fa-film"></i></div>
+          <h3 class="font-bold text-white text-lg" data-i18n="f3t">4-Track Timeline &amp; Clip Tools</h3>
+          <p class="text-xs sm:text-sm text-slate-300" data-i18n="f3d">Arrange clips, stills, titles, and audio tracks on a local timeline. Includes Export Ratios, Merge Clips, Replace Audio, and optional MCP interoperability.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requirements & Transparency -->
+    <section id="requirements" class="grid md:grid-cols-2 gap-6 scroll-mt-24">
+      <div class="glass rounded-2xl p-6 space-y-3">
+        <h2 class="text-lg font-black text-white"><i class="fa-solid fa-desktop text-amber-400 mr-2"></i><span data-i18n="reqTitle">System Requirements</span></h2>
+        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li><strong>OS:</strong> Windows 10 (19041+) or Windows 11, 64-bit</li>
+          <li><strong>RAM:</strong> 8 GB minimum (16 GB recommended)</li>
+          <li><strong>MP4 Export:</strong> Optional official pinned LGPL FFmpeg (auto-detected on PATH or 1-click SHA-256-verified download after consent)</li>
+          <li><strong>AI Providers:</strong> Optional Bring-Your-Own-Key (BYOK) — keys encrypted locally via Windows DPAPI</li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-6 space-y-3">
+        <h2 class="text-lg font-black text-white"><i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i><span data-i18n="honestTitle">Honest Architecture &amp; Privacy</span></h2>
+        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+          <li>Projects, receipts, and media stay on your PC under <code>%APPDATA%\VirtuDirector AI</code>.</li>
+          <li>When you run a cloud generation with your own BYOK key, only the prompt/reference you submit is sent directly to your chosen provider.</li>
+          <li>Zero telemetry, zero analytics beacons, and zero remote web CDNs inside the desktop app.</li>
+          <li>Store Edition licensing and trials are handled natively by Microsoft Store.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Legal Cards -->
+    <section id="legal-links" class="grid sm:grid-cols-3 gap-4 scroll-mt-24">
+      <a href="/privacy" class="glass rounded-2xl p-5 hover:border-amber-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-user-shield text-amber-400 mr-2"></i>Privacy Policy</div>
+        <div class="text-xs text-slate-400">Local storage, DPAPI BYOK &amp; zero telemetry</div>
+      </a>
+      <a href="/terms" class="glass rounded-2xl p-5 hover:border-amber-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-file-contract text-amber-400 mr-2"></i>Terms &amp; EULA</div>
+        <div class="text-xs text-slate-400">License grant, restrictions &amp; third-party terms</div>
+      </a>
+      <a href="/notices" class="glass rounded-2xl p-5 hover:border-amber-400/60 transition space-y-1">
+        <div class="text-sm font-black text-white"><i class="fa-solid fa-code text-amber-400 mr-2"></i>Open-Source Notices</div>
+        <div class="text-xs text-slate-400">OpenDirector (Apache-2.0), Electron (MIT), FFmpeg (LGPL)</div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/90 bg-slate-950/60 py-8 px-4 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="font-bold text-slate-200">VirtuDirector AI v1.0.0 · Microsoft Store ID: <code>9NG5F543XVXJ</code></span>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://apps.virtufilm.app/" class="hover:text-amber-300">Apps Hub</a>
+          <a href="/privacy" class="hover:text-amber-300">Privacy Policy</a>
+          <a href="/terms" class="hover:text-amber-300">Terms &amp; EULA</a>
+          <a href="/notices" class="hover:text-amber-300">Open-Source Notices</a>
+          <a href="mailto:admin@virtufilm.app" class="text-amber-300 hover:underline">admin@virtufilm.app</a>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-400"><strong>Publisher:</strong> © 2026 Ehab Fikry (إيهاب فكري) — Individual software developer, doing business as VirtuFilm. Governing law: Arab Republic of Egypt. Mandatory consumer rights in your country of residence remain unaffected.</p>
+      <p class="text-[11px] text-slate-500">Architectural foundations adapted from ThinkFlowLab/OpenDirector (Apache-2.0). Optional FFmpeg (LGPL-2.1+) is never bundled and runs as an external subprocess. All third-party trademarks belong to their respective owners and imply no endorsement or affiliation.</p>
+    </div>
+  </footer>
+
+  <script>
+    const ar = {
+      navFeatures: 'المميزات', navReq: 'المتطلبات', navLegal: 'القانونية',
+      btnStore: 'متجر مايكروسوفت', btnStoreLong: 'عرض في متجر مايكروسوفت', btnExplore: 'استكشف المميزات',
+      badge: 'استوديو محلي لويندوز 10/11 · v1.0.0',
+      heroTitle: 'خطّط الستوري بورد والعناوين المتحركة والخط الزمني <span class="text-amber-400">ببساطة على ويندوز</span>.',
+      heroDesc: 'يجمع VirtuDirector AI بين لوحة ستوري بورد واضحة واستوديو عناوين متحركة وخط زمني من 4 مسارات في تطبيق مكتبي خفيف — مع تشفير مفاتيح BYOK عبر Windows DPAPI وبدون اشتراكات شهرية.',
+      featTitle: 'مسار عمل بسيط من 3 أوضاع أساسية',
+      f1t: 'لوحة الستوري بورد', f1d: 'حوّل فكرتك أو سيناريو المشهد إلى بطاقات لقطات منظمة مع روابط مرجعية وسجل إصدارات ومساعد المخرج ومنشئ البرومبت.',
+      f2t: 'استوديو العناوين المتحركة', f2d: 'صمّم وعاين عناوين حركية وصدّرها بصيغة MP4 بدقة إطارات ثابتة باستخدام المتصفح المحلي وFFmpeg LGPL الاختياري.',
+      f3t: 'خط زمني 4 مسارات وأدوات فيديو', f3d: 'رتّب اللقطات والصور والعناوين والصوت على الخط الزمني مع أدوات تغيير المقاسات ودمج اللقطات واستبدال الصوت ودعم MCP الاختياري.',
+      reqTitle: 'متطلبات التشغيل', honestTitle: 'الخصوصية والشفافية'
+    };
+    const orig = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => orig[el.dataset.i18n] = el.innerHTML);
+    let lang = 'en';
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle').textContent = lang === 'en' ? 'العربية' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = (lang === 'ar' && ar[el.dataset.i18n]) ? ar[el.dataset.i18n] : orig[el.dataset.i18n]);
+    });
+  </script>
+</body>
+</html>

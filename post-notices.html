@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source Notices — VirtuFilm Post-Production</title>
+  <link rel="icon" type="image/png" href="https://virtufilm.app/assets/post/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: radial-gradient(circle at 20% 0%, #241038 0%, #070b14 60%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+  <header class="glass border-b border-slate-800/90">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://virtufilm.app/assets/post/logo.png" alt="VirtuFilm Post-Production" class="h-9 w-9 rounded-xl object-contain">
+        <span class="font-black text-white text-sm">VirtuFilm Post-Production <span class="text-purple-400">v2.0.0</span></span>
+      </a>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="/" class="text-purple-300 hover:underline">← Back to VirtuFilm Post-Production</a>
+        <a href="https://apps.virtufilm.app/" class="text-slate-400 hover:text-white">Apps Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
+    <article class="glass rounded-3xl p-6 sm:p-10 space-y-4 text-sm leading-relaxed">
+      <div class="text-xs font-black uppercase tracking-widest text-purple-400">Legal · VirtuFilm Post-Production (post.virtufilm.app)</div>
+      <h1 class='text-2xl sm:text-3xl font-black text-white'>THIRD-PARTY NOTICES — VirtuFilm AI Post-Production</h1>
+<p class='text-slate-300 leading-relaxed'>Copyright (c) 2026 Ehab Fikry. This file documents the third-party components, open-source licenses, and model terms applicable to VirtuFilm AI Post-Production. See also <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>THIRD_PARTY_MODELS.md</code> (model credits &amp; licenses) and <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>MIT_STABLE_DIFFUSION_CPP.txt</code> (full MIT text).</p>
+<p class='text-slate-300 leading-relaxed'>VirtuFilm AI Post-Production does <strong class='text-white'>not</strong> bundle third-party binaries or AI model weights inside its installer. Optional components are downloaded only after the user reviews and explicitly accepts the applicable license (Download-on-Demand with SHA-256 verification).</p>
+<hr class='border-slate-800 my-4'>
+<h2 class='text-lg font-bold text-purple-300 pt-3'>1. FFmpeg — GNU LGPL v2.1</h2>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>Role:</strong> Media decode/encode, frame extraction, and final film assembly (invoked strictly as an external subprocess — never linked into the application).</li>
+<li><strong class='text-white'>License:</strong> GNU Lesser General Public License v2.1 or later.</li>
+<li><strong class='text-white'>Source offer:</strong> FFmpeg is provided under the LGPL; the corresponding unmodified source code is available from <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'><a href='https://ffmpeg.org/download.html' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://ffmpeg.org/download.html</a></code> (official sources) and each build&#x27;s project page. If you received an FFmpeg binary with this product, the Licensor will provide the complete source code for that exact FFmpeg version on request via <a href='mailto:admin@virtufilm.app' class='underline hover:text-white'>admin@virtufilm.app</a>.</li>
+<li><strong class='text-white'>Build / version / changelog:</strong> The application displays the exact FFmpeg build, version, and download source at download time; the official LGPL build is fetched from <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>github.com/BtbN/FFmpeg-Builds</code> releases with its published checksums.</li>
+<li><strong class='text-white'>Full license text:</strong> <a href='https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt</a></li>
+</ul>
+<h2 class='text-lg font-bold text-purple-300 pt-3'>2. stable-diffusion.cpp (sd-cli) — MIT License</h2>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>Role:</strong> Optional local AI inference runtime (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>sd-cli</code>), installed on demand only after explicit license confirmation.</li>
+<li><strong class='text-white'>Copyright:</strong> leejet and the stable-diffusion.cpp contributors.</li>
+<li><strong class='text-white'>License:</strong> MIT License — full text in <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>MIT_STABLE_DIFFUSION_CPP.txt</code>.</li>
+<li><strong class='text-white'>Project:</strong> <a href='https://github.com/leejet/stable-diffusion.cpp' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/leejet/stable-diffusion.cpp</a></li>
+</ul>
+<h2 class='text-lg font-bold text-purple-300 pt-3'>3. Real-ESRGAN — BSD 3-Clause</h2>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>Role:</strong> Reference super-resolution architecture used by local workflows (weights downloaded by the user / via ComfyUI, never bundled).</li>
+<li><strong class='text-white'>Copyright:</strong> 2021 Xintao Wang and collaborators.</li>
+<li><strong class='text-white'>License:</strong> BSD 3-Clause — commercial use permitted.</li>
+<li><strong class='text-white'>Project:</strong> <a href='https://github.com/xinntao/Real-ESRGAN' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/xinntao/Real-ESRGAN</a></li>
+</ul>
+<h2 class='text-lg font-bold text-purple-300 pt-3'>4. AI Model Weights (Download-on-Demand / user-managed)</h2>
+<p class='text-slate-300 leading-relaxed'>Model weights are <strong class='text-white'>not</strong> included in the installer. Each downloaded weight remains the property of its respective author and is governed strictly by its own upstream license, displayed and accepted before download. See <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>THIRD_PARTY_MODELS.md</code> for the full per-model list and licenses, including:</p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li>SDXL Inpainting 0.1 — CreativeML Open RAIL++-M</li>
+<li>SeedVR2 — Apache License 2.0 (ByteDance Seed)</li>
+<li>4xNomos2_hq_mosr — CC-BY-4.0 (attribution required)</li>
+<li>FLUX.1 [dev] family — Non-Commercial License (disabled by default in commercial builds)</li>
+</ul>
+<h2 class='text-lg font-bold text-purple-300 pt-3'>5. NVIDIA CUDA Components — NVIDIA License (optional)</h2>
+<p class='text-slate-300 leading-relaxed'>If the user explicitly selects the optional Windows NVIDIA CUDA 12 build of sd-cli without a pre-installed CUDA Toolkit, the application warns and requires explicit consent before downloading proprietary NVIDIA CUDA Runtime DLLs. Those components are governed by the NVIDIA CUDA License / NVIDIA Software License Agreement, shown in the application at the point of consent.</p>
+<h2 class='text-lg font-bold text-purple-300 pt-3'>6. BYOK Cloud Providers (e.g., Fal.ai)</h2>
+<p class='text-slate-300 leading-relaxed'>Cloud AI features operate with the user&#x27;s own API keys. Use of providers such as Fal.ai is governed by the provider&#x27;s own commercial terms and agreements — they are <strong class='text-white'>not</strong> covered by, and no rights are granted under, this product&#x27;s license.</p>
+<h2 class='text-lg font-bold text-purple-300 pt-3'>7. Other Acknowledged Projects</h2>
+<p class='text-slate-300 leading-relaxed'>MotionMaxxing (Apache-2.0, Tejash Makwana) — craft inspiration for local motion titles · backgroundremover (MIT, Nader) — optional CLI integration · rea-video (MIT, plink) — shot-list specification. Full credits in <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>THIRD_PARTY_MODELS.md</code>.</p>
+<hr class='border-slate-800 my-4'>
+<p class='text-slate-300 leading-relaxed'>All trademarks belong to their respective owners. VirtuFilm AI Post-Production is not affiliated with, endorsed by, or sponsored by NVIDIA, FFmpeg, Stability AI, Black Forest Labs, ByteDance, or any cloud provider named above.</p>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-7 px-4 text-center text-xs text-slate-400 space-y-2">
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/" class="hover:text-purple-300">Home</a>
+      <a href="/privacy" class="hover:text-purple-300">Privacy Policy</a>
+      <a href="/terms" class="hover:text-purple-300">Terms &amp; EULA</a>
+      <a href="/notices" class="hover:text-purple-300">Open-Source Notices</a>
+      <a href="https://apps.virtufilm.app/" class="hover:text-purple-300">All Apps</a>
+      <a href="mailto:admin@virtufilm.app" class="text-purple-300 hover:underline">admin@virtufilm.app</a>
+    </div>
+    <p class="text-[11px] text-slate-500">Publisher: © 2026 Ehab Fikry (إيهاب فكري) — Individual software developer, doing business as VirtuFilm. Governing law: Arab Republic of Egypt. Mandatory consumer rights unaffected.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source Notices — VirtuPixel AI</title>
+  <link rel="icon" type="image/png" href="https://virtufilm.app/assets/virtupixel/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: radial-gradient(circle at 20% 0%, #052e2b 0%, #070b14 60%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+  <header class="glass border-b border-slate-800/90">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://virtufilm.app/assets/virtupixel/logo.png" alt="VirtuPixel AI" class="h-9 w-9 rounded-xl object-contain">
+        <span class="font-black text-white text-sm">VirtuPixel AI <span class="text-emerald-400">v1.0.0</span></span>
+      </a>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="/" class="text-emerald-300 hover:underline">← Back to VirtuPixel AI</a>
+        <a href="https://apps.virtufilm.app/" class="text-slate-400 hover:text-white">Apps Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
+    <article class="glass rounded-3xl p-6 sm:p-10 space-y-4 text-sm leading-relaxed">
+      <div class="text-xs font-black uppercase tracking-widest text-emerald-400">Legal · VirtuPixel AI (virtupixel.virtufilm.app)</div>
+      <h1 class='text-2xl sm:text-3xl font-black text-white'>Third-Party Notices — VirtuPixel AI (إشعارات الأطراف الثالثة)</h1>
+<p class='text-slate-300 leading-relaxed'><strong class='text-white'>Version / الإصدار:</strong> 2.0 — 2026-12-17</p>
+<p class='text-slate-300 leading-relaxed'>This software incorporates or optionally interfaces with the following third-party open-source projects:</p>
+<p class='text-slate-300 leading-relaxed'>1. <strong class='text-white'>Electron</strong></p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li>License: MIT License (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/MIT_ELECTRON.txt</code>)</li>
+<li>Source: <a href='https://github.com/electron/electron' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/electron/electron</a></li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>2. <strong class='text-white'>npm dependencies / اعتماديات npm:</strong> VirtuPixel AI ships **zero runtime npm</p>
+<p class='text-slate-300 leading-relaxed'>dependencies** (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>package.json</code> declares no <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>dependencies</code>). Declared packages are</p>
+<p class='text-slate-300 leading-relaxed'>development tools only: <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>electron</code> (MIT) and <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>electron-builder</code> (MIT); neither is</p>
+<p class='text-slate-300 leading-relaxed'>distributed inside the application package.</p>
+<p class='text-slate-300 leading-relaxed'>2. <strong class='text-white'>RePixel (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>repixel-cli</code>, optional Download-on-Demand engine)</strong></p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li>License: Dual-licensed under Apache License 2.0 (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/APACHE-2.0.txt</code>) and MIT License (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/MIT_REPIXEL.txt</code>)</li>
+<li>Source: <a href='https://github.com/juansebsol/re-pixel' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/juansebsol/re-pixel</a></li>
+<li>Note: Downloaded on demand by the user directly from official GitHub Releases with SHA-256 verification, or resolved from the user&#x27;s system PATH.</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>3. <strong class='text-white'>FFmpeg (optional Download-on-Demand LGPL build)</strong></p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li>License: GNU Lesser General Public License v2.1 or later (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/LGPL-2.1.txt</code>)</li>
+<li>Source: <a href='https://ffmpeg.org/' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://ffmpeg.org/</a> and <a href='https://github.com/BtbN/FFmpeg-Builds' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/BtbN/FFmpeg-Builds</a></li>
+<li>Note: Never bundled inside the installer. Downloaded only upon explicit user consent or resolved from the user&#x27;s system PATH.</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>4. <strong class='text-white'>Optional AI Model Weights</strong></p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li>Never bundled inside VirtuPixel AI. Downloaded directly from upstream model publishers only after displaying upstream license terms and receiving explicit user confirmation.</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>5. <strong class='text-white'>stable-diffusion.cpp (optional local upscale engine, off by default)</strong></p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li>License: MIT License</li>
+<li>Source: <a href='https://github.com/leejet/stable-diffusion.cpp' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/leejet/stable-diffusion.cpp</a></li>
+<li>Note: Not bundled. No weights ship inside the installer. Vulkan is the open default. CUDA 12 stays blocked until a separate proprietary-license consent. Real-ESRGAN weights are BSD-3-Clause. 4xNomos2 HQ MoSR weights are CC-BY-4.0 and need attribution.</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>6. <strong class='text-white'>SeedVR2 via Fal (optional, off by default)</strong></p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li>Weights license: Apache License 2.0 — <a href='https://huggingface.co/ByteDance-Seed/SeedVR2-3B' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://huggingface.co/ByteDance-Seed/SeedVR2-3B</a></li>
+<li>Endpoint: <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>fal-ai/seedvr/upscale/video</code></li>
+<li>Note: Runs only with the user&#x27;s own Fal key. The key is stored outside the app source, is off until the user turns it on, and is never written into this notice.</li>
+</ul>
+<hr class='border-slate-800 my-4'>
+<p class='text-slate-300 leading-relaxed'>*In-app view / العرض داخل التطبيق:* الحوار القانوني ← تبويب «Third-Party Notices / المصادر» يقرأ هذا الملف حيّاً.</p>
+<p class='text-slate-300 leading-relaxed'>*This file must be updated whenever an engine, weight source or dependency changes. Last reviewed: 2026-12-17 .*</p>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-7 px-4 text-center text-xs text-slate-400 space-y-2">
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/" class="hover:text-emerald-300">Home</a>
+      <a href="/privacy" class="hover:text-emerald-300">Privacy Policy</a>
+      <a href="/terms" class="hover:text-emerald-300">Terms &amp; EULA</a>
+      <a href="/notices" class="hover:text-emerald-300">Open-Source Notices</a>
+      <a href="https://apps.virtufilm.app/" class="hover:text-emerald-300">All Apps</a>
+      <a href="mailto:admin@virtufilm.app" class="text-emerald-300 hover:underline">admin@virtufilm.app</a>
+    </div>
+    <p class="text-[11px] text-slate-500">Publisher: © 2026 Ehab Fikry (إيهاب فكري) — Individual software developer, doing business as VirtuFilm. Governing law: Arab Republic of Egypt. Mandatory consumer rights unaffected.</p>
+  </footer>
+</body>
+</html>

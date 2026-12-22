@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source Notices — VirtuSync AI</title>
+  <link rel="icon" type="image/png" href="https://virtufilm.app/assets/virtusync/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: radial-gradient(circle at 20% 0%, #2d0d1d 0%, #070b14 60%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+  <header class="glass border-b border-slate-800/90">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://virtufilm.app/assets/virtusync/logo.png" alt="VirtuSync AI" class="h-9 w-9 rounded-xl object-contain">
+        <span class="font-black text-white text-sm">VirtuSync AI <span class="text-rose-400">v1.0.0</span></span>
+      </a>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="/" class="text-rose-300 hover:underline">← Back to VirtuSync AI</a>
+        <a href="https://apps.virtufilm.app/" class="text-slate-400 hover:text-white">Apps Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
+    <article class="glass rounded-3xl p-6 sm:p-10 space-y-4 text-sm leading-relaxed">
+      <div class="text-xs font-black uppercase tracking-widest text-rose-400">Legal · VirtuSync AI (virtusync.virtufilm.app)</div>
+      <h1 class='text-2xl sm:text-3xl font-black text-white'>Third-Party Notices — VirtuSync AI (إشعارات الأطراف الثالثة)</h1>
+<p class='text-slate-300 leading-relaxed'><strong class='text-white'>Version / الإصدار:</strong> 2.0 — 2026-12-17</p>
+<p class='text-slate-300 leading-relaxed'><strong class='text-white'>Applies to / ينطبق على:</strong> VirtuSync AI v1.0.0+ (this app only / هذا التطبيق فقط)</p>
+<p class='text-slate-300 leading-relaxed'>VirtuSync AI never bundles third-party binaries or model weights inside its installer.</p>
+<p class='text-slate-300 leading-relaxed'>Every engine and weight listed below is resolved from the user&#x27;s system or downloaded</p>
+<p class='text-slate-300 leading-relaxed'><strong class='text-white'>on demand, only after explicit user consent</strong> (consent dialog with license review),</p>
+<p class='text-slate-300 leading-relaxed'>into <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>%APPDATA%\VirtuSync AI\tools</code>. Official download URLs and SHA-256 verification are</p>
+<p class='text-slate-300 leading-relaxed'>enforced by the in-app tool manager.</p>
+<p class='text-slate-300 leading-relaxed'>لا يضم مثبّت VirtuSync AI أي ملفات ثنائية أو أوزان لنماذج طرف ثالث. كل محرك أو وزن</p>
+<p class='text-slate-300 leading-relaxed'>أدناه يُكتشف من النظام أو يُنزَّل عند الطلب بموافقة صريحة فقط إلى مجلد أدوات التطبيق،</p>
+<p class='text-slate-300 leading-relaxed'>مع تحقق SHA-256 من الروابط الرسمية.</p>
+<hr class='border-slate-800 my-4'>
+<h2 class='text-lg font-bold text-rose-300 pt-3'>1) Engines Orchestrated On-Demand / المحركات (تنزيل عند الطلب)</h2>
+<h3 class='text-sm font-bold text-white pt-2'>1.1 MuseTalk — <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>TMElyralab/MuseTalk</code></h3>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>License / الترخيص:</strong> MIT License — full text: <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/MIT_MUSETALK.txt</code></li>
+<li><strong class='text-white'>Upstream notice / إشعار المصدر:</strong> <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/UPSTREAM_MUSETALK_NOTICE.txt</code></li>
+<li><strong class='text-white'>Source / المصدر:</strong> <a href='https://github.com/TMElyralab/MuseTalk' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/TMElyralab/MuseTalk</a></li>
+<li><strong class='text-white'>Pipelines / المسارات:</strong> <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>musetalk-v15</code> (real-time latent lip sync, 256×256).</li>
+<li><strong class='text-white'>Weights note / ملاحظة الأوزان:</strong> MuseTalk code is MIT. The upstream v1.5 UNet</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>checkpoint (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>TMElyralab/MuseTalk</code> on HuggingFace, downloaded from the official repo)</p>
+<p class='text-slate-300 leading-relaxed'>was trained by the authors on HDTF and private datasets; upstream states research</p>
+<p class='text-slate-300 leading-relaxed'>usage for those training datasets. See <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>UPSTREAM_MUSETALK_NOTICE.txt</code> before any</p>
+<p class='text-slate-300 leading-relaxed'>commercial distribution of *generated outputs* — the app itself imposes no dataset</p>
+<p class='text-slate-300 leading-relaxed'>restrictions on the user&#x27;s own media.</p>
+<h3 class='text-sm font-bold text-white pt-2'>1.2 LatentSync — <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>bytedance/LatentSync</code></h3>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>License / الترخيص:</strong> Apache License 2.0 — full text: <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/APACHE-2.0.txt</code></li>
+<li><strong class='text-white'>Source / المصدر:</strong> <a href='https://github.com/bytedance/LatentSync' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/bytedance/LatentSync</a></li>
+<li><strong class='text-white'>Pipelines / المسارات:</strong> <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>latentsync-15</code> (256px), <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>latentsync-16</code> (512px).</li>
+<li><strong class='text-white'>Weights / الأوزان:</strong> official <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>ByteDance/LatentSync-1.5</code> checkpoint files on</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>HuggingFace (downloaded on demand; not redistributed by us).</p>
+<h3 class='text-sm font-bold text-white pt-2'>1.3 FFmpeg &amp; FFprobe — external tool, invoked as a separate process</h3>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>License / الترخيص:</strong> GNU LGPL v2.1+ build (BtbN FFmpeg-Builds) — <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/LGPL-2.1.txt</code></li>
+<li><strong class='text-white'>Source / المصدر:</strong> <a href='https://ffmpeg.org/' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://ffmpeg.org/</a> · <a href='https://github.com/BtbN/FFmpeg-Builds' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/BtbN/FFmpeg-Builds</a></li>
+<li><strong class='text-white'>Usage / طريقة الاستخدام:</strong> auto-detected from the system PATH, or downloaded on</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>demand with explicit consent and SHA-256 verification. VirtuSync **executes FFmpeg as</p>
+<p class='text-slate-300 leading-relaxed'>a separate command-line process** (no static/dynamic linking, no redistribution inside</p>
+<p class='text-slate-300 leading-relaxed'>the installer). Running an independent GPL/LGPL program as a subprocess does not make</p>
+<p class='text-slate-300 leading-relaxed'>VirtuSync a derivative work. If a user replaces the downloaded build with a GPL-</p>
+<p class='text-slate-300 leading-relaxed'>compiled build (e.g. with x264), that choice and its license obligations are the</p>
+<p class='text-slate-300 leading-relaxed'>user&#x27;s own.</p>
+<hr class='border-slate-800 my-4'>
+<h2 class='text-lg font-bold text-rose-300 pt-3'>2) On-Demand Model Weight Downloads / تنزيلات الأوزان عند الطلب (روابط رسمية)</h2>
+<div class='overflow-x-auto'><table class='w-full text-xs border-collapse'><thead><tr class='border-b border-slate-700'><th class='py-2 pr-4 text-left text-slate-300 font-bold'>File / الملف</th><th class='py-2 pr-4 text-left text-slate-300 font-bold'>Official source / المصدر الرسمي</th><th class='py-2 pr-4 text-left text-slate-300 font-bold'>License of source repo / ترخيص المستودع</th></tr></thead><tbody class='divide-y divide-slate-800/80'>
+<tr><td class='py-2 pr-4 text-slate-300'>MuseTalk v1.5 config + UNet (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>musetalkV15/*</code>)</td><td class='py-2 pr-4 text-slate-300'><a href='https://huggingface.co/TMElyralab/MuseTalk' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://huggingface.co/TMElyralab/MuseTalk</a></td><td class='py-2 pr-4 text-slate-300'>MIT (code repo); training-data terms per §1.1</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'>SD-VAE (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>stabilityai/sd-vae-ft-mse</code>)</td><td class='py-2 pr-4 text-slate-300'><a href='https://huggingface.co/stabilityai/sd-vae-ft-mse' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://huggingface.co/stabilityai/sd-vae-ft-mse</a></td><td class='py-2 pr-4 text-slate-300'>MIT (per model card)</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'>Whisper tiny (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>openai/whisper-tiny</code>)</td><td class='py-2 pr-4 text-slate-300'><a href='https://huggingface.co/openai/whisper-tiny' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://huggingface.co/openai/whisper-tiny</a></td><td class='py-2 pr-4 text-slate-300'>MIT (OpenAI Whisper)</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'>DWPose (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>yzd-v/DWPose</code>, <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>dw-ll_ucoco_384.pth</code>)</td><td class='py-2 pr-4 text-slate-300'><a href='https://huggingface.co/yzd-v/DWPose' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://huggingface.co/yzd-v/DWPose</a></td><td class='py-2 pr-4 text-slate-300'>Apache-2.0 (per model card)</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'>LatentSync-1.5 UNet + Whisper checkpoint</td><td class='py-2 pr-4 text-slate-300'><a href='https://huggingface.co/ByteDance/LatentSync-1.5' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://huggingface.co/ByteDance/LatentSync-1.5</a></td><td class='py-2 pr-4 text-slate-300'>Apache-2.0 (ByteDance LatentSync)</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'><strong class='text-white'>Face Parsing BiSeNet ResNet18</strong> (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>face-parse-bisent/resnet18-5c106cde.pth</code>)</td><td class='py-2 pr-4 text-slate-300'><a href='https://huggingface.co/afrizalha/musetalk-models' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://huggingface.co/afrizalha/musetalk-models</a></td><td class='py-2 pr-4 text-slate-300'>⚠️ <strong class='text-white'>Unlicensed mirror — see §2.1</strong></td></tr>
+</tbody></table></div>
+<h3 class='text-sm font-bold text-white pt-2'>2.1 User-responsibility component / مكوَّن على مسؤولية المستخدم</h3>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li>The file <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>face-parse-bisent/resnet18-5c106cde.pth</code> is fetched from the community</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>mirror <strong class='text-white'><code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>afrizalha/musetalk-models</code></strong> on HuggingFace. As of <strong class='text-white'>2026-12-17</strong> that</p>
+<p class='text-slate-300 leading-relaxed'>repository publishes <strong class='text-white'>no license tag and no license file</strong> (verified via the</p>
+<p class='text-slate-300 leading-relaxed'>HuggingFace API). The underlying architecture originates from</p>
+<p class='text-slate-300 leading-relaxed'><code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>zllrunning/face-parsing.PyTorch</code> (MIT) and BiSeNet (which does not state a</p>
+<p class='text-slate-300 leading-relaxed'>commercial-friendly license for trained weights).</p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>Policy applied (team licensing rule #2, 2026-12-17):</strong> this specific weight file is</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>classified <strong class='text-white'>«على مسؤولية المستخدم / User&#x27;s responsibility»</strong> for personal use. The</p>
+<p class='text-slate-300 leading-relaxed'>app surfaces this in the download consent dialog. The file is never redistributed by</p>
+<p class='text-slate-300 leading-relaxed'>VirtuSync; users download it directly from HuggingFace under their own responsibility.</p>
+<p class='text-slate-300 leading-relaxed'>If a commercially-licensed replacement becomes available, it will supersede this mirror.</p>
+<hr class='border-slate-800 my-4'>
+<h2 class='text-lg font-bold text-rose-300 pt-3'>3) Application Runtime &amp; Build / وقت التشغيل والبناء</h2>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>Electron</strong> — MIT License, full text: <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/MIT_ELECTRON.txt</code> —</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'><a href='https://github.com/electron/electron' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/electron/electron</a></p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>npm dependencies / اعتماديات npm:</strong> VirtuSync AI ships **zero runtime npm</li>
+</ul>
+<p class='text-slate-300 leading-relaxed'>dependencies** (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>package.json</code> declares no <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>dependencies</code>). The only declared packages</p>
+<p class='text-slate-300 leading-relaxed'>are development tools: <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>electron</code> (MIT) and <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>electron-builder</code> (MIT) — neither is</p>
+<p class='text-slate-300 leading-relaxed'>distributed inside the application package.</p>
+<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
+<li><strong class='text-white'>Bundled fonts / الخطوط:</strong> none bundled; the app uses system fonts only.</li>
+</ul>
+<hr class='border-slate-800 my-4'>
+<h2 class='text-lg font-bold text-rose-300 pt-3'>4) Licenses Included In This Package / النصوص المرفقة</h2>
+<div class='overflow-x-auto'><table class='w-full text-xs border-collapse'><thead><tr class='border-b border-slate-700'><th class='py-2 pr-4 text-left text-slate-300 font-bold'>File</th><th class='py-2 pr-4 text-left text-slate-300 font-bold'>License text</th></tr></thead><tbody class='divide-y divide-slate-800/80'>
+<tr><td class='py-2 pr-4 text-slate-300'><code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/MIT_MUSETALK.txt</code></td><td class='py-2 pr-4 text-slate-300'>MIT (MuseTalk)</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'><code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/APACHE-2.0.txt</code></td><td class='py-2 pr-4 text-slate-300'>Apache License 2.0 (LatentSync, and applicable Apache components)</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'><code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/LGPL-2.1.txt</code></td><td class='py-2 pr-4 text-slate-300'>GNU LGPL 2.1 (FFmpeg builds)</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'><code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/MIT_ELECTRON.txt</code></td><td class='py-2 pr-4 text-slate-300'>MIT (Electron)</td></tr>
+<tr><td class='py-2 pr-4 text-slate-300'><code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/UPSTREAM_MUSETALK_NOTICE.txt</code></td><td class='py-2 pr-4 text-slate-300'>Upstream MuseTalk training-data notice</td></tr>
+</tbody></table></div>
+<p class='text-slate-300 leading-relaxed'>*In-app view / العرض داخل التطبيق:* الحوار القانوني ← تبويب «المصادر / Notices» يقرأ هذا الملف حيّاً.</p>
+<hr class='border-slate-800 my-4'>
+<h2 class='text-lg font-bold text-rose-300 pt-3'>5) Trademarks / العلامات التجارية</h2>
+<p class='text-slate-300 leading-relaxed'>MuseTalk, LatentSync, FFmpeg and Electron are marks or products of their respective</p>
+<p class='text-slate-300 leading-relaxed'>owners. Their use here is descriptive only and implies no endorsement.</p>
+<hr class='border-slate-800 my-4'>
+<p class='text-slate-300 leading-relaxed'>*This file is part of VirtuSync AI and must be updated whenever an engine, weight source</p>
+<p class='text-slate-300 leading-relaxed'>or dependency changes. Last reviewed: 2026-12-17 .*</p>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-7 px-4 text-center text-xs text-slate-400 space-y-2">
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/" class="hover:text-rose-300">Home</a>
+      <a href="/privacy" class="hover:text-rose-300">Privacy Policy</a>
+      <a href="/terms" class="hover:text-rose-300">Terms &amp; EULA</a>
+      <a href="/notices" class="hover:text-rose-300">Open-Source Notices</a>
+      <a href="https://apps.virtufilm.app/" class="hover:text-rose-300">All Apps</a>
+      <a href="mailto:admin@virtufilm.app" class="text-rose-300 hover:underline">admin@virtufilm.app</a>
+    </div>
+    <p class="text-[11px] text-slate-500">Publisher: © 2026 Ehab Fikry (إيهاب فكري) — Individual software developer, doing business as VirtuFilm. Governing law: Arab Republic of Egypt. Mandatory consumer rights unaffected.</p>
+  </footer>
+</body>
+</html>
