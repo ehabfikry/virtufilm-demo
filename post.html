@@ -37,9 +37,9 @@
       </nav>
       <div class="flex items-center gap-2">
         <button type="button" id="lang-toggle" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer">العربية</button>
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-200 font-bold text-xs">
-          <i class="fa-brands fa-microsoft"></i> <span data-i18n="badgeStore">Coming Soon on MS Store</span>
-        </span>
+        <a href="https://apps.microsoft.com/detail/9NWZ3BGWCQPM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-black text-xs transition">
+          <i class="fa-brands fa-microsoft"></i> <span data-i18n="badgeStore">Get on MS Store</span>
+        </a>
       </div>
     </div>
   </header>
@@ -57,7 +57,8 @@
           Redesigned for clarity and speed: upscale to 4K or 1080p HD, resize for Reels/TikTok/YouTube, add audio, merge clips, and render animated title cards — local-first with zero monthly subscriptions and optional DPAPI-protected BYOK Cloud AI.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#tools" class="px-6 py-3 rounded-xl purple-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl transition" data-i18n="btnExplore">Explore the 5 Tools</a>
+          <a href="https://apps.microsoft.com/detail/9NWZ3BGWCQPM" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl purple-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl transition"><i class="fa-brands fa-microsoft mr-1.5"></i><span data-i18n="btnStore">Get on Microsoft Store</span></a>
+          <a href="#tools" class="px-6 py-3 rounded-xl glass hover:border-purple-400/60 text-white font-bold text-sm transition" data-i18n="btnExplore">Explore the 5 Tools</a>
           <a href="https://apps.virtufilm.app/" class="px-6 py-3 rounded-xl glass hover:border-purple-400/60 text-white font-bold text-sm transition" data-i18n="btnHub">Browse All VirtuFilm Apps</a>
         </div>
         <div class="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
@@ -140,7 +141,7 @@
   <script>
     const ar = {
       navTools: 'الأدوات', navReq: 'المتطلبات', navLegal: 'القانونية',
-      badgeStore: 'قريباً على متجر مايكروسوفت', badge: 'تطبيق ويندوز مستقل · v2.0.0',
+      badgeStore: 'متاح على متجر مايكروسوفت', btnStore: 'احصل عليه من متجر مايكروسوفت', badge: 'تطبيق ويندوز مستقل · v2.0.0',
       heroTitle: 'أنهِ فيديوهاتك بسرعة عبر <span class="text-purple-400">5 أدوات واضحة</span>.',
       heroDesc: 'أُعيد تصميم التطبيق للبساطة والسرعة: ترقية 4K/1080p، تغيير مقاسات السوشيال ميديا، إضافة صوت، دمج لقطات، وبطاقات عناوين متحركة — محلياً أولاً وبدون اشتراكات شهرية.',
       btnExplore: 'استكشف الأدوات الخمس', btnHub: 'كل تطبيقات VirtuFilm',

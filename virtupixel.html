@@ -37,9 +37,9 @@
       </nav>
       <div class="flex items-center gap-2">
         <button type="button" id="lang-toggle" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer">العربية</button>
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-xs">
-          <i class="fa-brands fa-microsoft"></i> <span data-i18n="badgeStore">Reserved on MS Store</span>
-        </span>
+        <a href="https://apps.microsoft.com/detail/9NSG30LXB5V6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
+          <i class="fa-brands fa-microsoft"></i> <span data-i18n="badgeStore">Get on MS Store</span>
+        </a>
       </div>
     </div>
   </header>
@@ -57,7 +57,8 @@
           Enhance images and clips directly on your PC with zero cloud subscriptions and originals never overwritten. Powered by optional download-on-demand native Rust <code>re-pixel</code> CLI models and LGPL FFmpeg — zero Python/PyTorch bloat.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#features" class="px-6 py-3 rounded-xl em-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl transition" data-i18n="btnExplore">Explore Capabilities</a>
+          <a href="https://apps.microsoft.com/detail/9NSG30LXB5V6" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl em-grad hover:brightness-110 text-slate-950 font-black text-sm shadow-xl transition"><i class="fa-brands fa-microsoft mr-1.5"></i><span data-i18n="btnStore">Get on Microsoft Store</span></a>
+          <a href="#features" class="px-6 py-3 rounded-xl glass hover:border-emerald-400/60 text-white font-bold text-sm transition" data-i18n="btnExplore">Explore Capabilities</a>
           <a href="https://apps.virtufilm.app/" class="px-6 py-3 rounded-xl glass hover:border-emerald-400/60 text-white font-bold text-sm transition" data-i18n="btnHub">Browse All VirtuFilm Apps</a>
         </div>
         <div class="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
@@ -146,7 +147,7 @@
   <script>
     const ar = {
       navFeatures: 'المميزات', navReq: 'كرت الشاشة والمتطلبات', navLegal: 'القانونية',
-      badgeStore: 'محجوز على متجر مايكروسوفت', badge: 'تطبيق رفع جودة محلي · v1.0.0',
+      badgeStore: 'متاح على متجر مايكروسوفت', btnStore: 'احصل عليه من متجر مايكروسوفت', badge: 'تطبيق رفع جودة محلي · v1.0.0',
       heroTitle: 'ارفع جودة الصور والفيديو <span class="text-emerald-400">محلياً على ويندوز</span>.',
       heroDesc: 'حسّن صورك ومقاطعك مباشرة على جهازك بدون اشتراكات سحابية ومع الحفاظ الكامل على الملفات الأصلية. يعتمد على تنزيل محرك Rust RePixel وFFmpeg LGPL عند الطلب بموافقتك.',
       btnExplore: 'استكشف المميزات', btnHub: 'كل تطبيقات VirtuFilm',
