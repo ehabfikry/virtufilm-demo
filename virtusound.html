@@ -27,7 +27,7 @@
         <img src="/assets/virtusound/virtusound-logo.png" alt="VirtuSound Studio" class="h-10 w-10 rounded-xl object-contain">
         <div>
           <div class="font-black text-white text-sm tracking-tight">VirtuSound <span class="text-cyan-400">Studio</span></div>
-          <div class="text-[11px] text-slate-400">Local-First Windows AI Music DAW · v1.0.3</div>
+          <div class="text-[11px] text-slate-400">Local-First Windows AI Music DAW · v1.1.0</div>
         </div>
       </a>
       <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
@@ -118,10 +118,10 @@
           </ul>
         </div>
         <div class="rounded-xl bg-cyan-950/30 border border-cyan-500/30 p-4 space-y-2">
-          <div class="font-bold text-cyan-300 uppercase tracking-wider">VirtuSound Studio v1.0.3</div>
+          <div class="font-bold text-cyan-300 uppercase tracking-wider">VirtuSound Studio v1.1.0</div>
           <ul class="space-y-1.5 text-slate-200 list-disc list-inside">
-            <li><strong>10.07 MB Portable ZIP (12.31 MB Setup):</strong> Native C/C++ <code>audio.cpp</code> Vulkan/CPU backend with automatic hardware probe &amp; <code>mem_saver</code> low-VRAM mode</li>
-            <li><strong>Unified DAW Workflow:</strong> Visual Song Structure Builder + Synchronized WebAudio 4/6-Stem Mixer + Audio-to-MIDI + EBU R128 Mastering (-14/-16/-24 LUFS)</li>
+            <li><strong>~10.4 MB Lightweight Package:</strong> Native C/C++ <code>audio.cpp</code> Vulkan/CPU backend with automatic Vulkan→CPU fallback memory &amp; <code>mem_saver</code> low-VRAM mode</li>
+            <li><strong>Unified DAW + BPM Sync Weld:</strong> Visual Song Structure Builder + Vocal-Bleed Guard (1-click HTDemucs/RoFormer vocal strip) + BPM Time-Stretch &amp; Equal-Power Crossfade Weld + EBU R128 Mastering + JSON <code>--cli</code></li>
             <li><strong>License Consent Guardrails:</strong> Server-enforced explicit license consent cards before any model download + SHA-256 checksum verification</li>
             <li><strong>Generation &amp; License Provenance Report:</strong> Exports a SHA-256-hashed <code>.license.json</code> technical record with audio fingerprint, model ID, license info, and generation parameters (not a legal clearance or copyright certificate)</li>
           </ul>
@@ -171,6 +171,14 @@
         </span>
       </div>
       <div class="space-y-4 text-xs sm:text-sm text-slate-300">
+        <div class="border-l-2 border-emerald-400 pl-4 space-y-1">
+          <div class="font-bold text-white">v1.1.0 — BPM Sync Weld, Vocal-Bleed Guard &amp; Automation CLI (December 2026)</div>
+          <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
+            <li>Added built-in <strong>Sync to BPM &amp; Equal-Power Crossfade Weld (48 kHz)</strong> with pure-Python onset BPM detection, LGPL FFmpeg <code>atempo</code> / WSOLA pitch-preserving time-stretch, bass-clearing high-pass sweep (30→380 Hz), and true-peak ceiling protection (0 MB extra dependency bloat).</li>
+            <li>Added <strong>Magenta RealTime 2 Vocal-Bleed Guard</strong> + one-click <code>HTDemucs</code> / <code>Mel-Band RoFormer</code> vocal removal pre-pass and explicit reference-audio copyright acknowledgment.</li>
+            <li>Added structured JSON automation CLI (<code>--cli status | analyze | generate | separate | sync-weld</code>), smart Vulkan→CPU failure memory, and complete <code>CC-BY-4.0</code> attribution URLs &amp; modification logs inside <code>.license.json</code> receipts.</li>
+          </ul>
+        </div>
         <div class="border-l-2 border-cyan-400 pl-4 space-y-1">
           <div class="font-bold text-white">v1.0.0 — General Availability Release (December 2026)</div>
           <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
@@ -206,11 +214,12 @@
   </main>
 
   <footer class="border-t border-slate-800/80 bg-slate-950/60 py-8 px-4 text-center text-xs text-slate-400 space-y-2.5">
-    <p class="text-slate-300">VirtuSound Studio v1.0.3 · A music production application by VirtuFilm. Local-first audio workstation architecture inspired by Mirli (mirli-ai/soundbox). Powered by the open-source audio.cpp runtime.</p>
+    <p class="text-slate-300">VirtuSound Studio v1.1.0 · A music production application by VirtuFilm. Local-first audio workstation architecture inspired by Mirli (mirli-ai/soundbox). Powered by the open-source audio.cpp runtime.</p>
     <div class="flex flex-wrap justify-center gap-4">
       <a href="https://apps.virtufilm.app/" class="hover:text-cyan-300">Apps Hub</a>
       <a href="/privacy" class="hover:text-cyan-300">Privacy Policy</a>
       <a href="/terms" class="hover:text-cyan-300">Terms &amp; EULA</a>
+      <a href="/notices" class="hover:text-cyan-300">Open-Source Notices</a>
       <a href="mailto:admin@virtufilm.app" class="text-cyan-400 hover:underline">Support: admin@virtufilm.app</a>
     </div>
     <p class="text-[11px] text-slate-500 max-w-4xl mx-auto"><strong>Publisher:</strong> © 2026 Ehab Fikry (إيهاب فكري) — Individual software developer, doing business as VirtuFilm. Governing law: Arab Republic of Egypt. Mandatory consumer rights in your country of residence remain unaffected. Zero AI model weights are bundled.</p>

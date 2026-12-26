@@ -16,7 +16,7 @@
     <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
       <a href="/" class="flex items-center gap-3">
         <img src="https://virtufilm.app/assets/virtupixel/logo.png" alt="VirtuPixel AI" class="h-9 w-9 rounded-xl object-contain">
-        <span class="font-black text-white text-sm">VirtuPixel AI <span class="text-emerald-400">v1.0.0</span></span>
+        <span class="font-black text-white text-sm">VirtuPixel AI <span class="text-emerald-400">v1.1.0</span></span>
       </a>
       <div class="flex items-center gap-4 text-xs">
         <a href="/" class="text-emerald-300 hover:underline">← Back to VirtuPixel AI</a>
@@ -28,49 +28,68 @@
   <main class="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
     <article class="glass rounded-3xl p-6 sm:p-10 space-y-4 text-sm leading-relaxed">
       <div class="text-xs font-black uppercase tracking-widest text-emerald-400">Legal · VirtuPixel AI (virtupixel.virtufilm.app)</div>
-      <h1 class='text-2xl sm:text-3xl font-black text-white'>Third-Party Notices — VirtuPixel AI (إشعارات الأطراف الثالثة)</h1>
-<p class='text-slate-300 leading-relaxed'><strong class='text-white'>Version / الإصدار:</strong> 2.0 — 2026-12-17</p>
-<p class='text-slate-300 leading-relaxed'>This software incorporates or optionally interfaces with the following third-party open-source projects:</p>
-<p class='text-slate-300 leading-relaxed'>1. <strong class='text-white'>Electron</strong></p>
-<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
-<li>License: MIT License (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/MIT_ELECTRON.txt</code>)</li>
-<li>Source: <a href='https://github.com/electron/electron' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/electron/electron</a></li>
-</ul>
-<p class='text-slate-300 leading-relaxed'>2. <strong class='text-white'>npm dependencies / اعتماديات npm:</strong> VirtuPixel AI ships **zero runtime npm</p>
-<p class='text-slate-300 leading-relaxed'>dependencies** (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>package.json</code> declares no <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>dependencies</code>). Declared packages are</p>
-<p class='text-slate-300 leading-relaxed'>development tools only: <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>electron</code> (MIT) and <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>electron-builder</code> (MIT); neither is</p>
-<p class='text-slate-300 leading-relaxed'>distributed inside the application package.</p>
-<p class='text-slate-300 leading-relaxed'>2. <strong class='text-white'>RePixel (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>repixel-cli</code>, optional Download-on-Demand engine)</strong></p>
-<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
-<li>License: Dual-licensed under Apache License 2.0 (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/APACHE-2.0.txt</code>) and MIT License (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/MIT_REPIXEL.txt</code>)</li>
-<li>Source: <a href='https://github.com/juansebsol/re-pixel' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/juansebsol/re-pixel</a></li>
-<li>Note: Downloaded on demand by the user directly from official GitHub Releases with SHA-256 verification, or resolved from the user&#x27;s system PATH.</li>
-</ul>
-<p class='text-slate-300 leading-relaxed'>3. <strong class='text-white'>FFmpeg (optional Download-on-Demand LGPL build)</strong></p>
-<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
-<li>License: GNU Lesser General Public License v2.1 or later (<code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>LICENSES/LGPL-2.1.txt</code>)</li>
-<li>Source: <a href='https://ffmpeg.org/' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://ffmpeg.org/</a> and <a href='https://github.com/BtbN/FFmpeg-Builds' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/BtbN/FFmpeg-Builds</a></li>
-<li>Note: Never bundled inside the installer. Downloaded only upon explicit user consent or resolved from the user&#x27;s system PATH.</li>
-</ul>
-<p class='text-slate-300 leading-relaxed'>4. <strong class='text-white'>Optional AI Model Weights</strong></p>
-<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
-<li>Never bundled inside VirtuPixel AI. Downloaded directly from upstream model publishers only after displaying upstream license terms and receiving explicit user confirmation.</li>
-</ul>
-<p class='text-slate-300 leading-relaxed'>5. <strong class='text-white'>stable-diffusion.cpp (optional local upscale engine, off by default)</strong></p>
-<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
-<li>License: MIT License</li>
-<li>Source: <a href='https://github.com/leejet/stable-diffusion.cpp' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://github.com/leejet/stable-diffusion.cpp</a></li>
-<li>Note: Not bundled. No weights ship inside the installer. Vulkan is the open default. CUDA 12 stays blocked until a separate proprietary-license consent. Real-ESRGAN weights are BSD-3-Clause. 4xNomos2 HQ MoSR weights are CC-BY-4.0 and need attribution.</li>
-</ul>
-<p class='text-slate-300 leading-relaxed'>6. <strong class='text-white'>SeedVR2 via Fal (optional, off by default)</strong></p>
-<ul class='list-disc list-inside space-y-1.5 text-slate-300'>
-<li>Weights license: Apache License 2.0 — <a href='https://huggingface.co/ByteDance-Seed/SeedVR2-3B' target='_blank' rel='noopener noreferrer' class='underline hover:text-white break-all'>https://huggingface.co/ByteDance-Seed/SeedVR2-3B</a></li>
-<li>Endpoint: <code class='px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-[0.9em]'>fal-ai/seedvr/upscale/video</code></li>
-<li>Note: Runs only with the user&#x27;s own Fal key. The key is stored outside the app source, is off until the user turns it on, and is never written into this notice.</li>
-</ul>
-<hr class='border-slate-800 my-4'>
-<p class='text-slate-300 leading-relaxed'>*In-app view / العرض داخل التطبيق:* الحوار القانوني ← تبويب «Third-Party Notices / المصادر» يقرأ هذا الملف حيّاً.</p>
-<p class='text-slate-300 leading-relaxed'>*This file must be updated whenever an engine, weight source or dependency changes. Last reviewed: 2026-12-17 .*</p>
+      <h1 class="text-2xl sm:text-3xl font-black text-white">Third-Party Notices — VirtuPixel AI (إشعارات الأطراف الثالثة)</h1>
+      <p class="text-slate-300"><strong class="text-white">Version / الإصدار:</strong> 2.1 — 2026-12-27 · <strong class="text-white">Applies to:</strong> VirtuPixel AI v1.1.0+</p>
+      <p class="text-slate-300">This software incorporates or optionally interfaces with the following third-party open-source projects:</p>
+
+      <div class="space-y-3 text-slate-300">
+        <div>
+          <p class="font-bold text-white">1. Electron</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>License: MIT License (<code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">LICENSES/MIT_ELECTRON.txt</code>)</li>
+            <li>Source: <a href="https://github.com/electron/electron" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">https://github.com/electron/electron</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-bold text-white">2. npm dependencies / اعتماديات npm</p>
+          <p>VirtuPixel AI ships <strong>zero runtime npm dependencies</strong> (<code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">package.json</code> declares no <code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">dependencies</code>). Development tools only: <code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">electron</code> (MIT) and <code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">electron-builder</code> (MIT).</p>
+        </div>
+
+        <div>
+          <p class="font-bold text-white">3. RePixel (<code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">repixel-cli</code>, optional Download-on-Demand engine)</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>License: Dual-licensed under Apache License 2.0 (<code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">LICENSES/APACHE-2.0.txt</code>) and MIT License (<code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">LICENSES/MIT_REPIXEL.txt</code>)</li>
+            <li>Source: <a href="https://github.com/juansebsol/re-pixel" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">https://github.com/juansebsol/re-pixel</a></li>
+            <li>Note: Never bundled inside the installer. Downloaded on demand from official GitHub Releases with SHA-256 verification and explicit user consent, or resolved from system PATH.</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-bold text-white">4. FFmpeg (optional Download-on-Demand LGPL build)</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>License: GNU Lesser General Public License v2.1 or later (<code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">LICENSES/LGPL-2.1.txt</code>)</li>
+            <li>Source &amp; Build Configuration: <a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">https://ffmpeg.org/</a> and <a href="https://github.com/BtbN/FFmpeg-Builds" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">https://github.com/BtbN/FFmpeg-Builds</a> (<code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">win64-lgpl</code> archive — zero <code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">--enable-gpl</code> components)</li>
+            <li>Note: Never bundled inside the installer. Invoked strictly as an unmodified external subprocess (<code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">ffmpeg.exe</code> / <code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">ffprobe.exe</code>) and downloaded only upon explicit user consent with SHA-256 verification (preserving upstream <code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">LICENSE.txt</code>).</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-bold text-white">5. Optional Download-on-Demand AI Model Weights (Zero Bundled Weights)</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li><strong>Real-ESRGAN family</strong> (General, Photo Fast, Web Photo, Art/Anime, Text &amp; Scans — Xintao Wang et al.): <strong>BSD-3-Clause License</strong> (<a href="https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">LICENSE</a>).</li>
+            <li><strong>4xBHI DAT2 real</strong> (Photo Ultra Detail — Philip Hofmann): <strong>CC-BY-4.0</strong> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">https://creativecommons.org/licenses/by/4.0/</a> — attribution required).</li>
+            <li><strong>Kandinsky ImageSR 2.0 + FLUX.1-schnell VAE</strong> (Fine Detail Generative): Model weights under <strong>MIT License</strong>; VAE component under <strong>Apache License 2.0</strong>.</li>
+            <li><strong>GFPGAN v1.4 + YuNet</strong> (Face Restoration Add-on): YuNet face detector by Shiqi Yu under <strong>MIT License</strong>; Tencent ARC GFPGAN codebase under <strong>Apache License 2.0</strong> (with third-party exceptions), while upstream RePixel notes GFPGAN v1.4 weight binaries carry no separate explicit license statement ("None stated"). Review upstream terms prior to commercial use.</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-bold text-white">6. stable-diffusion.cpp (optional local upscale engine, off by default)</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>License: MIT License — <a href="https://github.com/leejet/stable-diffusion.cpp" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">https://github.com/leejet/stable-diffusion.cpp</a></li>
+            <li>Note: Not bundled. Vulkan is the open default; CUDA 12 requires separate NVIDIA EULA consent. Optional weights: Real-ESRGAN (BSD-3-Clause) and 4xNomos2 HQ MoSR by Philip Hofmann (CC-BY-4.0).</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-bold text-white">7. SeedVR2 via Fal (optional BYOK endpoint, off by default)</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Weights license: Apache License 2.0 — <a href="https://huggingface.co/ByteDance-Seed/SeedVR2-3B" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">https://huggingface.co/ByteDance-Seed/SeedVR2-3B</a></li>
+            <li>Note: Disabled unless the user supplies their own Fal API key (encrypted locally on Windows via DPAPI / Electron <code class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-200 text-xs">safeStorage</code>).</li>
+          </ul>
+        </div>
+      </div>
     </article>
   </main>
 

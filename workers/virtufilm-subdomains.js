@@ -12,6 +12,8 @@ const SUBDOMAIN_ROUTES = {
     "/privacy.html": "/virtusound-privacy.html",
     "/terms": "/virtusound-terms.html",
     "/terms.html": "/virtusound-terms.html",
+    "/notices": "/virtusound-notices.html",
+    "/notices.html": "/virtusound-notices.html",
   },
   "almazvault.virtufilm.app": {
     "/": "/almazvault.html",

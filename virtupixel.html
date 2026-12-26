@@ -26,7 +26,7 @@
         <img src="https://virtufilm.app/assets/virtupixel/logo.png" alt="VirtuPixel AI" class="h-10 w-10 rounded-xl object-contain">
         <div>
           <div class="font-black text-white text-sm tracking-tight">VirtuPixel <span class="text-emerald-400">AI</span></div>
-          <div class="text-[11px] text-slate-400">4K Image &amp; Video Upscaler · v1.0.0</div>
+          <div class="text-[11px] text-slate-400">4K Image &amp; Video Upscaler · v1.1.0</div>
         </div>
       </a>
       <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
@@ -48,7 +48,7 @@
     <section class="grid lg:grid-cols-2 gap-10 items-center">
       <div class="space-y-5">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold">
-          <i class="fa-solid fa-up-right-and-down-left-from-center"></i> <span data-i18n="badge">Local-First Windows 10/11 Upscaler · v1.0.0</span>
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i> <span data-i18n="badge">Local-First Windows 10/11 Upscaler · v1.1.0</span>
         </span>
         <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight" data-i18n="heroTitle">
           Upscale Photos &amp; Videos <span class="text-emerald-400">Locally on Windows</span>.
@@ -98,7 +98,7 @@
       <div class="glass rounded-2xl p-6 space-y-2">
         <div class="text-amber-400 text-xl"><i class="fa-solid fa-video"></i></div>
         <h3 class="font-bold text-white text-lg" data-i18n="f3t">Dual-Mode Video Upscaling</h3>
-        <p class="text-xs sm:text-sm text-slate-300" data-i18n="f3d">Default <strong>Cinema Optical</strong> finishes short clips in seconds via FFmpeg. Optional <strong>AI Super-Res</strong> processes frame-by-frame with 3s/5s preview tests.</p>
+        <p class="text-xs sm:text-sm text-slate-300" data-i18n="f3d">Default <strong>Cinema Optical</strong> (2x/3x/4x) finishes short clips in seconds via LGPL FFmpeg. Optional <strong>AI Super-Res</strong> processes frame-by-frame with proactive <code>&lt;=4 GB</code> VRAM protection and 3s/5s preview tests.</p>
       </div>
     </section>
 
@@ -108,8 +108,8 @@
         <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
           <li><strong>OS:</strong> Windows 10 / 11 (64-bit).</li>
           <li><strong>Best Experience:</strong> Modern dedicated GPU (NVIDIA RTX / AMD Radeon RX) with current drivers.</li>
-          <li><strong>Entry-Level / 4 GB GPUs:</strong> Image Studio automatically falls back to CPU (<code>General</code> model) if a GPU timeout/TDR reset occurs.</li>
-          <li><strong>Video:</strong> Use <code>Cinema Optical</code> for speed; test <code>AI Super-Res</code> with a <code>3s Test</code> clip first.</li>
+          <li><strong>Entry-Level / 4 GB GPUs:</strong> Image Studio automatically falls back to CPU (<code>General</code> model) on GPU timeout/TDR resets, and Video Studio includes proactive <code>&lt;=4 GB</code> VRAM protection with auto-fallback to <code>Cinema Optical</code>.</li>
+          <li><strong>Video &amp; Automation CLI:</strong> Supports 2x/3x/4x scaling, folder batch mode (<code>--dir</code>), custom <code>--out-file</code> / <code>--suffix</code>, and 3s/5s test previews.</li>
         </ul>
       </div>
       <div class="glass rounded-2xl p-6 space-y-3">
@@ -142,7 +142,7 @@
   <footer class="border-t border-slate-800/90 bg-slate-950/60 py-8 px-4 text-xs text-slate-400">
     <div class="max-w-6xl mx-auto space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <span class="font-bold text-slate-200">VirtuPixel AI v1.0.0 · Windows 10/11 (64-bit)</span>
+        <span class="font-bold text-slate-200">VirtuPixel AI v1.1.0 · Windows 10/11 (64-bit)</span>
         <div class="flex flex-wrap gap-4">
           <a href="https://apps.virtufilm.app/" class="hover:text-emerald-300">Apps Hub</a>
           <a href="/privacy" class="hover:text-emerald-300">Privacy Policy</a>
@@ -159,7 +159,7 @@
   <script>
     const ar = {
       navFeatures: 'المميزات', navReq: 'كرت الشاشة والمتطلبات', navLegal: 'القانونية',
-      badgeStore: 'متاح على متجر مايكروسوفت', btnStore: 'احصل عليه من متجر مايكروسوفت', badge: 'تطبيق رفع جودة محلي · v1.0.0',
+      badgeStore: 'متاح على متجر مايكروسوفت', btnStore: 'احصل عليه من متجر مايكروسوفت', badge: 'تطبيق رفع جودة محلي · v1.1.0',
       heroTitle: 'ارفع جودة الصور والفيديو <span class="text-emerald-400">محلياً على ويندوز</span>.',
       heroDesc: 'حسّن صورك ومقاطعك مباشرة على جهازك بدون اشتراكات سحابية ومع الحفاظ الكامل على الملفات الأصلية. يعتمد على تنزيل محرك Rust RePixel وFFmpeg LGPL عند الطلب بموافقتك.',
       btnExplore: 'استكشف المميزات', btnHub: 'كل تطبيقات VirtuFilm',

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source &amp; Model Notices — VirtuSound Studio</title>
+  <link rel="icon" type="image/png" href="/assets/virtusound/virtusound-logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: radial-gradient(circle at 20% 0%, #0f172a 0%, #070b14 60%, #04060c 100%); color: #e2e8f0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(148, 163, 184, 0.16); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+  <header class="glass border-b border-slate-800/90">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/assets/virtusound/virtusound-logo.png" alt="VirtuSound Studio" class="h-9 w-9 rounded-xl object-contain">
+        <span class="font-black text-white text-sm">VirtuSound <span class="text-cyan-400">Studio v1.1.0</span></span>
+      </a>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="/" class="text-cyan-300 hover:underline">← Back to VirtuSound</a>
+        <a href="https://apps.virtufilm.app/" class="text-slate-400 hover:text-white">Apps Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-10 w-full">
+    <article class="glass rounded-3xl p-7 sm:p-10 space-y-6 text-sm text-slate-300 leading-relaxed">
+      <div class="space-y-1 border-b border-slate-800 pb-5">
+        <div class="text-xs font-black uppercase tracking-widest text-cyan-400">Legal · VirtuSound Studio (virtusound.virtufilm.app)</div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">Third-Party Software &amp; Open-Weight Model Notices</h1>
+        <p class="text-xs text-slate-400">Updated: December 27, 2026 · Applies to VirtuSound Studio v1.1.0+ (Windows 10/11 x64)</p>
+      </div>
+
+      <p>VirtuSound Studio is built using permissive Python standard-library components and optional user-downloaded external executables. <strong>Zero AI model weights, zero GPL binaries, and zero LGPL C audio libraries (such as <code>libsndfile</code>, <code>libsoxr</code>, or GPL <code>librubberband</code>) are statically linked or bundled inside the application installer.</strong></p>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white">1. Runtime &amp; Architectural Acknowledgements</h2>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>0xShug0/audio.cpp</strong> (<a href="https://github.com/0xShug0/audio.cpp" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">github.com/0xShug0/audio.cpp</a>) — Copyright 2026 ShugoAI LLC, <strong>Apache License 2.0</strong>. Downloaded on demand with pinned SHA-256 verification and invoked strictly as an external process.</li>
+          <li><strong>ggml</strong> (<a href="https://github.com/ggml-org/ggml" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">github.com/ggml-org/ggml</a>) — <strong>MIT License</strong>. Tensor runtime embedded inside <code>audio.cpp</code>.</li>
+          <li><strong>Mirli (mirli-ai/soundbox)</strong> (<a href="https://github.com/mirli-ai/soundbox" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">github.com/mirli-ai/soundbox</a>) — <strong>MIT License</strong>. Referenced descriptively as an architectural inspiration under the Mirli Trademark Policy. VirtuSound Studio is an independent product and is not affiliated with or endorsed by Mirli.</li>
+          <li><strong>Python Standard Library</strong> — <strong>PSF License</strong> (permissive). Powers the local <code>127.0.0.1</code> server, SQLite store, pure-Python <code>array('f')</code> BPM/WSOLA/crossfade DSP engine, and JSON CLI.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white">2. Optional External Media Tooling (Subprocess Only)</h2>
+        <ul class="list-disc list-inside space-y-1.5">
+          <li><strong>FFmpeg / FFprobe</strong> (<a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">ffmpeg.org</a>) — Invoked strictly as an external CLI subprocess from the user's system <code>PATH</code> (or custom configured path) for sample-rate conversion, built-in LGPL <code>atempo</code> time-stretching, EBU R128 <code>loudnorm</code> mastering, and MP3/FLAC encoding. Never bundled inside VirtuSound Studio.</li>
+          <li><strong>NVIDIA CUDA Runtime (cudart)</strong> — Proprietary (<a href="https://docs.nvidia.com/cuda/eula/index.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">NVIDIA CUDA EULA</a>). Never bundled; disabled by default unless the user explicitly selects a CUDA backend and accepts the NVIDIA CUDA EULA.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-white">3. On-Demand Open-Weight Models (Zero Bundled Weights)</h2>
+        <p>Model weights are never included in VirtuSound Studio. Each model downloaded by the user after explicit consent retains its upstream license:</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2 pr-3">Model Family</th>
+                <th class="py-2 pr-3">Upstream Source</th>
+                <th class="py-2 pr-3">License</th>
+                <th class="py-2">Obligations &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              <tr><td class="py-2 pr-3 font-semibold text-white">Magenta RealTime 2</td><td class="py-2 pr-3"><code>google/magenta-realtime-2</code></td><td class="py-2 pr-3 text-cyan-300">CC-BY-4.0</td><td class="py-2">Copyright 2026 Google LLC. Credit "Google DeepMind Magenta RealTime 2", link <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="underline">CC BY 4.0</a>, and indicate modifications (GGUF conversion / time-stretch / mastering). Codebase under Apache-2.0.</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-white">ACE-Step 1.5 Turbo</td><td class="py-2 pr-3"><code>ACE-Music/Ace-Step1.5</code></td><td class="py-2 pr-3 text-emerald-300">MIT</td><td class="py-2">Permissive; retain upstream copyright notice.</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-white">HTDemucs (4 &amp; 6-Stem)</td><td class="py-2 pr-3"><code>facebookresearch/demucs</code></td><td class="py-2 pr-3 text-emerald-300">MIT</td><td class="py-2">Permissive; user is responsible for holding rights to any input audio separated.</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-white">Mel-Band RoFormer</td><td class="py-2 pr-3"><code>mlx-community/mel-roformer-mlx</code></td><td class="py-2 pr-3 text-emerald-300">MIT</td><td class="py-2">Permissive; user is responsible for holding rights to any input audio separated.</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-white">HeartMuLa 3B</td><td class="py-2 pr-3"><code>HeartMuLa/HeartMuLa-oss-3B</code></td><td class="py-2 pr-3 text-emerald-300">Apache-2.0</td><td class="py-2">Permissive; retain NOTICE and attribution.</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-white">MOSS-SoundEffect v2</td><td class="py-2 pr-3"><code>OpenMOSS-Team/MOSS-SoundEffect-v2.0</code></td><td class="py-2 pr-3 text-emerald-300">Apache-2.0</td><td class="py-2">Permissive; retain NOTICE and attribution.</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-white">Dettato Audio-to-MIDI</td><td class="py-2 pr-3"><code>kobimusic/dettato</code></td><td class="py-2 pr-3 text-emerald-300">Apache-2.0</td><td class="py-2">Permissive; retain upstream NOTICE.</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-white">Stable Audio 3.0 Small</td><td class="py-2 pr-3"><code>stabilityai/stable-audio-3-*</code></td><td class="py-2 pr-3 text-amber-300">Stability AI Community</td><td class="py-2">Conditional commercial terms (revenue thresholds &amp; registration per official upstream LICENSE.md).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+    <p>VirtuSound Studio · <a href="/" class="hover:underline">Home</a> · <a href="/privacy" class="hover:underline">Privacy Policy</a> · <a href="/terms" class="hover:underline">Terms &amp; EULA</a> · <a href="/notices" class="hover:underline">Open-Source Notices</a></p>
+  </footer>
+</body>
+</html>
