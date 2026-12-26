@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — AlmazVault for Android | VirtuFilm</title>
+  <link rel="icon" type="image/png" href="/assets/almazvault/almazvault-logo.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #0a0a0d;
+      --glass-bg: rgba(20, 21, 30, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 16% 8%, rgba(251, 113, 133, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 84% 14%, rgba(245, 158, 11, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(45, 212, 191, 0.16) 0%, transparent 48%),
+        var(--bg-base);
+      color: var(--text-body);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: var(--accent-sky);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-block-size: 24px;
+    }
+    a:hover { color: var(--accent-teal); }
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--accent-teal);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .bar {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .brand img { border-radius: 0.65rem; object-fit: contain; }
+    .brand-ext { color: var(--accent-teal); }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem;
+    }
+    article {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 1.5rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+    }
+    h1 {
+      margin: 0.35rem 0 0.4rem;
+      font-size: clamp(1.6rem, 3.5vw, 2.15rem);
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .meta {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .hero-head {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ar-box {
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 1rem;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.75rem;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    .ar-box h2 {
+      margin-top: 0;
+      color: var(--accent-teal);
+    }
+    section + section { margin-top: 1.5rem; }
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    p { margin: 0.45rem 0; font-size: 0.94rem; }
+    ul { margin: 0.5rem 0; padding-inline-start: 1.3rem; font-size: 0.94rem; }
+    li + li { margin-top: 0.35rem; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.12rem 0.38rem;
+      border-radius: 0.35rem;
+      font-size: 0.86em;
+      color: var(--text-main);
+    }
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.4rem 1.25rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a href="/almazvault.html" class="brand">
+        <img src="/assets/almazvault/almazvault-logo.png" alt="AlmazVault logo" width="36" height="36">
+        <span>AlmazVault <span class="brand-ext">Android</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="https://virtufilm.app">virtufilm.app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="hero-head">
+        <div class="eyebrow">Google Play Legal · com.virtufilm.almazvault</div>
+        <h1>Privacy Policy — AlmazVault for Android</h1>
+        <p class="meta">Effective Date: December 26, 2026 · Developer: Ehab Fikry (VirtuFilm AI Studio)</p>
+      </div>
+
+      <section class="ar-box" lang="ar" dir="rtl">
+        <h2>ملخص سياسة الخصوصية (بالعربية)</h2>
+        <ul>
+          <li>يعمل تطبيق <strong>AlmazVault للأندرويد</strong> محلياً بالكامل (100% بدون إنترنت)، ولا يطلب صلاحية الاتصال بالإنترنت (<code>INTERNET</code>) ولا صلاحية فحص الشبكة (<code>ACCESS_NETWORK_STATE</code>).</li>
+          <li>جميع عمليات الضغط (<code>Zstandard</code> / <code>Brotli</code>)، إزالة التكرار (<code>SHA-256</code>)، اشتقاق المفاتيح (<code>scrypt</code> + <code>HKDF-SHA256</code>)، التشفير الموثّق (<code>AES-256-GCM</code>)، وضغط الفيديو بالهاردوير (<code>AndroidX Media3</code>) تتم حصرياً داخل هاتفك.</li>
+          <li>لا يجمع المطور ولا يشارك ولا يخزّن أي ملفات أو أسماء ملفات أو كلمات سر أو بيانات شخصية، ولا يتضمن التطبيق أي إعلانات أو أدوات تتبّع أو تحليلات.</li>
+          <li>لا يتطلب التطبيق إنشاء حساب مستخدم، والنسخ الاحتياطي السحابي التلقائي معطّل (<code>allowBackup=false</code>).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>1. Zero-Knowledge, 100% Offline Architecture</h2>
+        <p>AlmazVault for Android (package ID: <code>com.virtufilm.almazvault</code>), published by Ehab Fikry doing business as VirtuFilm AI Studio, is engineered as a strictly offline, zero-knowledge file compression, video optimization, and authenticated encryption vault:</p>
+        <ul>
+          <li>The application requests <strong>zero network permissions</strong> (neither <code>android.permission.INTERNET</code> nor <code>android.permission.ACCESS_NETWORK_STATE</code>).</li>
+          <li>All file compression (Zstandard), decompression (Zstandard, Brotli), deduplication (SHA-256), key derivation (<code>scrypt</code> + <code>HKDF-SHA256</code>), authenticated encryption and decryption (<code>AES-256-GCM</code>), and hardware video optimization (AndroidX Media3) execute exclusively on your device.</li>
+          <li>AlmazVault never collects, transmits, shares, or sells your files, filenames, folder structures, archive manifests, cryptographic keys, passphrases, or personal information.</li>
+          <li>AlmazVault embeds zero analytics SDKs, zero crash-reporting services, zero advertising identifiers, and zero remote assets.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. User Accounts, Local Storage &amp; Data Deletion</h2>
+        <ul>
+          <li><strong>No User Accounts:</strong> AlmazVault requires no registration and maintains no server-side user accounts; no server-side personal data exists to retain or delete.</li>
+          <li><strong>Local Preferences:</strong> UI language, default compression preset, video quality preset, and the optional biometric lock toggle are stored solely in private on-device <code>SharedPreferences</code>. You can erase them permanently at any time via Android Settings &gt; Apps &gt; AlmazVault &gt; Clear Storage or by uninstalling the app.</li>
+          <li><strong>Temporary Cache:</strong> Temporary video-transcoding files are written only to the app's private cache directory and automatically removed upon completion or cancellation.</li>
+          <li><strong>No Cloud Backups:</strong> Android automatic cloud backup and device-transfer cloud extraction are disabled (<code>allowBackup="false"</code>) so vault state remains strictly local.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Device Permissions</h2>
+        <ul>
+          <li><strong>File Selection (Storage Access Framework):</strong> Uses the Android system file/folder picker. AlmazVault accesses only the specific files and folders you explicitly choose and never requests broad "All Files Access" (<code>MANAGE_EXTERNAL_STORAGE</code>).</li>
+          <li><strong>Optional Biometric App Lock (<code>USE_BIOMETRIC</code>):</strong> Handled strictly by the Android system <code>BiometricPrompt</code> API. AlmazVault never reads, accesses, or stores raw biometric templates.</li>
+          <li><strong>Foreground Service &amp; Notifications (<code>FOREGROUND_SERVICE_DATA_SYNC</code> / <code>POST_NOTIFICATIONS</code>):</strong> Used solely to keep long user-initiated local encryption, extraction, or video-compression jobs running reliably with a live progress bar and Cancel button.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Purchases, Children's Privacy &amp; International Rights</h2>
+        <p>Google Play transactions are processed directly by Google Play under Google's privacy policy; the developer never receives your payment card details. Because AlmazVault collects zero personal data from any user of any age, no personal data is profiled, transferred cross-border, or sold under GDPR, UK GDPR, CCPA/CPRA, or Egypt Personal Data Protection Law No. 151 of 2020.</p>
+      </section>
+
+      <section>
+        <h2>5. Contact</h2>
+        <p>For privacy or security inquiries, contact Ehab Fikry (VirtuFilm AI Studio) at <a href="mailto:admin@virtufilm.app">admin@virtufilm.app</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>AlmazVault for Android · <a href="https://virtufilm.app">VirtuFilm AI Studio</a> · <a href="/almazvault-privacy.html">Windows Desktop Privacy Policy</a> · admin@virtufilm.app</p>
+  </footer>
+</body>
+</html>
